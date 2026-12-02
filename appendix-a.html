@@ -76,77 +76,77 @@
         </thead>
         <tbody>
           <tr>
-            <th scope="row"><code>connection_edge</code></th>
+            <th scope="row"><a href="https://gitlab.torproject.org/tpo/core/tor/-/blob/main/src/core/or/connection_edge.c"><code>connection_edge</code></a></th>
             <td>Handles Edge Streams: This file is intended to construct a bi-directional channel between the client and the application.</td>
             <td>Connects application sockets and destination sockets to a stream in the Tor Circuit.</td>
           </tr>
           <tr>
-            <th scope="row"><code>circuitbuild</code></th>
+            <th scope="row"><a href="https://gitlab.torproject.org/tpo/core/tor/-/blob/main/src/core/or/circuitbuild.c"><code>circuitbuild</code></a></th>
             <td>Logistics of Circuit Construction: The circuit is launched, and a path for the circuit is determined for the next hop.</td>
             <td>Builds the multi-hop circuit which carries client traffic.</td>
           </tr>
           <tr>
-            <th scope="row"><code>circuituse</code></th>
+            <th scope="row"><a href="https://gitlab.torproject.org/tpo/core/tor/-/blob/main/src/core/or/circuituse.c"><code>circuituse</code></a></th>
             <td>Attaching Streams to Circuits: This file tracks which streams can be attached to which circuits, handle expired circuits, and are using predictive ports.</td>
             <td>Supports stream attachment within the circuit.</td>
           </tr>
           <tr>
-            <th scope="row"><code>entrynodes</code></th>
+            <th scope="row"><a href="https://gitlab.torproject.org/tpo/core/tor/-/blob/main/src/feature/client/entrynodes.c"><code>entrynodes</code></a></th>
             <td>First Node Management: This file maintains an entry guard, and other stable guards which can be stored based on consensus.</td>
             <td>An entry node is either a guard or a bridge to different networks, and is the first hop in the circuit. This controls which relay the client contacts as the first hop.</td>
           </tr>
           <tr>
-            <th scope="row"><code>node_select</code></th>
+            <th scope="row"><a href="https://gitlab.torproject.org/tpo/core/tor/-/blob/main/src/feature/nodelist/node_select.c"><code>node_select</code></a></th>
             <td>Random Node Selection: Using a probabilistic and restricted algorithm, the file selects a node to preform a task in the circuit.</td>
             <td>When establishing a circuit, a node must be selected to forward the message in the circuit during path construction.</td>
           </tr>
           <tr>
-            <th scope="row"><code>connection_or</code></th>
+            <th scope="row"><a href="https://gitlab.torproject.org/tpo/core/tor/-/blob/main/src/core/or/connection_or.c"><code>connection_or</code></a></th>
             <td>Onion Router Connection: This file handles onion router connections, TLS handshakes, and current cells on its network.</td>
             <td>To connect to another node on the network, a handshake must be managed to ensure that the connection will succeed. This provides the single-hop which Tor then utilizes for multi-hop circuits.</td>
           </tr>
           <tr>
-            <th scope="row"><code>circuitbuild_relay</code></th>
+            <th scope="row"><a href="https://gitlab.torproject.org/tpo/core/tor/-/blob/main/src/feature/relay/circuitbuild_relay.c"><code>circuitbuild_relay</code></a></th>
             <td>Relaying Connections: This file establishes the relays which will be extended across the client's request.</td>
             <td>The relay is one of the nodes across the circuits, which is used to support anonymous connections. This implements the next hop from the relay.</td>
           </tr>
           <tr>
-            <th scope="row"><code>onion_crypto</code></th>
+            <th scope="row"><a href="https://gitlab.torproject.org/tpo/core/tor/-/blob/main/src/core/crypto/onion_crypto.c"><code>onion_crypto</code></a></th>
             <td>Cryptography: This file maintains functions for different kinds of circuit extensions which require negotiated keys to engage with a relay.</td>
             <td>This uses a public-key handshake to protect later traffic in the circuit.</td>
           </tr>
           <tr>
-            <th scope="row"><code>relay</code></th>
+            <th scope="row"><a href="https://gitlab.torproject.org/tpo/core/tor/-/blob/main/src/core/or/relay.c"><code>relay</code></a></th>
             <td>Cell Management: This file coordinates the management of the relay cell and calls multiple helper functions while doing so.</td>
             <td>A cell is what is sent between messages, which is outlined by Tor specification. This file manages the RELAY type cell upon receiving it and supports delivering the data to the corresponding stream.</td>
           </tr>
           <tr>
-            <th scope="row"><code>relay_msg</code></th>
+            <th scope="row"><a href="https://gitlab.torproject.org/tpo/core/tor/-/blob/main/src/core/or/relay_msg.c"><code>relay_msg</code></a></th>
             <td>Encoding and Decoding: This file is a helper file for the relay.c program, it specifically handles the encoding and decoding of the message and its formatting.</td>
             <td>Prior to parsing or sending a message, it's encryption must either be decoded or the message must be encoded. These are accessed only using the public / private key.</td>
           </tr>
           <tr>
-            <th scope="row"><code>relay_crypto</code></th>
+            <th scope="row"><a href="https://gitlab.torproject.org/tpo/core/tor/-/blob/main/src/core/crypto/relay_crypto.c"><code>relay_crypto</code></a></th>
             <td>Cryptography: This file is what parses the encryption layers in the message.</td>
             <td>This applies and removes circuit encryption to the incoming and outgoing messages.</td>
           </tr>
           <tr>
-            <th scope="row"><code>circuitpadding</code></th>
+            <th scope="row"><a href="https://gitlab.torproject.org/tpo/core/tor/-/blob/main/src/core/or/circuitpadding.c"><code>circuitpadding</code></a></th>
             <td>Cell Padding: This code allows for clients to negotiate padding in a message from a relay.</td>
             <td>Cell padding is a strategy to inject additional traffic in the network to further obscure the client traffic.</td>
           </tr>
           <tr>
-            <th scope="row"><code>hs_client</code></th>
+            <th scope="row"><a href="https://gitlab.torproject.org/tpo/core/tor/-/blob/main/src/feature/hs/hs_client.c"><code>hs_client</code></a></th>
             <td>Hidden Service Client: This file is intended to establish the client side of the path to reaching a .onion website by fetching descriptors and manages the introduction and rendezvous steps.</td>
             <td>The hidden service is a website which is hosted on through Tor. This establishes the client side of the connection to an onion service.</td>
           </tr>
           <tr>
-            <th scope="row"><code>hs_service</code></th>
+            <th scope="row"><a href="https://gitlab.torproject.org/tpo/core/tor/-/blob/main/src/feature/hs/hs_service.c"><code>hs_service</code></a></th>
             <td>Directory: This file publishes descriptors and responds to incoming requests.</td>
             <td>This allows for a .onion service to be found and connected to the rendezvous relay.</td>
           </tr>
           <tr>
-            <th scope="row"><code>hs_circuit</code></th>
+            <th scope="row"><a href="https://gitlab.torproject.org/tpo/core/tor/-/blob/main/src/feature/hs/hs_circuit.c"><code>hs_circuit</code></a></th>
             <td>Rendezvous Circuits: This file is what supports the .onion website in becoming a rendezvous point.</td>
             <td>The rendezvous point is the 'destination' of a multi-hop circuit. It allows for the client to connect to the .onion site via a circuit.</td>
           </tr>
