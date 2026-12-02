@@ -5,13 +5,154 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Appendix A | Building Socio-Technical Minded Distributed Systems</title>
   <link rel="stylesheet" href="styles.css">
+  <style>
+    .source-table-scroll {
+      margin-top: 36px;
+      overflow-x: auto;
+    }
+
+    .source-table-scroll:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 4px;
+    }
+
+    .source-table {
+      width: 100%;
+      min-width: 40rem;
+      border-collapse: collapse;
+      border-block: 2px solid var(--blue);
+      text-align: left;
+    }
+
+    .source-table caption {
+      padding-bottom: 16px;
+      color: var(--blue);
+      font: 400 27px/1.12 Didot, 'Bodoni MT', 'Times New Roman', serif;
+      font-variant: small-caps;
+      text-align: left;
+    }
+
+    .source-table th,
+    .source-table td {
+      padding: 12px 16px;
+      vertical-align: top;
+    }
+
+    .source-table thead {
+      background: #121a35;
+      border-bottom: 1px solid var(--blue);
+    }
+
+    .source-table tbody tr + tr {
+      border-top: 1px solid #364773;
+    }
+
+    .source-table tbody th {
+      width: 20%;
+      color: var(--powder);
+      font-weight: 400;
+    }
+
+    .source-table td {
+      width: 40%;
+    }
+  </style>
 </head>
 <body>
 <main>
   <p><a href="index.html#appendices">← Back to the main page</a></p>
   <section class="section">
     <h1>Appendix A</h1>
-    <!-- Add the appendix content here. -->
+    <div class="source-table-scroll" role="region" aria-labelledby="source-table-caption" tabindex="0">
+      <p id="source-table-description" class="sr-only">A table with three columns and fifteen data rows.</p>
+      <table id="tab:source_code_analyzed" class="source-table" aria-describedby="source-table-description">
+        <caption id="source-table-caption">Tor Source Files Included in Analysis</caption>
+        <thead>
+          <tr>
+            <th scope="col">File Name</th>
+            <th scope="col">Code Function</th>
+            <th scope="col">Role in Tor System</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><code>connection_edge</code></th>
+            <td>Handles Edge Streams: This file is intended to construct a bi-directional channel between the client and the application.</td>
+            <td>Connects application sockets and destination sockets to a stream in the Tor Circuit.</td>
+          </tr>
+          <tr>
+            <th scope="row"><code>circuitbuild</code></th>
+            <td>Logistics of Circuit Construction: The circuit is launched, and a path for the circuit is determined for the next hop.</td>
+            <td>Builds the multi-hop circuit which carries client traffic.</td>
+          </tr>
+          <tr>
+            <th scope="row"><code>circuituse</code></th>
+            <td>Attaching Streams to Circuits: This file tracks which streams can be attached to which circuits, handle expired circuits, and are using predictive ports.</td>
+            <td>Supports stream attachment within the circuit.</td>
+          </tr>
+          <tr>
+            <th scope="row"><code>entrynodes</code></th>
+            <td>First Node Management: This file maintains an entry guard, and other stable guards which can be stored based on consensus.</td>
+            <td>An entry node is either a guard or a bridge to different networks, and is the first hop in the circuit. This controls which relay the client contacts as the first hop.</td>
+          </tr>
+          <tr>
+            <th scope="row"><code>node_select</code></th>
+            <td>Random Node Selection: Using a probabilistic and restricted algorithm, the file selects a node to preform a task in the circuit.</td>
+            <td>When establishing a circuit, a node must be selected to forward the message in the circuit during path construction.</td>
+          </tr>
+          <tr>
+            <th scope="row"><code>connection_or</code></th>
+            <td>Onion Router Connection: This file handles onion router connections, TLS handshakes, and current cells on its network.</td>
+            <td>To connect to another node on the network, a handshake must be managed to ensure that the connection will succeed. This provides the single-hop which Tor then utilizes for multi-hop circuits.</td>
+          </tr>
+          <tr>
+            <th scope="row"><code>circuitbuild_relay</code></th>
+            <td>Relaying Connections: This file establishes the relays which will be extended across the client's request.</td>
+            <td>The relay is one of the nodes across the circuits, which is used to support anonymous connections. This implements the next hop from the relay.</td>
+          </tr>
+          <tr>
+            <th scope="row"><code>onion_crypto</code></th>
+            <td>Cryptography: This file maintains functions for different kinds of circuit extensions which require negotiated keys to engage with a relay.</td>
+            <td>This uses a public-key handshake to protect later traffic in the circuit.</td>
+          </tr>
+          <tr>
+            <th scope="row"><code>relay</code></th>
+            <td>Cell Management: This file coordinates the management of the relay cell and calls multiple helper functions while doing so.</td>
+            <td>A cell is what is sent between messages, which is outlined by Tor specification. This file manages the RELAY type cell upon receiving it and supports delivering the data to the corresponding stream.</td>
+          </tr>
+          <tr>
+            <th scope="row"><code>relay_msg</code></th>
+            <td>Encoding and Decoding: This file is a helper file for the relay.c program, it specifically handles the encoding and decoding of the message and its formatting.</td>
+            <td>Prior to parsing or sending a message, it's encryption must either be decoded or the message must be encoded. These are accessed only using the public / private key.</td>
+          </tr>
+          <tr>
+            <th scope="row"><code>relay_crypto</code></th>
+            <td>Cryptography: This file is what parses the encryption layers in the message.</td>
+            <td>This applies and removes circuit encryption to the incoming and outgoing messages.</td>
+          </tr>
+          <tr>
+            <th scope="row"><code>circuitpadding</code></th>
+            <td>Cell Padding: This code allows for clients to negotiate padding in a message from a relay.</td>
+            <td>Cell padding is a strategy to inject additional traffic in the network to further obscure the client traffic.</td>
+          </tr>
+          <tr>
+            <th scope="row"><code>hs_client</code></th>
+            <td>Hidden Service Client: This file is intended to establish the client side of the path to reaching a .onion website by fetching descriptors and manages the introduction and rendezvous steps.</td>
+            <td>The hidden service is a website which is hosted on through Tor. This establishes the client side of the connection to an onion service.</td>
+          </tr>
+          <tr>
+            <th scope="row"><code>hs_service</code></th>
+            <td>Directory: This file publishes descriptors and responds to incoming requests.</td>
+            <td>This allows for a .onion service to be found and connected to the rendezvous relay.</td>
+          </tr>
+          <tr>
+            <th scope="row"><code>hs_circuit</code></th>
+            <td>Rendezvous Circuits: This file is what supports the .onion website in becoming a rendezvous point.</td>
+            <td>The rendezvous point is the 'destination' of a multi-hop circuit. It allows for the client to connect to the .onion site via a circuit.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
   <nav id="appendices" class="section" aria-labelledby="appendices-title">

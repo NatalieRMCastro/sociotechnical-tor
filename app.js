@@ -60,16 +60,14 @@ document.querySelectorAll('code.language-python').forEach(code => {
  fragment.append(source.slice(previous)); code.replaceChildren(fragment);
 });
 
-// Read references from the bibliography.
-const referenceEntries = [
-  ...document.querySelectorAll("#references > li")
-];
-
-const referenceLookup = new Map(
-  referenceEntries.map((entry, index) => [
-    entry.id,
-    { entry, number: index + 1 }
-  ])
+// Number bibliography entries and footnotes independently.
+const sourceLookup = new Map(
+  ["#references > li", ".intro-notes > ol > li"].flatMap(selector =>
+    Array.from(document.querySelectorAll(selector), (entry, index) => [
+      entry.id,
+      { entry, number: index + 1 }
+    ])
+  )
 );
 
 // Create one shared reference preview.
@@ -94,9 +92,10 @@ function schedulePreviewClose() {
 function showSourcePreview(citation, reference) {
   clearTimeout(previewTimer);
 
-  // Copy the formatted reference, including its source link.
+  // Copy the formatted entry and its links, omitting the footnote return link.
   const content = reference.entry.cloneNode(true);
   content.removeAttribute("id");
+  content.querySelector(".footnote-backlink")?.remove();
 
   sourcePreview.replaceChildren(
     document.createTextNode(`[${reference.number}] `),
@@ -125,27 +124,26 @@ function showSourcePreview(citation, reference) {
   sourcePreview.style.top = `${top}px`;
 }
 
-document.querySelectorAll(".source-citation").forEach(citation => {
-  const reference = referenceLookup.get(
-    citation.getAttribute("href").slice(1)
-  );
-
+document.querySelectorAll(".source-citation, .source-footnote").forEach(trigger => {
+  const reference = sourceLookup.get(trigger.getAttribute("href").slice(1));
   if (!reference) return;
 
-  citation.textContent = `[${reference.number}]`;
-  citation.setAttribute("aria-describedby", "source-preview");
+  if (trigger.classList.contains("source-citation")) {
+    trigger.textContent = `[${reference.number}]`;
+  }
+  trigger.setAttribute("aria-describedby", "source-preview");
 
-  citation.addEventListener("mouseenter", () => {
-    showSourcePreview(citation, reference);
+  trigger.addEventListener("mouseenter", () => {
+    showSourcePreview(trigger, reference);
   });
 
-  citation.addEventListener("focus", () => {
-    showSourcePreview(citation, reference);
+  trigger.addEventListener("focus", () => {
+    showSourcePreview(trigger, reference);
   });
 
-  citation.addEventListener("mouseleave", schedulePreviewClose);
-  citation.addEventListener("blur", schedulePreviewClose);
-  citation.addEventListener("click", hideSourcePreview);
+  trigger.addEventListener("mouseleave", schedulePreviewClose);
+  trigger.addEventListener("blur", schedulePreviewClose);
+  trigger.addEventListener("click", hideSourcePreview);
 });
 
 sourcePreview.addEventListener("mouseenter", () => {
