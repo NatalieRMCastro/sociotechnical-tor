@@ -3,17 +3,422 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Appendix B | Building Socio-Technical Minded Distributed Systems</title>
+  <title>Appendix B | Glossary | Building Socio-Technical Minded Distributed Systems</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+  <style>
+    .glossary-header, .glossary-nav { margin-bottom: 48px; }
+    .glossary-nav ul { display: flex; flex-wrap: wrap; gap: 8px 24px; padding-left: 1.25em; }
+    .glossary-section { margin-bottom: 64px; }
+    .glossary-section h2 { margin-bottom: 24px; }
+    .glossary-entries { max-width: 72ch; margin: 0; }
+    .glossary-entries > div + div { margin-top: 16px; }
+    .glossary-entries dt, .glossary-entries dd { display: inline; }
+    .glossary-entries dt { font-weight: 700; color: var(--powder); }
+    .glossary-entries dd { margin: 0; }
+    .glossary-entries ul { margin-top: 4px; }
+    .glossary-missing-citation { font-size: .8em; }
+    #references a { overflow-wrap: anywhere; }
+  </style>
 </head>
 <body>
-<main>
-  <p><a href="index.html#appendices">← Back to the main page</a></p>
-  <section class="section">
-    <h1>Appendix B</h1>
-    <!-- Add the appendix content here. -->
-  </section>
-
+  <a class="sr-only" href="#glossary">Skip to glossary</a>
+  <main id="glossary">
+    <p><a href="index.html#appendices">← Back to the main page</a></p>
+    <header class="glossary-header">
+      <h1>Appendix B: Glossary</h1>
+    </header>
+    <nav class="glossary-nav" aria-label="Glossary topics">
+      <ul>
+        <li><a href="#tor-circuits">Tor Circuits, Relays, and Onion Services</a></li>
+        <li><a href="#encryption">Encryption, Signing, and Key Exchange</a></li>
+        <li><a href="#hashing">Hashing and Randomness</a></li>
+        <li><a href="#authentication">Authentication and Certificates</a></li>
+        <li><a href="#networking">Networking and Addressing</a></li>
+        <li><a href="#data-format">Data Representation and Message Format</a></li>
+        <li><a href="#streams-and-state">Streams, Queues, and Program State</a></li>
+        <li><a href="#network-security">Network Security</a></li>
+        <li><a href="#bibliography">Bibliography</a></li>
+      </ul>
+    </nav>
+    <section id="tor-circuits" class="section glossary-section" aria-labelledby="tor-circuits-title">
+      <h2 id="tor-circuits-title">Tor Circuits, Relays, and Onion Services</h2>
+      <dl class="glossary-entries">
+        <div>
+          <dt>Circuit<a class="source-citation" href="#ref-glossary-15">[15]</a>:</dt>
+          <dd>An established path trhoguh the network where cryptographic keys are negotiated throughout the path.</dd>
+        </div>
+        <div>
+          <dt>Predecessor:</dt>
+          <dd>In a path, the node which comes before the current ‘self’ node.</dd>
+        </div>
+        <div>
+          <dt>Successor:</dt>
+          <dd>In a path, the node which comes after the current ‘self’ node.</dd>
+        </div>
+        <div>
+          <dt>Onion proxy<a class="source-citation" href="#ref-glossary-22">[22]</a>:</dt>
+          <dd>a now deprecated term to refer to the client.</dd>
+        </div>
+        <div>
+          <dt>One hop at a time:</dt>
+          <dd>Progressing one node forward in the circuit path.</dd>
+        </div>
+        <div>
+          <dt>Exit relays<a class="source-citation" href="#ref-glossary-33">[33]</a>:</dt>
+          <dd>The final hop in an exit circuit before traffic leaves the Tor network to connect to external servers.</dd>
+        </div>
+        <div>
+          <dt>Rendezvous point<a class="source-citation" href="#ref-glossary-34">[34]</a>:</dt>
+          <dd>A relay connecting a client to a hidden service, this is the final point in the three-hop circuit for both parties.</dd>
+        </div>
+        <div>
+          <dt>Stream creation<a class="source-citation" href="#ref-glossary-39">[39]</a>:</dt>
+          <dd>A new application level connection or request (stream), multiplexed over a Tor client</dd>
+        </div>
+        <div>
+          <dt>Leaky-pipe topology<a class="source-citation" href="#ref-glossary-43">[43]</a>:</dt>
+          <dd>The ability for the origin of a circuit to address relay cells to be addressed to any hop in the path of a circuit.</dd>
+        </div>
+        <div>
+          <dt>Bridge<a class="source-citation" href="#ref-glossary-44">[44]</a>:</dt>
+          <dd>A relay not listed in the public Tor consensus, to circumvent entities seeking to block clients using Tor. These are currently only used as entry relays.</dd>
+        </div>
+        <div>
+          <dt>Hidden service<a class="source-citation" href="#ref-glossary-45">[45]</a>:</dt>
+          <dd>A server that will only accept incoming connections via the hidden service protocol.</dd>
+        </div>
+      </dl>
+    </section>
+    <section id="encryption" class="section glossary-section" aria-labelledby="encryption-title">
+      <h2 id="encryption-title">Encryption, Signing, and Key Exchange</h2>
+      <dl class="glossary-entries">
+        <div>
+          <dt>Public key / Private Key<a class="source-citation" href="#ref-glossary-1">[1]</a>:</dt>
+          <dd>This is a pair of keys which are used to encrypt and decrypt messages. The public key is an encryption key, and the private key is a decryption. The private key cannot be revealed.</dd>
+        </div>
+        <div>
+          <dt>1024-bit keys:</dt>
+          <dd>A key of length of 1024 bits.</dd>
+        </div>
+        <div>
+          <dt>Master identity key<a class="source-citation" href="#ref-glossary-2">[2]</a>:</dt>
+          <dd>A key from which all other keys may be derived.</dd>
+        </div>
+        <div>
+          <dt>Ciphers<a class="source-citation" href="#ref-glossary-3">[3]</a>:</dt>
+          <dd>An algorithm for performing encryption or decryption
+            <ul>
+              <li>Asymmetric cipher</li>
+              <li>Symmetric cipher</li>
+              <li>Stream cipher</li>
+              <li>Public-key cipher</li>
+            </ul>
+          </dd>
+        </div>
+        <div>
+          <dt>128-bit AES<a class="source-citation" href="#ref-glossary-4">[4]</a>:</dt>
+          <dd>Advanced Encryption Standard (AES) is the U.S. Government approvevd cryptographic algorithm which can encrypt and decrypt data.</dd>
+        </div>
+        <div>
+          <dt>OAEP<a class="source-citation" href="#ref-glossary-5">[5]</a>-MGF1<a class="source-citation" href="#ref-glossary-6">[6]</a>:</dt>
+          <dd>Optimal Asymmetric Encryption Padding (OAEP) Mask Generation Function (MGF)</dd>
+        </div>
+        <div>
+          <dt>RSA<a class="source-citation" href="#ref-glossary-8">[8]</a>:</dt>
+          <dd>A public ke algorithm used for key establishment and the generation and verification of digital signatures.</dd>
+        </div>
+        <div>
+          <dt>Diffie-Hellman Protocol<a class="source-citation" href="#ref-glossary-9">[9]</a>:</dt>
+          <dd>A method used to securely exchange or establish secret keys across an insecure network – the protocol is used to create temporary or single-use secret keys.</dd>
+        </div>
+        <div>
+          <dt>Sign / Signature:</dt>
+          <dd>A signature is applied using a private key to collect electronic signatures – the public key then verifies the signature. Separate public/private key pairs must be used for signing and encryption.</dd>
+        </div>
+        <div>
+          <dt>Medium-term TAP:</dt>
+          <dd>Tor Authentication Protocol</dd>
+        </div>
+        <div>
+          <dt>onion skins<a class="source-citation" href="#ref-glossary-16">[16]</a>:</dt>
+          <dd>A payload that contains the first part of the Tor Authentication Protocol or key establishment handshake.</dd>
+        </div>
+        <div>
+          <dt>Medium-term “signing” key<a class="source-citation" href="#ref-glossary-17">[17]</a>:</dt>
+          <dd>The cryptographic key used to create a signature.</dd>
+        </div>
+        <div>
+          <dt>Short-term “link authentication” key<a class="source-citation" href="#ref-glossary-18">[18]</a>:</dt>
+          <dd>A private key used by an authenticator to generate the authenticator output.</dd>
+        </div>
+        <div>
+          <dt>Encryption:</dt>
+          <dd>The process of encoding information into ciphertext (the result of encryption).</dd>
+        </div>
+        <div>
+          <dt>Strong RNG or PRNG:</dt>
+          <dd>Random Number Generator or Pseudo-Random Number Generator</dd>
+        </div>
+        <div>
+          <dt>Key derivation function:</dt>
+          <dd>used to derive a key from a secret value</dd>
+        </div>
+        <div>
+          <dt>Encrypted traffic:</dt>
+          <dd>Messages which have been encrypted being sent across a network.</dd>
+        </div>
+      </dl>
+    </section>
+    <section id="hashing" class="section glossary-section" aria-labelledby="hashing-title">
+      <h2 id="hashing-title">Hashing and Randomness</h2>
+      <dl class="glossary-entries">
+        <div>
+          <dt>SHA-1<a class="source-citation" href="#ref-glossary-7">[7]</a>:</dt>
+          <dd>Secure Hash Algorithm 1: This is an algorithm used for computing a condensed representation of electronic data, or the message. The message must be less than 264 bits. The output of the function is a digest.</dd>
+        </div>
+        <div>
+          <dt>Hash Function<a class="source-citation" href="#ref-glossary-10">[10]</a>:</dt>
+          <dd>A function which can map data of arbitrary size to data of a fixed size – the values returned is a digest or hash value.</dd>
+        </div>
+        <div>
+          <dt>Cryptographic hash<a class="source-citation" href="#ref-glossary-11">[11]</a>:</dt>
+          <dd>The result of applying a cryptographic hash function to data</dd>
+        </div>
+        <div>
+          <dt>Strong entropy<a class="source-citation" href="#ref-glossary-12">[12]</a>:</dt>
+          <dd>A measure of disorder or randomness in a closed system.</dd>
+        </div>
+        <div>
+          <dt>Fingerprinting<a class="source-citation" href="#ref-glossary-31">[31]</a>:</dt>
+          <dd>Assigning a hash value of a public key encoded intro a string.</dd>
+        </div>
+        <div>
+          <dt>Digest:</dt>
+          <dd>A term used to represent the returned value of a hash function.</dd>
+        </div>
+        <div>
+          <dt>Running digest:</dt>
+          <dd>The current digest.</dd>
+        </div>
+      </dl>
+    </section>
+    <section id="authentication" class="section glossary-section" aria-labelledby="authentication-title">
+      <h2 id="authentication-title">Authentication and Certificates</h2>
+      <dl class="glossary-entries">
+        <div>
+          <dt>Secure Shell<a class="source-citation" href="#ref-glossary-14">[14]</a>:</dt>
+          <dd>(SSH) is a command interface and protocol for securely gaining access to a remote computer.</dd>
+        </div>
+        <div>
+          <dt>TLS / SSLv3 link<a class="source-citation" href="#ref-glossary-19">[19]</a>:</dt>
+          <dd>Secure Sockets Layer (SSL) is now legacy terminology, it refers to the now used Transport Layer Security (TLS) which provides a secure channel which encrypts the contents of each packet.</dd>
+        </div>
+        <div>
+          <dt>Mutual authentication<a class="source-citation" href="#ref-glossary-20">[20]</a>:</dt>
+          <dd>The process of both entities involved in a connection verifying each other.</dd>
+        </div>
+        <div>
+          <dt>X.509 certificate<a class="source-citation" href="#ref-glossary-21">[21]</a>:</dt>
+          <dd>a public key certificate with the X.509 attribute standard.</dd>
+        </div>
+        <div>
+          <dt>DER encoded X509:</dt>
+          <dd>Distinguished Encording Rules (DER<a class="source-citation" href="#ref-glossary-28">[28]</a>)</dd>
+        </div>
+        <div>
+          <dt>Identity key combination<a class="source-citation" href="#ref-glossary-29">[29]</a>:</dt>
+          <dd>A private key that is used for authentication in the SSH protocol which grants access to the corresponding public key which has been recognized as an authorized key.</dd>
+        </div>
+      </dl>
+    </section>
+    <section id="networking" class="section glossary-section" aria-labelledby="networking-title">
+      <h2 id="networking-title">Networking and Addressing</h2>
+      <dl class="glossary-entries">
+        <div>
+          <dt>TCP-based applications<a class="source-citation" href="#ref-glossary-13">[13]</a>:</dt>
+          <dd>Transmission Control Protocol (TCP) is a type of internet protocol suite which allows for a system to connect to the Internet. A TCP-based application means that the application networks based on TCP.</dd>
+        </div>
+        <div>
+          <dt>Client:</dt>
+          <dd>A software (user) which accesses a service made available by a server through a network.</dd>
+        </div>
+        <div>
+          <dt>Clocks are skewed:</dt>
+          <dd>For computers to know what time it is they must synchronize to International Atomic Time<a class="source-citation" href="#ref-glossary-32">[32]</a> - clock skew occurs when the current clock is running either faster or slower than the time which it is coordinating to.</dd>
+        </div>
+        <div>
+          <dt>IP address:</dt>
+          <dd>Identity Protocol (IP) version 4 or 6 – An address is the series of numbers which can be looked up on the system to send messages.</dd>
+        </div>
+        <div>
+          <dt>Network latency:</dt>
+          <dd>The amount of time it takes for data to travel from a source to a destination across a network.</dd>
+        </div>
+        <div>
+          <dt>Forwarded data:</dt>
+          <dd>A received message which has been sent from one node to another.</dd>
+        </div>
+        <div>
+          <dt>PORT<a class="source-citation" href="#ref-glossary-35">[35]</a>:</dt>
+          <dd>A specific location from the IP address represented as a 16-bit number.</dd>
+        </div>
+        <div>
+          <dt>Target port:</dt>
+          <dd>The intended location for the message to be sent</dd>
+        </div>
+        <div>
+          <dt>DNS server<a class="source-citation" href="#ref-glossary-37">[37]</a>:</dt>
+          <dd>Domain Name System (DNS) is a decentralized naming system for things connected to the Internet or a private network. It maps IP addresses with their underlying network protocol.</dd>
+        </div>
+        <div>
+          <dt>Hostname<a class="source-citation" href="#ref-glossary-42">[42]</a>:</dt>
+          <dd>The name of the computer which the program is running on.</dd>
+        </div>
+        <div>
+          <dt>Timeout values:</dt>
+          <dd>A set amount of time which the program tries to execute, but if it does not the program will terminate or move on.</dd>
+        </div>
+        <div>
+          <dt>UDP protocol<a class="source-citation" href="#ref-glossary-46">[46]</a>:</dt>
+          <dd>User Datagram Protocol (UDP) is similar to TCP but is a connectionless network, it is similar to sending a letter with an address on it – for the message to be sent, it contains the IP address with destination header and is later received.</dd>
+        </div>
+        <div>
+          <dt>Router:</dt>
+          <dd>A networking device which forwards data between computer networks on the Internet.</dd>
+        </div>
+      </dl>
+    </section>
+    <section id="data-format" class="section glossary-section" aria-labelledby="data-format-title">
+      <h2 id="data-format-title">Data Representation and Message Format</h2>
+      <dl class="glossary-entries">
+        <div>
+          <dt>Byte<a class="source-citation" href="#ref-glossary-23">[23]</a>:</dt>
+          <dd>A group of bits used to encode a character, like ‘a’.</dd>
+        </div>
+        <div>
+          <dt>Padding<a class="source-citation" href="#ref-glossary-24">[24]</a>:</dt>
+          <dd>A string consisting of a single “1” bit, followed by zero or more “0” bits</dd>
+        </div>
+        <div>
+          <dt>Payload<a class="source-citation" href="#ref-glossary-25">[25]</a>:</dt>
+          <dd>information passed down from the TCP /IP previous layer.<br>Cell is padded up to the cell length with padding bytes</dd>
+        </div>
+        <div>
+          <dt>Big-endian two-byte integers<a class="source-citation" href="#ref-glossary-27">[27]</a>:</dt>
+          <dd>The proprety of a byte string having its bytes positioned in order of decreasing significance.</dd>
+        </div>
+        <div>
+          <dt>ASCII string:</dt>
+          <dd>American Standard Code for Information Interchange (ASCII) represents text in computer and telecommunications – this is a character encoding standard.</dd>
+        </div>
+        <div>
+          <dt>Unix Epoch<a class="source-citation" href="#ref-glossary-30">[30]</a>:</dt>
+          <dd>The start of when Unix (a networked compmuter system) began recording time at 00:00:00 January 1, 1970.</dd>
+        </div>
+        <div>
+          <dt>Length:</dt>
+          <dd>The number of elements in a sequence.</dd>
+        </div>
+        <div>
+          <dt>FLAGS value<a class="source-citation" href="#ref-glossary-36">[36]</a>:</dt>
+          <dd>This is a set of ‘flags’ (represented as numbers) which control how the functions work.</dd>
+        </div>
+      </dl>
+    </section>
+    <section id="streams-and-state" class="section glossary-section" aria-labelledby="streams-and-state-title">
+      <h2 id="streams-and-state-title">Streams, Queues, and Program State</h2>
+      <dl class="glossary-entries">
+        <div>
+          <dt>Queuing data:</dt>
+          <dd>A queue is a collection of data which are kept in order which have been received</dd>
+        </div>
+        <div>
+          <dt>Stream data<a class="source-citation" href="#ref-glossary-38">[38]</a>:</dt>
+          <dd>A sequence of data element made available over time (like a conveyor belt).</dd>
+        </div>
+        <div>
+          <dt>Queued<a class="source-citation" href="#ref-glossary-40">[40]</a>:</dt>
+          <dd>A piece of data is in the queue or ‘line’ to be processed in the order which it was received.</dd>
+        </div>
+        <div>
+          <dt>State<a class="source-citation" href="#ref-glossary-41">[41]</a>:</dt>
+          <dd>A system designed to remember preceding events, which undergoes a transition (change in the current happenings of a program) – in tandem, these construct a state.</dd>
+        </div>
+        <div>
+          <dt>Reads:</dt>
+          <dd>Accessing and viewing the data</dd>
+        </div>
+        <div>
+          <dt>Writes:</dt>
+          <dd>Accessing and editing the data</dd>
+        </div>
+        <div>
+          <dt>Oldest data queued:</dt>
+          <dd>A queue is processed in first in first out (FIFO) ordering, meaning that the item which is next in the queue is the oldest.protocol</dd>
+        </div>
+      </dl>
+    </section>
+    <section id="network-security" class="section glossary-section" aria-labelledby="network-security-title">
+      <h2 id="network-security-title">Network Security</h2>
+      <dl class="glossary-entries">
+        <div>
+          <dt>Scanning<span class="glossary-missing-citation">[26]</span>:</dt>
+          <dd>Sending packets or requests to another system to gain information to be used in a subsequent attack.</dd>
+        </div>
+      </dl>
+    </section>
+    <section id="bibliography" class="section">
+      <h2>Bibliography</h2>
+      <ol id="references">
+        <li id="ref-glossary-1"><a href="https://en.wikipedia.org/wiki/Glossary_of_cryptographic_keys" target="_blank" rel="noopener noreferrer">https://en.wikipedia.org/wiki/Glossary_of_cryptographic_keys</a></li>
+        <li id="ref-glossary-2"><a href="https://en.wikipedia.org/wiki/Glossary_of_cryptographic_keys" target="_blank" rel="noopener noreferrer">https://en.wikipedia.org/wiki/Glossary_of_cryptographic_keys</a></li>
+        <li id="ref-glossary-3"><a href="https://en.wikipedia.org/wiki/Glossary_of_computer_science#P" target="_blank" rel="noopener noreferrer">https://en.wikipedia.org/wiki/Glossary_of_computer_science#P</a></li>
+        <li id="ref-glossary-4"><a href="https://csrc.nist.gov/glossary/term/advanced_encryption_standard" target="_blank" rel="noopener noreferrer">https://csrc.nist.gov/glossary/term/advanced_encryption_standard</a></li>
+        <li id="ref-glossary-5"><a href="https://csrc.nist.gov/glossary/term/oaep" target="_blank" rel="noopener noreferrer">https://csrc.nist.gov/glossary/term/oaep</a></li>
+        <li id="ref-glossary-6"><a href="https://csrc.nist.gov/glossary/term/mask_generation_function" target="_blank" rel="noopener noreferrer">https://csrc.nist.gov/glossary/term/mask_generation_function</a></li>
+        <li id="ref-glossary-7"><a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf" target="_blank" rel="noopener noreferrer">https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf</a></li>
+        <li id="ref-glossary-8"><a href="https://csrc.nist.gov/glossary/term/rsa" target="_blank" rel="noopener noreferrer">https://csrc.nist.gov/glossary/term/rsa</a></li>
+        <li id="ref-glossary-9"><a href="https://csrc.nist.gov/glossary/term/diffie_hellman" target="_blank" rel="noopener noreferrer">https://csrc.nist.gov/glossary/term/diffie_hellman</a></li>
+        <li id="ref-glossary-10"><a href="https://en.wikipedia.org/wiki/Glossary_of_computer_science#P" target="_blank" rel="noopener noreferrer">https://en.wikipedia.org/wiki/Glossary_of_computer_science#P</a></li>
+        <li id="ref-glossary-11"><a href="https://csrc.nist.gov/glossary/term/cryptographic_hash_value" target="_blank" rel="noopener noreferrer">https://csrc.nist.gov/glossary/term/cryptographic_hash_value</a></li>
+        <li id="ref-glossary-12"><a href="https://csrc.nist.gov/glossary/term/entropy" target="_blank" rel="noopener noreferrer">https://csrc.nist.gov/glossary/term/entropy</a></li>
+        <li id="ref-glossary-13"><a href="https://en.wikipedia.org/wiki/Glossary_of_computer_science#P" target="_blank" rel="noopener noreferrer">https://en.wikipedia.org/wiki/Glossary_of_computer_science#P</a></li>
+        <li id="ref-glossary-14"><a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf" target="_blank" rel="noopener noreferrer">https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf</a></li>
+        <li id="ref-glossary-15"><a href="https://spec.torproject.org/glossary.html" target="_blank" rel="noopener noreferrer">https://spec.torproject.org/glossary.html</a></li>
+        <li id="ref-glossary-16"><a href="https://spec.torproject.org/glossary.html" target="_blank" rel="noopener noreferrer">https://spec.torproject.org/glossary.html</a></li>
+        <li id="ref-glossary-17"><a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63-4.pdf" target="_blank" rel="noopener noreferrer">https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63-4.pdf</a></li>
+        <li id="ref-glossary-18"><a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63-4.pdf" target="_blank" rel="noopener noreferrer">https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63-4.pdf</a></li>
+        <li id="ref-glossary-19"><a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf" target="_blank" rel="noopener noreferrer">https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf</a></li>
+        <li id="ref-glossary-20"><a href="https://doi.org/10.6028/NIST.SP.1800-21" target="_blank" rel="noopener noreferrer">https://doi.org/10.6028/NIST.SP.1800-21</a></li>
+        <li id="ref-glossary-21"><a href="https://doi.org/10.6028/NIST.SP.800-57pt2r1" target="_blank" rel="noopener noreferrer">https://doi.org/10.6028/NIST.SP.800-57pt2r1</a></li>
+        <li id="ref-glossary-22"><a href="https://spec.torproject.org/glossary.html" target="_blank" rel="noopener noreferrer">https://spec.torproject.org/glossary.html</a></li>
+        <li id="ref-glossary-23"><a href="https://en.wikipedia.org/wiki/Glossary_of_computer_science#P" target="_blank" rel="noopener noreferrer">https://en.wikipedia.org/wiki/Glossary_of_computer_science#P</a></li>
+        <li id="ref-glossary-24"><a href="https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-106.pdf" target="_blank" rel="noopener noreferrer">https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-106.pdf</a></li>
+        <li id="ref-glossary-25"><a href="https://doi.org/10.6028/NIST.SP.800-113" target="_blank" rel="noopener noreferrer">https://doi.org/10.6028/NIST.SP.800-113</a></li>
+        <li id="ref-glossary-26"></li>
+        <li id="ref-glossary-27"><a href="https://csrc.nist.gov/glossary/term/big_endian" target="_blank" rel="noopener noreferrer">https://csrc.nist.gov/glossary/term/big_endian</a></li>
+        <li id="ref-glossary-28"><a href="https://csrc.nist.gov/glossary/term/der" target="_blank" rel="noopener noreferrer">https://csrc.nist.gov/glossary/term/der</a></li>
+        <li id="ref-glossary-29"><a href="https://doi.org/10.6028/NIST.IR.7966" target="_blank" rel="noopener noreferrer">https://doi.org/10.6028/NIST.IR.7966</a></li>
+        <li id="ref-glossary-30"><a href="https://learning.oreilly.com/library/view/the-sockets-networking/0131411551/ch01.html" target="_blank" rel="noopener noreferrer">https://learning.oreilly.com/library/view/the-sockets-networking/0131411551/ch01.html</a></li>
+        <li id="ref-glossary-31"><a href="https://doi.org/10.6028/NIST.IR.7966" target="_blank" rel="noopener noreferrer">https://doi.org/10.6028/NIST.IR.7966</a></li>
+        <li id="ref-glossary-32"><a href="https://en.wikipedia.org/wiki/International_Atomic_Time" target="_blank" rel="noopener noreferrer">https://en.wikipedia.org/wiki/International_Atomic_Time</a></li>
+        <li id="ref-glossary-33"><a href="https://spec.torproject.org/glossary.html" target="_blank" rel="noopener noreferrer">https://spec.torproject.org/glossary.html</a></li>
+        <li id="ref-glossary-34"><a href="https://spec.torproject.org/glossary.html" target="_blank" rel="noopener noreferrer">https://spec.torproject.org/glossary.html</a></li>
+        <li id="ref-glossary-35"><a href="https://beej.us/guide/bgnet/" target="_blank" rel="noopener noreferrer">https://beej.us/guide/bgnet/</a></li>
+        <li id="ref-glossary-36"><a href="https://beej.us/guide/bgnet/" target="_blank" rel="noopener noreferrer">https://beej.us/guide/bgnet/</a></li>
+        <li id="ref-glossary-37"><a href="https://en.wikipedia.org/wiki/Glossary_of_computer_science#domain_name_system" target="_blank" rel="noopener noreferrer">https://en.wikipedia.org/wiki/Glossary_of_computer_science#domain_name_system</a></li>
+        <li id="ref-glossary-38"><a href="https://en.wikipedia.org/wiki/Glossary_of_computer_science#stream" target="_blank" rel="noopener noreferrer">https://en.wikipedia.org/wiki/Glossary_of_computer_science#stream</a></li>
+        <li id="ref-glossary-39"><a href="https://spec.torproject.org/glossary.html" target="_blank" rel="noopener noreferrer">https://spec.torproject.org/glossary.html</a></li>
+        <li id="ref-glossary-40"><a href="https://en.wikipedia.org/wiki/Glossary_of_computer_science#domain_name_system" target="_blank" rel="noopener noreferrer">https://en.wikipedia.org/wiki/Glossary_of_computer_science#domain_name_system</a></li>
+        <li id="ref-glossary-41"><a href="https://en.wikipedia.org/wiki/Glossary_of_computer_science#domain_name_system" target="_blank" rel="noopener noreferrer">https://en.wikipedia.org/wiki/Glossary_of_computer_science#domain_name_system</a></li>
+        <li id="ref-glossary-42"><a href="https://beej.us/guide/bgnet/html/split/system-calls-or-bust.html#gethostnamewho-am-i" target="_blank" rel="noopener noreferrer">https://beej.us/guide/bgnet/html/split/system-calls-or-bust.html#gethostnamewho-am-i</a></li>
+        <li id="ref-glossary-43"><a href="https://spec.torproject.org/glossary.html" target="_blank" rel="noopener noreferrer">https://spec.torproject.org/glossary.html</a></li>
+        <li id="ref-glossary-44"><a href="https://spec.torproject.org/glossary.html" target="_blank" rel="noopener noreferrer">https://spec.torproject.org/glossary.html</a></li>
+        <li id="ref-glossary-45"><a href="https://spec.torproject.org/glossary.html" target="_blank" rel="noopener noreferrer">https://spec.torproject.org/glossary.html</a></li>
+        <li id="ref-glossary-46"><a href="https://beej.us/guide/bgnet/pdf/bgnet_usl_c_1.pdf" target="_blank" rel="noopener noreferrer">https://beej.us/guide/bgnet/pdf/bgnet_usl_c_1.pdf</a></li>
+      </ol>
+    </section>
   <nav id="appendices" class="section" aria-labelledby="appendices-title">
   <h2 id="appendices-title">Appendices</h2>
   <div style="display:flex;flex-wrap:wrap;gap:12px">
@@ -25,6 +430,12 @@
 </nav>
 
   <footer><span>Natalie Castro</span><time datetime="2026-11-04">11/04/2026</time></footer>
-</main>
+  </main>
+  <!-- The shared site script expects the definition panel to exist. -->
+  <aside id="definition" class="definition" role="region" aria-labelledby="definition-title" aria-live="polite" hidden>
+    <button type="button" aria-label="Close definition">×</button>
+    <h3 id="definition-title"></h3>
+    <p></p>
+  </aside>
 </body>
 </html>
