@@ -163,3 +163,30 @@ main{max-width:1560px;margin:40px auto;padding:64px clamp(40px,7vw,120px) 40px;w
 .tor-pin[hidden] {
     display: none !important;
 }
+
+/* Interactive critical code studies — scoped to avoid affecting Tor diagram. */
+.ccs-study { margin: 0 0 85px; }
+.ccs-figure { margin: 0; }
+.ccs-scroll { overflow-x: auto; }
+.ccs-stage { position: relative; width: 100%; min-width: 760px; aspect-ratio: 1660 / 850; isolation: isolate; }
+.ccs-art { display: block; width: 100%; height: 100%; }
+.ccs-marks rect { fill: #c91e25; fill-opacity: 0; stroke: #c91e25; stroke-width: 2.6; transition: fill-opacity .2s ease; }
+.ccs-marks rect.ccs-active { fill-opacity: .19; }
+.ccs-connectors { stroke: #c91e25; stroke-width: 2.7; fill: none; stroke-linejoin: round; }
+.ccs-dots { fill: #c91e25; }
+.ccs-flash { fill: #ef3038; fill-opacity: 0; pointer-events: none; }
+.ccs-flash.ccs-flashing { animation: ccs-flash-once .85s ease-out; }
+@keyframes ccs-flash-once { 0%,100% { fill-opacity: 0; } 30% { fill-opacity: .28; } }
+.ccs-label { position: absolute; padding: 0; border: 0; background: transparent; cursor: pointer; width: 18%; transform: translateY(-50%); z-index: 2; }
+.ccs-label img { display: block; width: 100%; max-width: 100%; height: auto; }
+.ccs-label:hover img, .ccs-label[aria-pressed="true"] img { filter: brightness(1.2); }
+.ccs-label:focus-visible { outline: 2px solid #a1c0e3; outline-offset: -8px; border-radius: 10px; }
+.ccs-hacker { left: -1%; top: 29.9%; }
+.ccs-conf-one { right: -1%; top: 20.6%; }
+.ccs-recognizing { right: -1%; top: 36.5%; }
+.ccs-conf-two { right: -1%; top: 63.5%; }
+.ccs-unexpected { left: -1%; top: 76.5%; width: 19%; }
+.ccs-descriptions { margin-top: 42px; }
+.ccs-descriptions h3 { color: var(--blue, #7f96ff); margin-bottom: 20px; font-size: 22px; }
+@media (max-width: 800px) { .ccs-stage { min-width: 850px; } }
+@media (prefers-reduced-motion: reduce) { .ccs-flash.ccs-flashing { animation: none; fill-opacity: .22; } }
