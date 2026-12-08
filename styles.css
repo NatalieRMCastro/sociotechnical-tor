@@ -113,3 +113,38 @@ main{max-width:1560px;margin:40px auto;padding:64px clamp(40px,7vw,120px) 40px;w
 .hero h1 {
   font-size: clamp(32px, 4vw, 64px);
 }
+
+/* Scoped to the replacement circuit; the original site's popups stay intact. */
+.tor-circuit{margin:50px 0 0;color:var(--body);background:transparent}
+.tor-circuit-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);align-items:center;gap:clamp(12px,3vw,48px);max-width:1150px;margin:auto}
+.tor-machine{position:relative;aspect-ratio:874/784;isolation:isolate;width:100%}
+.tor-machine>img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tor-route{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.tor-route .route-segment{opacity:0;clip-path:inset(0 100% 0 0);transition:clip-path 850ms linear;}
+.tor-route .route-segment.tracing{opacity:1;clip-path:inset(0 0 0 0)}
+.tor-pin{position:absolute;width:3.8%;height:auto;transform:translate(-32%,-15%);pointer-events:none;z-index:2}
+.tor-node{position:absolute;z-index:3;width:14%;padding:0;border:0;background:none;cursor:pointer;line-height:0;transform:translateY(-15%)}
+.tor-node img{display:block;width:100%;height:auto}
+.tor-node:hover,.tor-node[aria-expanded=true]{filter:drop-shadow(0 0 5px #68b9e7)}
+.tor-node.website{font:clamp(7px,1.2vw,14px)/1.15 'Courier New',monospace;color:white;background:#202936;border-top:5px solid #eee;border-radius:3px;padding:.45em .15em;box-shadow:0 2px 3px #000;text-align:center}
+.tor-node[hidden],.tor-pin[hidden]{display:none}
+.tor-mouse{position:absolute;z-index:4;left:83.5%;top:82%;width:15%;height:15%;border:0;background:transparent;cursor:pointer;border-radius:12px;padding:0;}
+.tor-mouse:not(:disabled):hover{box-shadow:0 0 14px #63b9ef99,inset 0 0 10px #63b9ef55}
+.tor-mouse:disabled{cursor:default}
+.tor-onion{min-width:0;text-align:center;align-self:center}
+.tor-onion svg{width:100%;max-width:330px;height:auto;overflow:visible;margin:auto}
+.tor-onion .onion-layer{transition:opacity .32s ease,transform .45s ease;transform-origin:150px 150px;transform-box:view-box}
+.tor-onion .onion-layer.shed{opacity:0;transform:scale(1.08);pointer-events:none}
+.tor-onion .onion-label{font:11px 'Courier New',monospace;fill:#fff;pointer-events:none;text-anchor:middle}
+.tor-onion .onion-label.dark{fill:#39212e}
+.tor-onion .onion-root{stroke:#b7a68a;stroke-width:1.4;fill:none}
+.tor-status{font:13px/1.55 'Courier New',monospace;color:var(--powder);text-align:center;margin:12px 0 0;min-height:3em}
+.tor-controls{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.tor-controls button,.tor-layer-defs button{font:12px/1.4 'Courier New',monospace;border:1px solid #50677e;border-radius:4px;background:#101821;color:#b9d6e9;padding:8px 12px;cursor:pointer}
+.tor-controls button:disabled{opacity:.45;cursor:default}
+.tor-layer-defs{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.tor-layer-defs button{font-size:10px;padding:5px 7px}
+.tor-circuit figcaption{font:11px/1.5 'Courier New',monospace;color:#a1c0e3;text-align:center;margin-top:18px}
+@media(max-width:600px){.tor-circuit-layout{grid-template-columns:1fr;gap:0}.tor-onion svg{max-width:190px}.tor-machine{grid-row:1}.tor-node.website{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.tor-route .route-segment,.tor-onion .onion-layer{transition:none!important}}
+
