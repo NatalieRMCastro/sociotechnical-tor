@@ -161,3 +161,55 @@ document.addEventListener("keydown", event => {
 
 window.addEventListener("scroll", hideSourcePreview, { passive: true });
 window.addEventListener("resize", hideSourcePreview);
+
+(() => {
+  const circuit = document.querySelector('#tor-interactive-circuit');
+  if (!circuit) return;
+  const nodes = [...circuit.querySelectorAll('.tor-node')];
+  const pins = [...circuit.querySelectorAll('.tor-pin')];
+  const segments = [...circuit.querySelectorAll('.route-segment')];
+  const layers = [...circuit.querySelectorAll('.onion-layer')];
+  const mouse = circuit.querySelector('.tor-mouse');
+  const next = circuit.querySelector('[data-tor-next]');
+  const reset = circuit.querySelector('[data-tor-reset]');
+  const status = circuit.querySelector('.tor-status');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const messages = [
+    'Client: message prepared. Click the mouse to begin.',
+    'Guard relay: outer Tor encryption layer removed.',
+    'Middle relay: second Tor encryption layer removed.',
+    'Exit relay: final Tor circuit layer removed.',
+    'Destination website: message delivered. HTTPS protection is separate.'
+  ];
+  let stage = 0, busy = false, timer;
+  function controls() { mouse.disabled = next.disabled = busy || stage === 4; }
+  function advance() {
+    if (busy || stage === 4) return;
+    busy = true; controls();
+    status.textContent = 'Message travelling to the next location…';
+    const segment = segments[stage];
+    segment.classList.add('tracing');
+    timer = setTimeout(() => {
+      stage++;
+      nodes[stage].hidden = pins[stage].hidden = false;
+      layers[stage - 1].classList.add('shed');
+      status.textContent = messages[stage];
+      busy = false; controls();
+    }, reduced.matches ? 0 : 850);
+  }
+  function restart() {
+    clearTimeout(timer); stage = 0; busy = false;
+    // The existing app.js handles popup closing and focus.
+    nodes.forEach((node,i) => { node.hidden = pins[i].hidden = i !== 0; });
+    segments.forEach(segment => { segment.style.transition = 'none'; segment.classList.remove('tracing'); });
+    layers.forEach(layer => { layer.style.transition = 'none'; layer.classList.remove('shed'); });
+    void circuit.offsetWidth;
+    segments.concat(layers).forEach(el => el.style.removeProperty('transition'));
+    status.textContent = messages[0]; controls();
+  }
+  mouse.addEventListener('click', advance);
+  next.addEventListener('click', advance);
+  reset.addEventListener('click', restart);
+  restart();
+})();
+
