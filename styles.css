@@ -148,3 +148,18 @@ main{max-width:1560px;margin:40px auto;padding:64px clamp(40px,7vw,120px) 40px;w
 @media(max-width:600px){.tor-circuit-layout{grid-template-columns:1fr;gap:0}.tor-onion svg{max-width:190px}.tor-machine{grid-row:1}.tor-node.website{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.tor-route .route-segment,.tor-onion .onion-layer{transition:none!important}}
 
+/* Correct pushpin dimensions */
+.tor-pin {
+    position: absolute;
+    width: 3.8% !important;
+    max-width: 35px !important;
+    height: auto !important;
+    object-fit: contain;
+    transform: translate(-32%, -15%);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.tor-pin[hidden] {
+    display: none !important;
+}
