@@ -213,3 +213,30 @@ window.addEventListener("resize", hideSourcePreview);
   restart();
 })();
 
+/* Each study has independent controls and marks; safe to append to app.js. */
+(() => {
+  document.querySelectorAll('.ccs-study').forEach(study => {
+    if (study.dataset.ccsReady) return;
+    study.dataset.ccsReady = 'true';
+    study.querySelectorAll('[data-ccs-target]').forEach(button => {
+      const mark = Array.from(study.querySelectorAll('[data-mark]'))
+        .find(el => el.dataset.mark === button.dataset.ccsTarget);
+      if (!mark) return;
+      button.addEventListener('click', () => {
+        const enabled = button.getAttribute('aria-pressed') !== 'true';
+        button.setAttribute('aria-pressed', String(enabled));
+        mark.classList.toggle('ccs-active', enabled);
+      });
+    });
+    const flash = study.querySelector('.ccs-flash');
+    let timer;
+    study.querySelector('[data-ccs-flash]')?.addEventListener('click', () => {
+      if (!flash) return;
+      clearTimeout(timer);
+      flash.classList.remove('ccs-flashing');
+      flash.getBoundingClientRect();
+      flash.classList.add('ccs-flashing');
+      timer = setTimeout(() => flash.classList.remove('ccs-flashing'), 900);
+    });
+  });
+})();
