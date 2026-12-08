@@ -124,17 +124,39 @@
 
   
   <!-- CODE STUDY 2: Copy this entire article to add another code window. -->
-<article class="code-study"><aside><h3>Description from a critical code studies perspective</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p></aside><div class="code-window"><div class="window-bar"><span class="filename">02 / forwarding.py</span></div><pre><code class="language-python"># ILLUSTRATIVE PSEUDOCODE · not production Tor
-# Replace this example with your chosen excerpt.
-def forward_packet(packet, relay_key):
-    layer = decrypt_layer(packet, relay_key)
-    next_hop = layer[&quot;next_hop&quot;]
-    payload = layer[&quot;payload&quot;]
-    send_to(next_hop, payload)
+<article class="ccs-study" aria-label="Critical code study: circuit_build.c">
+  <figure class="ccs-figure">
+    <div class="ccs-scroll">
+      <div class="ccs-stage ccs-circuit-build" style="aspect-ratio: 1400 / 460">
+        <svg class="ccs-art" viewBox="0 0 1400 460" role="img" aria-label="Tor circuit_build.c, lines 1040–1048, with three qualitative codes linked to the excerpt">
+          <image href="assets/ccs/circuit-build/code-window.webp" x="330" y="16" width="1056" height="428"/>
+          <g class="ccs-marks ccs-shared-marks" transform="translate(330 16)">
+            <!-- Each button has independent state; all refer to the same excerpt. -->
+            <rect data-mark="security" x="489" y="139" width="302" height="29"/>
+            <rect data-mark="anonymity" x="489" y="139" width="302" height="29"/>
+            <rect data-mark="traffic-analysis" x="489" y="139" width="302" height="29"/>
+            <rect class="ccs-shared-highlight" x="489" y="139" width="302" height="29"/>
+          </g>
+          <g class="ccs-connectors">
+            <path d="M356 49 H336 Q326 49 326 57 V386 Q326 395 356 395"/>
+            <path d="M270 100 H294 V344 H270 M253 222 H294 M294 222 H326"/>
+          </g>
+          <g class="ccs-dots"><circle cx="326" cy="222" r="8"/></g>
+        </svg>
+        <button class="ccs-label" style="left:0;top:21.74%;width:21%" type="button" data-ccs-target="security" aria-pressed="false"><img src="assets/ccs/circuit-build/security.webp" alt="Design motivated by security"></button>
+        <button class="ccs-label" style="left:0;top:48.26%;width:19.65%" type="button" data-ccs-target="anonymity" aria-pressed="false"><img src="assets/ccs/circuit-build/anonymity.webp" alt="Objective: anonymity"></button>
+        <button class="ccs-label" style="left:0;top:74.78%;width:21%" type="button" data-ccs-target="traffic-analysis" aria-pressed="false"><img src="assets/ccs/circuit-build/traffic-analysis.webp" alt="Objective: resistance to traffic analysis"></button>
+      </div>
+    </div>
+    <figcaption class="figure-note">Click each qualitative code to toggle its selection. All three codes refer to the same excerpt.</figcaption>
+  </figure>
+  <div class="columns ccs-descriptions">
+    <div><h3>Description from a critical code studies perspective</h3><p><!-- Add your description here. --></p></div>
+    <div><h3>Description from a systems level perspective</h3><p><!-- Add your description here. --></p></div>
+  </div>
+</article>
 
-# Helper functions here are placeholders.
-# Add your own code, interpretation, and sources.
-</code></pre><div class="mini-path">client <b>→</b> guard <b>→</b> middle <b>→</b> exit</div></div><aside><h3>Description from a systems level perspective</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p></aside></article></section>
+  <aside><h3>Description from a systems level perspective</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p></aside></article></section>
 <section class="section"><h2>Discussion</h2><div class="columns"><div><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p><p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p><p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p></div><div><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p><p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p><p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p></div></div><div class="split discussion-art"><div><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p><p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p><p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.
     <p>
   Your discussion of Tor goes here
