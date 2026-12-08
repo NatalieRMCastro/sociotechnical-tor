@@ -80,18 +80,50 @@
 <figcaption>Simplified circuit to an ordinary (clear-net) website. Three Tor relay encryption layers are removed; the fourth visual layer represents the payload, not an additional Tor encryption layer.</figcaption>
 </figure>
 </section>
-<section class="section code-section"><h2>Building Tor</h2><!-- CODE STUDY 1: Copy this entire article to add another code window. -->
-<article class="code-study"><aside><h3>Description from a critical code studies perspective</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p></aside><div class="code-window"><div class="window-bar"><span class="filename">01 / layering.py</span></div><pre><code class="language-python"># ILLUSTRATIVE PSEUDOCODE · not production Tor
-# Replace this example with your chosen excerpt.
-def wrap_message(message, relay_keys):
-    packet = message
-    for key in reversed(relay_keys):
-        packet = encrypt_layer(packet, key)
-    return packet
 
-# Each relay removes one layer.
-# encrypt_layer is a placeholder, not a library.
-</code></pre><div class="mini-path">client <b>→</b> guard <b>→</b> middle <b>→</b> exit</div></div><aside><h3>Description from a systems level perspective</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p></aside></article><!-- CODE STUDY 2: Copy this entire article to add another code window. -->
+  
+<section class="section code-section"><h2>Building Tor</h2><!-- CODE STUDY 1: Copy this entire article to add another code window. -->
+<article class="ccs-study" aria-label="Critical code study: connection_edge.c">
+  <figure class="ccs-figure">
+    <div class="ccs-scroll">
+      <div class="ccs-stage">
+        <svg class="ccs-art" viewBox="0 0 1660 850" role="img" aria-label="Tor connection_edge.c, lines 4093–4116, with qualitative coding annotations">
+          <image href="assets/ccs/connection-edge/code-window.webp" x="302" y="15" width="1056" height="820"/>
+          <g transform="translate(302 15)">
+            <rect class="ccs-flash" x="26" y="25" width="987" height="752" rx="15"/>
+            <g class="ccs-marks">
+              <rect data-mark="confidentiality-1" x="174" y="170" width="780" height="55"/>
+              <rect data-mark="recognizing" x="596" y="249" width="358" height="28"/>
+              <rect data-mark="confidentiality-2" x="174" y="458" width="780" height="108"/>
+              <rect data-mark="unexpected" x="174" y="573" width="780" height="171"/>
+            </g>
+          </g>
+          <g class="ccs-connectors">
+            <path d="M328 92 H284 Q278 92 278 99 V784 Q278 790 328 790 M278 271 H240 V254 H222"/>
+            <path d="M1256 212 H1300 V175 H1390"/>
+            <path d="M1256 278 H1300 V310 H1390"/>
+            <path d="M1256 506 H1300 V540 H1390"/>
+            <path d="M476 673 H350 V650 H230"/>
+          </g>
+          <g class="ccs-dots"><circle cx="278" cy="271" r="8"/><circle cx="1256" cy="212" r="8"/><circle cx="1256" cy="278" r="8"/><circle cx="1256" cy="506" r="8"/><circle cx="476" cy="673" r="8"/></g>
+        </svg>
+        <button class="ccs-label ccs-hacker" type="button" data-ccs-flash aria-label="Hacker pointer: flash entire excerpt"><img src="assets/ccs/connection-edge/hacker-pointer.webp" alt="Hacker pointer"></button>
+        <button class="ccs-label ccs-conf-one" type="button" data-ccs-target="confidentiality-1" aria-pressed="false"><img src="assets/ccs/connection-edge/confidentiality.webp" alt="Objective: confidentiality, lines 4096–4097"></button>
+        <button class="ccs-label ccs-recognizing" type="button" data-ccs-target="recognizing" aria-pressed="false"><img src="assets/ccs/connection-edge/recognizing-user.webp" alt="Recognizing the user, line 4099"></button>
+        <button class="ccs-label ccs-conf-two" type="button" data-ccs-target="confidentiality-2" aria-pressed="false"><img src="assets/ccs/connection-edge/confidentiality.webp" alt="Objective: confidentiality, lines 4107–4110"></button>
+        <button class="ccs-label ccs-unexpected" type="button" data-ccs-target="unexpected" aria-pressed="false"><img src="assets/ccs/connection-edge/unexpected-behavior.webp" alt="Objective: stopping unexpected behavior, lines 4111–4116"></button>
+      </div>
+    </div>
+    <figcaption class="figure-note">Click a qualitative code to toggle its highlight. Click the hacker pointer to identify the entire excerpt.</figcaption>
+  </figure>
+  <div class="columns ccs-descriptions">
+    <div><h3>Description from a critical code studies perspective</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p></div>
+    <div><h3>Description from a systems level perspective</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p></div>
+  </div>
+</article>
+
+  
+  <!-- CODE STUDY 2: Copy this entire article to add another code window. -->
 <article class="code-study"><aside><h3>Description from a critical code studies perspective</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p></aside><div class="code-window"><div class="window-bar"><span class="filename">02 / forwarding.py</span></div><pre><code class="language-python"># ILLUSTRATIVE PSEUDOCODE · not production Tor
 # Replace this example with your chosen excerpt.
 def forward_packet(packet, relay_key):
