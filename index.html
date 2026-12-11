@@ -1,6 +1,87 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Building Socio-Technical Minded Distributed Systems</title><meta name="description" content="An interactive essay exploring distributed systems and Tor architecture through a sociotechnical lens."><link rel="stylesheet" href="styles.css"><script src="app.js" defer></script>
 <script src="tor-handshake.js" defer></script>
+  <style>
+.library-figure {position:relative;width:100%;margin:0;container-type:inline-size;}
+.library-stage {position:relative;width:100%;aspect-ratio:1800/1056;background:#000;}
+.library-photo {position:absolute;top:0;left:0;width:78.222222%;height:100%;object-fit:contain;display:block;}
+.library-figure .library-overlay {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.library-region {fill:transparent;stroke:var(--blue,#7f96ff);stroke-width:2;vector-effect:non-scaling-stroke;transition:fill .25s ease;}
+.library-region.active {fill:rgba(127,150,255,.30);}
+.library-connector {stroke:var(--red,#dd4050);stroke-width:1.8;fill:none;vector-effect:non-scaling-stroke;}
+.library-port {fill:var(--red,#dd4050);}
+.library-callout {position:absolute;transform:translate(-50%,-50%);background:rgba(10,10,12,.94);border:1.5px solid var(--blue,#7f96ff);border-radius:4px;color:#fff;padding:clamp(4px,1cqw,8px) clamp(5px,1.1cqw,10px);font:12px/1.3 Arial,Helvetica,sans-serif;font-size:clamp(10px,2.1cqw,15px);white-space:nowrap;cursor:pointer;z-index:2;transition:background .2s;}
+.library-callout:hover,.library-callout.active {background:#20294b;}
+.library-deep {left:30.25%;top:33%;}
+.library-dark {left:89.1111%;top:55%;}
+.library-surface {left:89.1111%;top:78%;}
+.library-web-label {position:absolute;left:46.5667%;top:45.5%;transform:translate(-50%,-50%);color:#4059bd;font:600 clamp(12px,3cqw,23px)/1.3 Arial,sans-serif;white-space:nowrap;pointer-events:none;}
+
+  /* Page-specific layout refinements; shared site theme remains unchanged. */
+  #introduction .columns, #method .columns, #tor-overview .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    column-gap: clamp(32px, 7vw, 108px);
+    row-gap: 30px;
+  }
+  #introduction > h3 { margin-top: 44px; margin-bottom: 0; }
+  #introduction .research-question {
+    display: block;
+    padding-left: 1.25em;
+    text-indent: -1.25em;
+    text-align: left;
+    margin: .8em 0 0;
+    color: var(--body, #c7c7c5);
+  }
+  #introduction blockquote {
+    margin: 0 0 24px;
+    padding: 4px 0 4px 18px;
+    border-left: 2px solid var(--blue, #7f96ff);
+  }
+  #introduction blockquote p { margin: 0; }
+  #method .method-overview {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: 100ch;
+    margin: 0 auto 8px;
+  }
+  #method .method-autoethnography { grid-column: 1 / -1; }
+  #method .method-autoethnography p { max-width: 100ch; }
+  #method .columns h3 { margin-bottom: 24px; }
+  #dark-web > .split {
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.35fr);
+    gap: clamp(24px, 4vw, 64px);
+    align-items: center;
+  }
+  #dark-web .library-figure { min-width: 0; }
+  #dark-web .library-dark, #dark-web .library-surface {
+    max-width: 100%;
+  }
+  .library-callout:focus-visible {
+    outline: 2px solid var(--red, #dd4050);
+    outline-offset: 3px;
+  }
+  @media (max-width: 1000px) {
+    #dark-web > .split { grid-template-columns: minmax(0, 1fr); }
+    #dark-web .library-figure { max-width: 760px; margin: 0 auto; }
+  }
+  @media (max-width: 700px) {
+    #introduction .columns, #method .columns, #tor-overview .columns {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+    }
+    #introduction > h3 { margin-top: 30px; }
+    #method .method-overview { margin-bottom: 4px; }
+    #dark-web .library-dark, #dark-web .library-surface {
+      left: auto; right: 0; transform: translateY(-50%);
+    }
+    #dark-web .library-callout { padding: 4px 5px; }
+    #dark-web .library-web-label { font-size: clamp(10px, 2.8cqw, 16px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .library-region, .library-callout { transition: none; }
+  }
+</style>
 </head><body>
 <a class="sr-only" href="#introduction">Skip to introduction</a><main>
 <header class="hero"><div><h1>Building Socio-Technical Minded Distributed Systems:<br> A Case Study of the Dark Web Architecture</h1></div><img src="assets/3298ff05e205e95592a9f39461301743.jpg" alt="Illustration of a beige desktop computer displaying: A network is a social arrangement."></header>
@@ -18,9 +99,11 @@
       </blockquote>
 <p>For HCI researchers, this task is incredible complex to understand, and requires a different set of skills which many researchers are not trained with. Conversely, in the United States accredited universities are required to teach tech-ethics but it is not systematically implemented, many scholars of Computer Science Education characterize this as an uncommon practice \cite{garrett_more}}. In a recent review of distributed systems course syllabi, there are no mention of ethics, law, or policy in the courses \cite{abad_have_2021}. The skill required to build distributed systems requires intensive instruction, often which is not included in traditional information science courses; similarly the frameworks to analyze systems impacts are often not instructed in technical oriented courses. This contributes to the socio-technical gap, future evaluators and system designers are instructed with only half of the required competencies to critique and implement systems; further perpetuating potential harms constructed by seemingly benign systems. </p>
 
+    </div>
+    <div>
   <p>I argue, this gap may be addressed by considering the literal design of systems, and further contextualized by the policy and practice which additionally shape the system. To do so, I ask the following research questions: 
-1. What is the research process for developing implementable HCI-oriented design implications for distributed systems?
-2. What ways are values and affordances imbued in code which could support design implication derivation? 
+<span class="research-question">1. What is the research process for developing implementable HCI-oriented design implications for distributed systems?</span>
+<span class="research-question">2. What ways are values and affordances imbued in code which could support design implication derivation? </span>
 </p>
 
 <p>For analysis, I have selected using a critical code studies, to closely analyze the source code of The Tor Project. Tor is a value laden and contested system, which provides an interesting site for a case study. 15 Tor source code files were selected which compose the circuit construction and a portion of the Onion Services which are hosted through Tor. I qualitatively coded the source files using an inductive approach – particular focus was granted to what the developers have outlined as intention in their code and contrasted to the physical implementation of the system.</p>
@@ -44,7 +127,7 @@
   <h2 id="method-heading">Method</h2>
 
   <div class="columns">
-    <p>Software code serves as a grounding artifact of the literal implementation of a system. Within the source code, lives varying levels of abstraction – be it developers comments, variable names, or functions – these serve as representations for how the system behaves \cite{dourish_technomethodology}.  An analysis of abstractions, was presented in Dourish and Button’s technomethodology, however, is focused primarily on abstractions of user interfaces and authored when open source code was not yet a common practice (two years later Eric Raymond published The Cathedral and the Bazaar popularizing the use of open-source code; Dourish and Button further reccomend for ‘open implmentation’ and ‘translucent interfaces’.). This study attempted to draw from technomethodologies (and later critiques) of design implications through the use of critical code studies. A reflexive discussion of this process is presented in an auto-ethnography to explore its viability as a method in present-day HCI discourses. 
+    <p class="method-overview">Software code serves as a grounding artifact of the literal implementation of a system. Within the source code, lives varying levels of abstraction – be it developers comments, variable names, or functions – these serve as representations for how the system behaves \cite{dourish_technomethodology}.  An analysis of abstractions, was presented in Dourish and Button’s technomethodology, however, is focused primarily on abstractions of user interfaces and authored when open source code was not yet a common practice (two years later Eric Raymond published The Cathedral and the Bazaar popularizing the use of open-source code; Dourish and Button further reccomend for ‘open implmentation’ and ‘translucent interfaces’.). This study attempted to draw from technomethodologies (and later critiques) of design implications through the use of critical code studies. A reflexive discussion of this process is presented in an auto-ethnography to explore its viability as a method in present-day HCI discourses. 
 </p>
     <div>
       <h3>Critical Code Studies</h3>
@@ -57,12 +140,13 @@
     <h3>Data Analysis</h3>
     <p> In addition to the analysis, I preform a reflexive autoethnography to contribute a stronger understanding for how to document and instruct overlaps between distributed systems and HCI research. An autoethnography  uses a reflexive method with focus on the experience of a process and how the researcher's perspective changes throughout this \cite{ellis_autoethnography_2011}. I focus my autoethnography for the main research questions seeking to understand research processes to develop practical design implications based on affordances already present in the system construction. The goal of an authoethnography is not intended to be generalizable, instead to present a documentation of an experience which enables the reader to compare and contrast points of their lived experience to the writing \cite{ellis_autoethnography_2011}. 
       
-Once source files were selected for analysis, I utilized an inductive iterative approach to developing the codes \cite{bryant_grounded_2007, corbin_grounded_2000}. With respect to better understanding how to derive HCI-oriented design implications from program source code, I continued to iterate on the developed codes and memos while making additional coding passes on the source code documents. This process ensures that if a code is created later in the process, all other documents are then reviewed for instances of the code. After coding the selected files, I then turned to constructing concepts based on original inklings and reflections during the memoing process. This generated XX concepts: HERE, ARE, MY, CONCEPT, PLACEHOLDERES. XX TEASE FOR SOMETHING SURPRISING BASED ON THE CONCEPTS. 
+</p>
+<p>Once source files were selected for analysis, I utilized an inductive iterative approach to developing the codes \cite{bryant_grounded_2007, corbin_grounded_2000}. With respect to better understanding how to derive HCI-oriented design implications from program source code, I continued to iterate on the developed codes and memos while making additional coding passes on the source code documents. This process ensures that if a code is created later in the process, all other documents are then reviewed for instances of the code. After coding the selected files, I then turned to constructing concepts based on original inklings and reflections during the memoing process. This generated XX concepts: HERE, ARE, MY, CONCEPT, PLACEHOLDERES. XX TEASE FOR SOMETHING SURPRISING BASED ON THE CONCEPTS. 
 
 </p>
   </div>
 
-    <div>
+    <div class="method-autoethnography">
       <h3>Auto-Ethnography</h3>
 
       <p>In addition to the analysis, I preform an autoethnography to contribute a stronger understanding for how to document and instruct students in both critical code studies</p>
@@ -71,28 +155,13 @@ Once source files were selected for analysis, I utilized an inductive iterative 
 </section>
   
 <section class="section split internet"><figure class="figure web-art"><img src="assets/web.svg" alt="A blue binary globe with a retro web window asking who can see, connect, and remain anonymous." style="width:100%;height:auto;display:block" loading="lazy"></figure><div><h2>The Internet</h2><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p><p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p><p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p></div></section>
-<section class="section"><div class="split"><div><h2>The Dark Web</h2><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p><p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p><p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p></div>
+<section id="dark-web" class="section"><div class="split"><div><h2>The Dark Web</h2><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p><p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p><p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p></div>
   
-  <style>
-.library-figure {position:relative;width:100%;margin:0;container-type:inline-size;}
-.library-stage {position:relative;width:100%;aspect-ratio:1650/1056;background:#000;}
-.library-photo {position:absolute;top:0;left:0;width:85.333%;height:100%;object-fit:contain;display:block;}
-.library-figure .library-overlay {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
-.library-region {fill:transparent;stroke:var(--blue,#7f96ff);stroke-width:2;vector-effect:non-scaling-stroke;transition:fill .25s ease;}
-.library-region.active {fill:rgba(127,150,255,.30);}
-.library-connector {stroke:var(--red,#dd4050);stroke-width:1.8;fill:none;vector-effect:non-scaling-stroke;}
-.library-port {fill:var(--red,#dd4050);}
-.library-callout {position:absolute;transform:translate(-50%,-50%);background:rgba(10,10,12,.94);border:1.5px solid var(--blue,#7f96ff);border-radius:4px;color:#fff;padding:8px 10px;font:clamp(10px,2.4cqw,16px)/1.3 Arial,Helvetica,sans-serif;white-space:nowrap;cursor:pointer;z-index:2;transition:background .2s;}
-.library-callout:hover,.library-callout.active {background:#20294b;}
-.library-deep {left:33%;top:33%;}
-.library-dark {left:88%;top:55%;}
-.library-surface {left:88%;top:78%;}
-.library-web-label {position:absolute;left:50.8%;top:45.5%;transform:translate(-50%,-50%);color:#4059bd;font:600 clamp(12px,3cqw,23px)/1.3 Arial,sans-serif;white-space:nowrap;pointer-events:none;}
-</style>
+
 <figure class="figure library-figure">
   <div class="library-stage">
     <img class="library-photo" src="assets/IMG_8731.webp" alt="Compact library shelving illustrating different mechanisms of access to the web." loading="lazy">
-    <svg class="library-overlay" viewBox="0 0 1650 1056" aria-hidden="true">
+    <svg class="library-overlay" viewBox="0 0 1800 1056" aria-hidden="true">
       <!-- Deep web: compact shelving -->
       <polygon id="library-region-deep" class="library-region" points="630,408 763,354 763,1015 630,782"/>
       <!-- Dark web: selected collection -->
@@ -101,9 +170,9 @@ Once source files were selected for analysis, I utilized an inductive iterative 
       <polygon id="library-region-surface" class="library-region" points="925,817 1404,648 1404,805 1055,1050 925,1050"/>
       <path class="library-connector" d="M544.5 348.5 L544.5 390 L630 460"/>
       <circle class="library-port" cx="630" cy="460" r="5"/>
-      <path class="library-connector" d="M1230 692 L1370 580.8 L1452 580.8"/>
+      <path class="library-connector" d="M1230 692 L1470 580.8 H1604"/>
       <circle class="library-port" cx="1230" cy="692" r="5"/>
-      <path class="library-connector" d="M1404 745 L1452 823.68"/>
+      <path class="library-connector" d="M1404 745 L1500 823.68 H1604"/>
       <circle class="library-port" cx="1404" cy="745" r="5"/>
     </svg>
     <span class="library-web-label">“the web”</span>
@@ -117,18 +186,19 @@ Once source files were selected for analysis, I utilized an inductive iterative 
   const figure = document.querySelector('.library-figure');
   if (!figure) return;
   const buttons = figure.querySelectorAll('.library-callout');
-  buttons.forEach(button => {
-    button.addEventListener('click', () => {
+  const syncHighlights = () => {
+    buttons.forEach(button => {
       const region = figure.querySelector('#library-region-' + button.dataset.definition);
-      const wasActive = button.classList.contains('active');
-      buttons.forEach(item => item.classList.remove('active'));
-      figure.querySelectorAll('.library-region').forEach(item => item.classList.remove('active'));
-      if (!wasActive) {
-        button.classList.add('active');
-        region.classList.add('active');
-      }
+      const expanded = button.getAttribute('aria-expanded') === 'true';
+      button.classList.toggle('active', expanded);
+      if (region) region.classList.toggle('active', expanded);
     });
-  });
+  };
+  const observer = new MutationObserver(syncHighlights);
+  buttons.forEach(button => observer.observe(button, {
+    attributes: true, attributeFilter: ['aria-expanded']
+  }));
+  syncHighlights();
 })();
 </script>
 
@@ -136,8 +206,18 @@ Once source files were selected for analysis, I utilized an inductive iterative 
   
   <div class="columns wide"><div><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p><p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p><p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p></div><div><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p><p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p><p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p></div></div></section>
   
-<section class="section"><div class="split"><div><h2>Tor</h2><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p><p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p><p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p><p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p></div>
-</div>
+<section class="section" id="tor-overview">
+  <h2>Tor</h2>
+  <div class="columns">
+    <div>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+      <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p>
+    </div>
+    <div>
+      <p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p>
+      <p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p>
+    </div>
+  </div>
 
   <figure class="figure wide tor-circuit" id="tor-interactive-circuit">
 <div class="tor-circuit-layout"><div class="tor-onion">
@@ -247,12 +327,13 @@ Once source files were selected for analysis, I utilized an inductive iterative 
   </div>
 </article>
 
-  <aside><h3>Description from a systems level perspective</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p></aside></article></section>
-<section class="section"><h2>Discussion</h2><div class="columns"><div><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p><p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p><p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p></div><div><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p><p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p><p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p></div></div><div class="split discussion-art"><div><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p><p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p><p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.
+  <aside><h3>Description from a systems level perspective</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p></aside>
+</section>
+<section class="section"><h2>Discussion</h2><div class="columns"><div><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p><p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p><p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p></div><div><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p><p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p><p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p></div></div><div class="split discussion-art"><div><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p><p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p><p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p>
     <p>
   Your discussion of Tor goes here
   <a class="source-citation" href="#ref-tor">[5]</a>.
-</p></p></div><figure class="figure diagram"><img src="assets/room.svg" alt="Black-and-white line illustration of a person using a desktop computer in a small room." style="width:100%;height:auto;display:block" loading="lazy"></figure></div></section>
+</p></div><figure class="figure diagram"><img src="assets/room.svg" alt="Black-and-white line illustration of a person using a desktop computer in a small room." style="width:100%;height:auto;display:block" loading="lazy"></figure></div></section>
 
 <section id="bibliography" class="section">
   <h2>Bibliography</h2>
