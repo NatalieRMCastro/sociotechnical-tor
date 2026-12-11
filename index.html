@@ -71,7 +71,71 @@ Once source files were selected for analysis, I utilized an inductive iterative 
 </section>
   
 <section class="section split internet"><figure class="figure web-art"><img src="assets/web.svg" alt="A blue binary globe with a retro web window asking who can see, connect, and remain anonymous." style="width:100%;height:auto;display:block" loading="lazy"></figure><div><h2>The Internet</h2><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p><p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p><p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p></div></section>
-<section class="section"><div class="split"><div><h2>The Dark Web</h2><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p><p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p><p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p></div><figure class="figure"><div class="diagram image-callouts iceberg-callouts"><img src="assets/iceberg.svg" alt="A faceted iceberg with a small visible tip and large submerged body, used as a visibility metaphor." style="width:100%;height:auto;display:block" loading="lazy"><div class="hotspots"><button class="hotspot" type="button" data-definition="surface">Surface Web</button><button class="hotspot" type="button" data-definition="deep">Deep Web</button><button class="hotspot" type="button" data-definition="dark">Dark Web</button></div></div></figure></div><div class="columns wide"><div><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p><p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p><p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p></div><div><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p><p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p><p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p></div></div></section>
+<section class="section"><div class="split"><div><h2>The Dark Web</h2><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p><p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p><p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p></div>
+  
+  <style>
+.library-figure {position:relative;width:100%;margin:0;container-type:inline-size;}
+.library-stage {position:relative;width:100%;aspect-ratio:1650/1056;background:#000;}
+.library-photo {position:absolute;top:0;left:0;width:85.333%;height:100%;object-fit:contain;display:block;}
+.library-figure .library-overlay {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.library-region {fill:transparent;stroke:var(--blue,#7f96ff);stroke-width:2;vector-effect:non-scaling-stroke;transition:fill .25s ease;}
+.library-region.active {fill:rgba(127,150,255,.30);}
+.library-connector {stroke:var(--red,#dd4050);stroke-width:1.8;fill:none;vector-effect:non-scaling-stroke;}
+.library-port {fill:var(--red,#dd4050);}
+.library-callout {position:absolute;transform:translate(-50%,-50%);background:rgba(10,10,12,.94);border:1.5px solid var(--blue,#7f96ff);border-radius:4px;color:#fff;padding:8px 10px;font:clamp(10px,2.4cqw,16px)/1.3 Arial,Helvetica,sans-serif;white-space:nowrap;cursor:pointer;z-index:2;transition:background .2s;}
+.library-callout:hover,.library-callout.active {background:#20294b;}
+.library-deep {left:33%;top:33%;}
+.library-dark {left:88%;top:55%;}
+.library-surface {left:88%;top:78%;}
+.library-web-label {position:absolute;left:50.8%;top:45.5%;transform:translate(-50%,-50%);color:#4059bd;font:600 clamp(12px,3cqw,23px)/1.3 Arial,sans-serif;white-space:nowrap;pointer-events:none;}
+</style>
+<figure class="figure library-figure">
+  <div class="library-stage">
+    <img class="library-photo" src="assets/IMG_8731.webp" alt="Compact library shelving illustrating different mechanisms of access to the web." loading="lazy">
+    <svg class="library-overlay" viewBox="0 0 1650 1056" aria-hidden="true">
+      <!-- Deep web: compact shelving -->
+      <polygon id="library-region-deep" class="library-region" points="630,408 763,354 763,1015 630,782"/>
+      <!-- Dark web: selected collection -->
+      <polygon id="library-region-dark" class="library-region" points="1110,668 1230,640 1230,745 1110,790"/>
+      <!-- Surface web: exposed lower shelves -->
+      <polygon id="library-region-surface" class="library-region" points="925,817 1404,648 1404,805 1055,1050 925,1050"/>
+      <path class="library-connector" d="M544.5 348.5 L544.5 390 L630 460"/>
+      <circle class="library-port" cx="630" cy="460" r="5"/>
+      <path class="library-connector" d="M1230 692 L1370 580.8 L1452 580.8"/>
+      <circle class="library-port" cx="1230" cy="692" r="5"/>
+      <path class="library-connector" d="M1404 745 L1452 823.68"/>
+      <circle class="library-port" cx="1404" cy="745" r="5"/>
+    </svg>
+    <span class="library-web-label">“the web”</span>
+    <button type="button" class="library-callout library-deep" data-definition="deep">Deep Web</button>
+    <button type="button" class="library-callout library-dark" data-definition="dark">Dark Web</button>
+    <button type="button" class="library-callout library-surface" data-definition="surface">Surface Web</button>
+  </div>
+</figure>
+<script>
+(() => {
+  const figure = document.querySelector('.library-figure');
+  if (!figure) return;
+  const buttons = figure.querySelectorAll('.library-callout');
+  buttons.forEach(button => {
+    button.addEventListener('click', () => {
+      const region = figure.querySelector('#library-region-' + button.dataset.definition);
+      const wasActive = button.classList.contains('active');
+      buttons.forEach(item => item.classList.remove('active'));
+      figure.querySelectorAll('.library-region').forEach(item => item.classList.remove('active'));
+      if (!wasActive) {
+        button.classList.add('active');
+        region.classList.add('active');
+      }
+    });
+  });
+})();
+</script>
+
+</div>
+  
+  <div class="columns wide"><div><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p><p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p><p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p></div><div><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p><p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p><p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p></div></div></section>
+  
 <section class="section"><div class="split"><div><h2>Tor</h2><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p><p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p><p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p><p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p></div>
 </div>
 
