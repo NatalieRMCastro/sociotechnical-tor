@@ -58,7 +58,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offse
       </svg>
       <div class="person" style="--x:10%"><span class="monitor" aria-hidden="true"></span><strong>Alice</strong><small>Tor client</small></div>
       <div class="person" style="--x:50%"><span class="monitor" aria-hidden="true"></span><strong>Bob</strong><small>Guard relay</small></div>
-      <div class="person" style="--x:90%"><span class="monitor" aria-hidden="true"></span><strong>Carol</strong><small>Middle relay</small></div>
+      <div class="person" id="middle-relay" style="--x:90%" hidden><span class="monitor" aria-hidden="true"></span><strong>Carol</strong><small>Middle relay</small></div>
     </div>
   </div>
   <div class="controls">
@@ -115,6 +115,8 @@ const cells = [
 
 const positions = [[36,53], [26,36], [33,86], [76,53], [65,36], [30,11]];
 const canvas = document.querySelector('.canvas');
+const middleRelay = document.querySelector('#middle-relay');
+const extendStep = cells.findIndex(cell => cell.from === 'Alice' && cell.name === 'RELAY EXTEND');
 const viewport = document.querySelector('.viewport');
 const arrows = [...document.querySelectorAll('.wire')];
 const back = document.querySelector('#back');
@@ -146,6 +148,8 @@ const envelopes = cells.map((cell, index) => {
 function show(index) {
   selected = index;
   revealed = Math.max(revealed, index);
+  // Reveal Carol when Alice first sends RELAY EXTEND; reset on replay.
+  middleRelay.hidden = revealed < extendStep;
   const cell = cells[index];
   arrows.forEach((arrow, i) => {
     arrow.toggleAttribute('hidden', i > revealed);
