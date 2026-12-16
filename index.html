@@ -371,9 +371,25 @@
   </div>
 
   <div class="columns ccs-descriptions ccs-pair-discussion">
-    <h3>Discussion</h3>
-    <div><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p></div>
-    <div><p><!-- Add the second column of the shared discussion here. --></p></div>
+    <h3>Anonymity</h3>
+    <div><p>Throughout the source files, Tor developers use the term “anonymous” and “anonymity” to either describe the function of the code in the comments, or are naming variables like “allow_non_anonymous_connection”. These points are frequently critical in circuit design, and rely on cryptography. To achieve anonymity, the developers have implemented multiple cryptographic handshakes. 
+</p>
+    <p>
+      This example features code from the “circuit_build.c” file – this is one of the main files which constructs the multi-hop circuit which carries encrypted client traffic from their computer to the website or Onion Service which the client is trying to access. The excerpted code is part of the circuit_send_first_onion_skin function which is responsible for initiating a cryptographic handshake with the first relay to establish keys. This section of code has identified that the tunnel is multi-hop, so the next message will be passed to a middle relay after the cryptographic keys have been determined. Lines 1045 and 1046 then identify what the base channel usage should be and then proceeds after line 1047 to determine which kind of cell to create based on if any encryption keys are currently possessed. 
+    </p>
+    <p>
+      Within the developers comment on lines 1040 to 1043, this demonstrates one design motivation: security; and two objectives: anonymity and resistance to traffic analysis. The multi-hop tunnel, which is generally afforded by the Tor architecture allows for using a multi-node system to obscure the origin of a web request. 
+    </p></div>
+    <div><p>Anonymity also occurs in the code to describe features of the architecture. In the code example above, the traffic is characterized to desire anonymity and protection from traffic analysis. These objectives affords the design intent of security by ensuring the cell is “padded” which is a technique to further obscure the user – this is indicated through the developer comment as a strategy to provide “anonymity and protection”.
+</p>
+      <p>
+        While the Tor developer’s hold anonymity as a value, design motivations are also shaped by external factors. In multiple instances throughout the code, the developers indicate a shift in design as a result of bugs, attacks, external publications about Tor, or other specifications. In the example below from the “connection_edge.c” file, the developers are leaving a comment in where they pose a rhetorical question to help a reader understand the features of the code. 
+      </p>
+      <p>
+        After the developer asked “How much should we...” they then proceed to explain a shift in historic design; the shift was motivated by a bug identified in the Tor source code, and an arXiv paper. The paper the developers cited explored how the bug created a point where correlation attacks can happen. The  authors of the paper contribute a new set of attacks, and  contribute a discussion of how to defend against such attacks. This requires relay operators, part of the physical Tor infrastructure, to shift their practice \cite{greschbach_effect}. While anonymity is a value held by the developers, it is also influenced by the ecosystem of stakeholders and individuals who care about The Tor Project.  
+      </p>
+    
+    </div>
   </div>
 </article>
 <script>
