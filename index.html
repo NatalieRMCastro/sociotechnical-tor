@@ -45,16 +45,17 @@
     max-width: 100ch;
     margin: 0 auto 8px;
   }
-  #method .method-autoethnography { grid-column: 1 / -1; }
+  #method .method-autoethnography { grid-column: 1; }
+  #method .method-globe { min-width: 0; min-height: 0; align-self: center; }
   #method .method-autoethnography p { max-width: 100ch; }
   #method .columns h3 { margin-bottom: 24px; }
-  #dark-web > .split {
-    grid-template-columns: minmax(0, .85fr) minmax(0, 1.35fr);
+  .internet {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
     gap: clamp(24px, 4vw, 64px);
     align-items: center;
   }
-  #dark-web .library-figure { min-width: 0; }
-  #dark-web .library-dark, #dark-web .library-surface {
+  .internet .library-figure { min-width: 0; }
+  .internet .library-dark, .internet .library-surface {
     max-width: 100%;
   }
   .library-callout:focus-visible {
@@ -62,8 +63,8 @@
     outline-offset: 3px;
   }
   @media (max-width: 1000px) {
-    #dark-web > .split { grid-template-columns: minmax(0, 1fr); }
-    #dark-web .library-figure { max-width: 760px; margin: 0 auto; }
+    .internet { grid-template-columns: minmax(0, 1fr); }
+    .internet .library-figure { max-width: 760px; margin: 0 auto; }
   }
   @media (max-width: 700px) {
     #introduction .columns, #method .columns, #tor-overview .columns {
@@ -72,15 +73,67 @@
     }
     #introduction > h3 { margin-top: 30px; }
     #method .method-overview { margin-bottom: 4px; }
-    #dark-web .library-dark, #dark-web .library-surface {
+    .internet .library-dark, .internet .library-surface {
       left: auto; right: 0; transform: translateY(-50%);
     }
-    #dark-web .library-callout { padding: 4px 5px; }
-    #dark-web .library-web-label { font-size: clamp(10px, 2.8cqw, 16px); }
+    .internet .library-callout { padding: 4px 5px; }
+    .internet .library-web-label { font-size: clamp(10px, 2.8cqw, 16px); }
   }
   @media (prefers-reduced-motion: reduce) {
     .library-region, .library-callout { transition: none; }
   }
+</style>
+  <style>
+    /* Shared CCS comparison: two independent interactive excerpts, one discussion. */
+    .ccs-pair-tabs { display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin:0 0 24px; }
+    .ccs-pair-tabs button { padding:12px 18px; border:1px solid #52596d; border-radius:6px; background:#151720; color:var(--body); font:14px/1.4 'Courier New',monospace; cursor:pointer; }
+    .ccs-pair-tabs button[aria-selected="true"] { color:var(--blue); border-color:var(--blue); background:#1b243c; }
+    .ccs-pair-tabs button:hover { border-color:var(--blue); }
+    .ccs-pair [role="tabpanel"][hidden] { display:none; }
+    .ccs-dns-ttl { container-type:inline-size; }
+    .ccs-dns-ttl .ccs-ttl-label { background:#202833; color:#fff; border:1px solid #323c4b; border-radius:6px; overflow:hidden; box-shadow:0 3px 4px #0009; height:auto; text-align:center; }
+    .ccs-ttl-bar { display:block; height:1.15cqw; min-height:8px; background:#fff; position:relative; }
+    .ccs-ttl-bar::before { content:""; display:block; position:absolute; background:#d9c8ad; width:.7cqw; height:.5cqw; left:.45cqw; top:.3cqw; }
+    .ccs-ttl-label-text { display:block; padding:1.3cqw .3cqw; font:600 1.65cqw/1.15 Arial,Helvetica,sans-serif; letter-spacing:.015em; }
+    .ccs-ttl-label:hover, .ccs-ttl-label[aria-pressed="true"] { background:#303e51; }
+    .ccs-pair-discussion { row-gap:0; align-items:start; }
+    .ccs-pair-discussion h3 { grid-column:1 / -1; }
+  </style>
+<style id="glossary-tooltip-style">
+.glossary-term { color:var(--site-blue,var(--blue,#7f96ff)); cursor:help; }
+.glossary-term:hover,.glossary-term:focus-visible { text-decoration:underline; text-underline-offset:.12em; }
+.glossary-term:focus-visible { outline:1px solid currentColor; outline-offset:2px; border-radius:2px; }
+.glossary-preview { z-index:101; }
+.glossary-preview-title { display:block; margin-bottom:6px; color:#23458c; }
+.glossary-preview-definition { white-space:pre-line; }
+</style>
+<style>
+.essay-ending .ending-row {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,6vw,104px);align-items:center}
+.essay-ending h3 {margin:0 0 1.25rem}
+.essay-ending .ending-row + .ending-row {margin-top:clamp(42px,5vw,80px);align-items:start}
+.essay-ending figure {margin:0;width:100%;padding:0}
+.essay-ending figure img {display:block;width:100%;height:auto}
+.essay-ending .ending-text {columns:2;column-gap:clamp(36px,6vw,104px);margin-top:clamp(32px,4vw,64px)}
+.essay-ending p {orphans:3;widows:3}
+.essay-ending p:last-child {margin-bottom:0}
+@media(max-width:840px){
+.essay-ending .ending-row {grid-template-columns:1fr;gap:32px}
+.essay-ending .ending-text {columns:1}
+.essay-ending figure {max-width:540px;margin-inline:auto}
+}
+</style>
+<style>
+#autoethnography .columns > * {min-width:0}
+#autoethnography h3 {margin-top:0}
+#autoethnography > h3, #autoethnography .ae-method, #autoethnography .ae-close {margin-top:clamp(2rem,4vw,4rem)}
+#autoethnography .ae-method figure {margin:0;align-self:start;width:100%}
+#autoethnography figure a {display:block;font-size:.85em}
+#autoethnography figure span {display:inline-block;margin-top:.65rem}
+#autoethnography .ae-close {max-width:74ch;margin-inline:auto}
+@media(max-width:800px){
+ #autoethnography .columns {grid-template-columns:1fr;gap:1rem}
+ #autoethnography .ae-method figure {order:2}
+}
 </style>
 </head><body>
 <a class="sr-only" href="#introduction">Skip to introduction</a><main>
@@ -90,14 +143,14 @@
   <h2>Introduction</h2>
   <div class="columns">
     <div>
-      <p>HCI research frequently presents ‘implications for design’ in discussion sections of their papers, however, much of the implications provide abstract values which the system must adhere to – not literal recommendations for changes in the source code. In Dourish’s canonical “Implications for Design” article, he presents a methodological critique of how ethnographic research requires one to report on design implications, \cite{dourish_implications}. He further purports that design is intended to mitigate the socio-technical gap, which may be defined as ”the great divide between what we know we must support socially and what we can support technically” \cite{ackerman_implications}. Design has been argued to have potential to shape the ways systems interact with the world around them, yet many design implications presented by HCI researchers are deficient to adequately inform the design of the system. The siloed nature of HCI, which is inherently evaluative, and research on the construction of distributed systems, which is inherently technical, allows for systems to be developed without consideration for potential harm. For example, The Tor Project provides a distributed system, reliant on volunteer operators, with the goal of providing its users freedom from internet monitoring and internet censorship. Conversely, for some users, Tor is a gateway to accessing and hosting ”The Dark Web”, a section of the internet which is known for illicit marketplaces and hubs for sexual abuse material. Despite the developers’ intention, they are not deployed in a vacuum.</p>
+      <p>HCI research frequently presents ‘implications for design’ in discussion sections of their papers, however, much of the implications provide abstract values which the system must adhere to – not literal recommendations for changes in the source code. In Dourish’s canonical “Implications for Design” article, he presents a methodological critique of how ethnographic research requires one to report on design implications, <a class="source-citation" href="#ref-dourish">[1]</a>. He further purports that design is intended to mitigate the socio-technical gap, which may be defined as ”the great divide between what we know we must support socially and what we can support technically” <a class="source-citation" href="#ref-ackerman">[2]</a>. Design has been argued to have potential to shape the ways systems interact with the world around them, yet many design implications presented by HCI researchers are deficient to adequately inform the design of the system. The siloed nature of HCI, which is inherently evaluative, and research on the construction of distributed systems, which is inherently technical, allows for systems to be developed without consideration for potential harm. For example, The Tor Project provides a distributed system, reliant on volunteer operators, with the goal of providing its users freedom from internet monitoring and internet censorship. Conversely, for some users, Tor is a gateway to accessing and hosting ”The Dark Web”, a section of the internet which is known for illicit marketplaces and hubs for sexual abuse material. Despite the developers’ intention, they are not deployed in a vacuum.</p>
 
-      <p>Builders of these systems wield power over the social shaping of our world, as technology mediates much of our interactions. Presented by Ackerman, the socio-technical  gap is a point for understanding where systems cannot achieve the desired practice of users. The socio of the socio-technical systems imbue value and potential use cases in practice. The technical of socio-technical systems is intrinsically complex, even for those who have training in the concept; for example, the statement by Diego Ongaro <a class="source-citation" href="#ref-ongaro">[11]</a>, creator of RAFT (a system WHICH...), stated: 
+      <p>Builders of these systems wield power over the social shaping of our world, as technology mediates much of our interactions. Presented by Ackerman, the socio-technical  gap is a point for understanding where systems cannot achieve the desired practice of users. The socio of the socio-technical systems imbue value and potential use cases in practice. The technical of socio-technical systems is intrinsically complex, even for those who have training in the concept; for example, the statement by Diego Ongaro <a class="source-citation" href="#ref-ongaro">[11]</a>, creator of RAFT (a system used to establish consensus), stated: 
 </p>
       <blockquote cite="https://files.usenix.org/s3fs-public/cdn/atc14-paper-ongaro.pdf">
         <p>"In an informal survey of attendees at NSDI 2012, we found few people who were comfortable with Paxos, even among seasoned researchers. We struggled with Paxos ourselves; we were not able to understand the complete protocol until after reading several simplified explanations and designing our own alternative protocol, a process that took almost a year."</p>
       </blockquote>
-<p>For HCI researchers, this task is incredible complex to understand, and requires a different set of skills which many researchers are not trained with. Conversely, in the United States accredited universities are required to teach tech-ethics but it is not systematically implemented, many scholars of Computer Science Education characterize this as an uncommon practice \cite{garrett_more}}. In a recent review of distributed systems course syllabi, there are no mention of ethics, law, or policy in the courses \cite{abad_have_2021}. The skill required to build distributed systems requires intensive instruction, often which is not included in traditional information science courses; similarly the frameworks to analyze systems impacts are often not instructed in technical oriented courses. This contributes to the socio-technical gap, future evaluators and system designers are instructed with only half of the required competencies to critique and implement systems; further perpetuating potential harms constructed by seemingly benign systems. </p>
+<p>For HCI researchers, this task is incredible complex to understand, and requires a different set of skills which many researchers are not trained with. Conversely, in the United States accredited universities are required to teach tech-ethics but it is not systematically implemented, many scholars of Computer Science Education characterize this as an uncommon practice <a class="source-citation" href="#ref-garrett">[8]</a>. In a recent review of distributed systems course syllabi, there are no mention of ethics, law, or policy in the courses <a class="source-citation" href="#ref-abad">[10]</a>. The skill required to build distributed systems requires intensive instruction, often which is not included in traditional information science courses; similarly the frameworks to analyze systems impacts are often not instructed in technical oriented courses. This contributes to the socio-technical gap, future evaluators and system designers are instructed with only half of the required competencies to critique and implement systems; further perpetuating potential harms constructed by seemingly benign systems. </p>
 
     </div>
     <div>
@@ -111,7 +164,7 @@
 <p>Throughout this process, I document my experience and present a reflexive auto-ethnography of the research process to contribute to a better understanding of RQ1. In tandem, these analyses attempt to provide a case study of how values are currently imbued in code, and to present connections to the canonical understanding of design implications within HCI. Both HCI and distributed system research are organized around better understanding a system; however, the fields hold disparate methodologies to come to their research findings. Design implications must be implementable; through a dual part research method I contribute an understanding of processes in mitigating the socio-technical gap through a reflexive analysis of a critical code studies. </p>
 
 <p>
-  As a result of qualitative analysis, I identified two types of design implications in the code: objective level and motivation. Objectives are understood through an affordances perspective; an is directly connected to a concrete implementation in the source code. Design Motivations are reported external influences from the developers which indicate why the code functions or preforms in a certain way. For example, a type of design motivation could be changing a systems function in response to a type of attack or monitoring, like traffic analysis. In addition to objectives and design motivation an understanding of how developers have conceptualized the user are relevant to these analysis as it demonstrates ways which the user of the system are considered within a systems design.  [SOMETHING HERE ABOUT THE AUTO-ETHNOGRAPHY]. 
+  As a result of qualitative analysis, I identified two types of design implications in the code: objective level and motivation. Objectives are understood through an affordances perspective; an is directly connected to a concrete implementation in the source code. Design Motivations are reported external influences from the developers which indicate why the code functions or preforms in a certain way. For example, a type of design motivation could be changing a systems function in response to a type of attack or monitoring, like traffic analysis. In addition to objectives and design motivation an understanding of how developers have conceptualized the user are relevant to these analysis as it demonstrates ways which the user of the system are considered within a systems design.  
 </p>
 
 <p>This research contributes a discussion of how to conceive design implications which are concrete and may be implemented into a system. I position critical code studies as an appropriate method to generate such design implications; this type of analysis may serve fruitful to organize HCI and distributed systems scholars around a common artifact – code. 
@@ -119,15 +172,13 @@
 
     </div>
   </div>
-
-  <h3>A Case Study of the Tor Architecture</h3>
 </section>
 
 <section id="method" class="section" aria-labelledby="method-heading">
   <h2 id="method-heading">Method</h2>
 
   <div class="columns">
-    <p class="method-overview">Software code serves as a grounding artifact of the literal implementation of a system. Within the source code, lives varying levels of abstraction – be it developers comments, variable names, or functions – these serve as representations for how the system behaves \cite{dourish_technomethodology}.  An analysis of abstractions, was presented in Dourish and Button’s technomethodology, however, is focused primarily on abstractions of user interfaces and authored when open source code was not yet a common practice (two years later Eric Raymond published The Cathedral and the Bazaar popularizing the use of open-source code; Dourish and Button further reccomend for ‘open implmentation’ and ‘translucent interfaces’.). This study attempted to draw from technomethodologies (and later critiques) of design implications through the use of critical code studies. A reflexive discussion of this process is presented in an auto-ethnography to explore its viability as a method in present-day HCI discourses. 
+    <p class="method-overview">Software code serves as a grounding artifact of the literal implementation of a system. Within the source code, lives varying levels of abstraction – be it developers comments, variable names, or functions – these serve as representations for how the system behaves <a class="source-citation" href="#ref-dourish-technomethodology">[14]</a>.  An analysis of abstractions, was presented in Dourish and Button’s technomethodology, however, is focused primarily on abstractions of user interfaces and authored when open source code was not yet a common practice (two years later Eric Raymond published The Cathedral and the Bazaar popularizing the use of open-source code; Dourish and Button further reccomend for ‘open implmentation’ and ‘translucent interfaces’.). This study attempted to draw from technomethodologies (and later critiques) of design implications through the use of critical code studies. A reflexive discussion of this process is presented in an auto-ethnography to explore its viability as a method in present-day HCI discourses. 
 </p>
     <div>
       <h3>Critical Code Studies</h3>
@@ -138,29 +189,26 @@
     </div>
   <div>
     <h3>Data Analysis</h3>
-    <p> In addition to the analysis, I preform a reflexive autoethnography to contribute a stronger understanding for how to document and instruct overlaps between distributed systems and HCI research. An autoethnography  uses a reflexive method with focus on the experience of a process and how the researcher's perspective changes throughout this \cite{ellis_autoethnography_2011}. I focus my autoethnography for the main research questions seeking to understand research processes to develop practical design implications based on affordances already present in the system construction. The goal of an authoethnography is not intended to be generalizable, instead to present a documentation of an experience which enables the reader to compare and contrast points of their lived experience to the writing \cite{ellis_autoethnography_2011}. 
+    <p> In addition to the analysis, I preform a reflexive autoethnography to contribute a stronger understanding for how to document and instruct overlaps between distributed systems and HCI research. An autoethnography  uses a reflexive method with focus on the experience of a process and how the researcher's perspective changes throughout this <a class="source-citation" href="#ref-ellis-autoethnography">[15]</a>. I focus my autoethnography for the main research questions seeking to understand research processes to develop practical design implications based on affordances already present in the system construction. The goal of an authoethnography is not intended to be generalizable, instead to present a documentation of an experience which enables the reader to compare and contrast points of their lived experience to the writing <a class="source-citation" href="#ref-ellis-autoethnography">[15]</a>. 
       
 </p>
-<p>Once source files were selected for analysis, I utilized an inductive iterative approach to developing the codes \cite{bryant_grounded_2007, corbin_grounded_2000}. With respect to better understanding how to derive HCI-oriented design implications from program source code, I continued to iterate on the developed codes and memos while making additional coding passes on the source code documents. This process ensures that if a code is created later in the process, all other documents are then reviewed for instances of the code. After coding the selected files, I then turned to constructing concepts based on original inklings and reflections during the memoing process. This generated XX concepts: HERE, ARE, MY, CONCEPT, PLACEHOLDERES. XX TEASE FOR SOMETHING SURPRISING BASED ON THE CONCEPTS. 
-
+<p>Once source files were selected for analysis, I utilized an inductive iterative approach to developing the codes <a class="source-citation" href="#ref-bryant-grounded">[16]</a> <a class="source-citation" href="#ref-corbin-strauss-2008">[17]</a>. With respect to better understanding how to derive HCI-oriented design implications from program source code, I continued to iterate on the developed codes and memos while making additional coding passes on the source code documents. This process ensures that if a code is created later in the process, all other documents are then reviewed for instances of the code. After coding the selected files, I then turned to constructing concepts based on original inklings and reflections during the memoing process. This generated a framework focusing on objectives and design motivations. An understanding of how these objectives and design motivations are often made sense of through developer comments.
 </p>
   </div>
 
     <div class="method-autoethnography">
       <h3>Auto-Ethnography</h3>
 
-      <p>In addition to the analysis, I preform an autoethnography to contribute a stronger understanding for how to document and instruct students in both critical code studies</p>
+      <p>Autoethnography seeks to analyze personal experience to understand a process of cultural experience <a class="source-citation" href="#ref-ellis-autoethnography">[15]</a>. The origins of autoethnographers represented a turn for social sciences to reflect on ”what research is and how research should be done” by engaging in a reflexive practice around the research method itself – similarly, autoethnography allows for one’s positionality to play a role in interpreting research findings <a class="source-citation" href="#ref-ellis-autoethnography">[15]</a>. For this research, I have employed autoethnography to reflect on the process of understanding a value-laden system’s source code from a critical HCI oriented perspecitve. Throughout the research, I maintained memos and reflections on my thought process and order when selecting and preparing the case study. For synthesis, I select and reflect on moments in which are evocative in representing the application of critical code studies, and how I believe it interacts with the concept “design implications”. In synthesis, I provide a layered account, of the research process and are contextualized through the invocations of additional scholarship from HCI, distributed systems, and records and analyses of the Tor project.
+</p>
     </div>
+    <figure class="figure web-art method-globe"><img src="assets/web.svg" alt="A blue binary globe with a retro web window asking who can see, connect, and remain anonymous." style="width:100%;height:auto;display:block" loading="lazy"></figure>
   </div>
 </section>
   
-<section class="section split internet"><figure class="figure web-art"><img src="assets/web.svg" alt="A blue binary globe with a retro web window asking who can see, connect, and remain anonymous." style="width:100%;height:auto;display:block" loading="lazy"></figure><div><h2>The Internet</h2><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p><p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p><p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p></div></section>
-<section id="dark-web" class="section"><div class="split"><div><h2>The Dark Web</h2><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p><p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p><p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p></div>
-  
-
-<figure class="figure library-figure">
+<section class="section split internet"><figure class="figure library-figure">
   <div class="library-stage">
-    <img class="library-photo" src="assets/IMG_8731.webp" alt="Compact library shelving illustrating different mechanisms of access to the web." loading="lazy">
+    <img class="library-photo" src="assets/IMG_8731.jpeg" alt="Compact library shelving illustrating different mechanisms of access to the web." loading="lazy">
     <svg class="library-overlay" viewBox="0 0 1800 1056" aria-hidden="true">
       <!-- Deep web: compact shelving -->
       <polygon id="library-region-deep" class="library-region" points="630,408 763,354 763,1015 630,782"/>
@@ -180,7 +228,11 @@
     <button type="button" class="library-callout library-dark" data-definition="dark">Dark Web</button>
     <button type="button" class="library-callout library-surface" data-definition="surface">Surface Web</button>
   </div>
-</figure>
+</figure><div><h2>The Internet</h2>
+  
+  <p>The development of the Internet has afforded vast reconfigurations of our communication; giving rise to a shifting power across the globe as individuals in distinct regions. The vast ubiquity of the internet and its distributed control structures has proven difficult to regulate placing question on whose responsibility to develop polices <a class="source-citation" href="#ref-lessig">[7]</a> <a class="source-citation" href="#ref-collier-privacy">[18]</a>. Furthermore, the Internet has shifted concepts of public and private in our most intimate spaces; what previously had to be monitored may now be easily searched due to the records produced by internet service providers (ISPs), website cookies, et cetera <a class="source-citation" href="#ref-lessig">[7]</a>.</p>
+
+<p>Much of the Internet has been crawled \href{common crawl}, indexed, and sorted. This process has allowed search enginges to easily provide their users with webpages most relevant to their query anywhere on the world wide web. However, in an attempt for cultural control, many governments have enforced internet censorship upon their residents <a class="source-citation" href="#ref-ververis-cross">[19]</a>. Frequent topics for censorship include matters of religious and political expression, international news, or some types of educational and environmental issues <a class="source-citation" href="#ref-ververis-cross">[19]</a>. To enforce these controls, some countries like Turkey have enforced localized or nationwide Internet Communication Technologies shutdown, others have launched technical attacks against particular websites, and others have blocked some types of social media or communication apps <a class="source-citation" href="#ref-ververis-cross">[19]</a>. </p></div></section>
 <script>
 (() => {
   const figure = document.querySelector('.library-figure');
@@ -201,21 +253,18 @@
   syncHighlights();
 })();
 </script>
-
-</div>
   
-  <div class="columns wide"><div><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p><p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p><p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p></div><div><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p><p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p><p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p></div></div></section>
+
   
 <section class="section" id="tor-overview">
-  <h2>Tor</h2>
+  <h2>The Onion Router (Tor)</h2>
   <div class="columns">
     <div>
-      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
-      <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p>
+      <p><strong>Origins: </strong>After over a decade of research from U.S. Naval Researcher Paul Syveson , Roger Dingledine, Mich Mathewson, and published ”Tor: The Second Generation Onion Router” through the Defense Technical Information Center <a class="source-citation" href="#ref-dingledine-tor-2004">[20]</a> <a class="source-citation" href="#ref-collier-tor-2024">[21]</a>. Initially introduced as onion routing, in previous papers, Tor was able to provide users with “perfect forward secrecy” informed by the encryption strategies now utilized in Tor; additionally, Tor now was able to handle congestion control, directory servers to distribute information, and for users to host their own services through Tor <a class="source-citation" href="#ref-dingledine-tor-2004">[20]</a>.  Providing its users anonymity was a central goal to the development team as outlined in the 2004 paper “goals” section - as noticed by Ben Collier in his later book, the project rarely refers to this mission as ”privacy” <a class="source-citation" href="#ref-collier-tor-2024">[21]</a>. Currently, Tor is a free software which is available to download on their website or accessible through a mobile application (https://torproject.org). Now, Tor has outlined their goals to support users who are living in places of internet censorship or seek freedom from digital monitoring. </p>
     </div>
     <div>
-      <p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p>
-      <p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p>
+      <p><strong>Contested Affordaces: </strong>Tor relies on a set of volunteer run relay services  which support the disjointing of the identity of the user from the destination of their request <a class="source-citation" href="#ref-collier-privacy">[18]</a>. In doing so, this effectively masks user traffic allowing them to access websites which may otherwise be available – or if hosted as an Onion Service, be further masked from traditional data collection efforts <a class="source-citation" href="#ref-collier-privacy">[18]</a>. Put shortly, this structure affords users anonymity from those who monitor the Internet. However, this creates a complex legal network. Volunteers who host relay networks may carry traffic on their relays which contain abuse material or illicit transactions. This requires relay operators to navigate legal challenges and apply censorship to their relay <a class="source-citation" href="#ref-collier-tor-2024">[21]</a>.
+      </p>
     </div>
   </div>
 
@@ -288,15 +337,20 @@
     <figcaption class="figure-note">Click a qualitative code to toggle its highlight. Click the hacker pointer to identify the entire excerpt.</figcaption>
   </figure>
   <div class="columns ccs-descriptions">
-    <div><h3>Critical Code Studies Analysis</h3><p>This section holds one objective, confidentiality, and also recognizes the user. Confidentiality is demonstrated in this section as a guiding objective for the code through the use of stopping unexpected behavior which may lead to a breach in anonymization. In line 4111 – 4116, the circuit is dropped in an attempt to minimize port scanning, but similarly recognizes that this strategy alone does not fully guarantee confidentiality. Throughout the selection of coded source code, the ”user” is recognized 42 times. When positining the user within the system, this is most frequently done in developer comments – and as evidenced by the excerpt above, are rarely codified in the code. For the source code, the user is frequently abstract, they are recognized as the recipient, and are codified as “client”. Through analysis, a second kind of “user” appears in the code – an attacker. Throughout many points of the code (23), either a specific kind of attack, like traffic analysis or the attacker is referenced  as an entity. These co-occur with the objective (stopping) unexpected behavior, however risk being used as a “hacker pointer” . The nature of open-source code allows for vulnerabilities in the system to be exploited, which have been coded as “hacker pointer”. In the Tor circuit source code, it becomes clear which points and how to carry out an attack. This is in tension with Tor’s outlined values, to be as transparent as possible with the code. </p></div>
-    <div><h3>System Function</h3><p>The above code excerpt demonstrates a section from the “connection_edge.c” file which is part of the handle_hs_exit_conn function in the Tor source code managing Onion Services. This function is intended to set up the circuit and the edge connection and make a connection – this is utilized to handle the circuit and stream during joining. The function which this code is part of, is ensuring that the Onion service has a valid destination configured for the requested port. . On line 4099, the developers wrote a comment: “That way, a user (malicious or not) needs one circuit per bad port ...” this comment follows a check to see if a rendezvous server is hosted at the particular port and will then “kill” the circuit. </p></div>
+    <div><h3>Confidentiality</h3><p>This section holds one objective, confidentiality, and also recognizes the user. Confidentiality is demonstrated in this section as a guiding objective for the code through the use of stopping unexpected behavior which may lead to a breach in anonymization. In line 4111 – 4116, the circuit is dropped in an attempt to minimize port scanning, but similarly recognizes that this strategy alone does not fully guarantee confidentiality. Throughout the selection of coded source code, the ”user” is recognized 42 times. When positining the user within the system, this is most frequently done in developer comments – and as evidenced by the excerpt above, are rarely codified in the code. For the source code, the user is frequently abstract, they are recognized as the recipient, and are codified as “client”. Through analysis, a second kind of “user” appears in the code – an attacker. Throughout many points of the code (23), either a specific kind of attack, like traffic analysis or the attacker is referenced  as an entity. These co-occur with the objective (stopping) unexpected behavior, however risk being used as a “hacker pointer” . The nature of open-source code allows for vulnerabilities in the system to be exploited, which have been coded as “hacker pointer”. In the Tor circuit source code, it becomes clear which points and how to carry out an attack. This is in tension with Tor’s outlined values, to be as transparent as possible with the code. </p></div>
+    <div><h3>Relay Cells</h3><p>The above code excerpt demonstrates a section from the “connection_edge.c” file which is part of the handle_hs_exit_conn function in the Tor source code managing Onion Services. This function is intended to set up the circuit and the edge connection and make a connection – this is utilized to handle the circuit and stream during joining. The function which this code is part of, is ensuring that the Onion service has a valid destination configured for the requested port. . On line 4099, the developers wrote a comment: “That way, a user (malicious or not) needs one circuit per bad port ...” this comment follows a check to see if a rendezvous server is hosted at the particular port and will then “kill” the circuit. </p></div>
   </div>
 </article>
 
   
-  <!-- CODE STUDY 2: Copy this entire article to add another code window. -->
-<article class="ccs-study" aria-label="Critical code study: circuit_build.c">
-  <figure class="ccs-figure">
+  <!-- CODE STUDY 2: two excerpts, one shared discussion. -->
+<article class="ccs-study ccs-pair" id="ccs-design-comparison" aria-label="Critical code studies: comparison of design motivations">
+  <div class="ccs-pair-tabs" role="tablist" aria-label="Select a code excerpt">
+    <button type="button" role="tab" id="ccs-tab-circuit" aria-controls="ccs-panel-circuit" aria-selected="true" tabindex="0">circuit_build.c · 1040–1048</button>
+    <button type="button" role="tab" id="ccs-tab-dns" aria-controls="ccs-panel-dns" aria-selected="false" tabindex="-1">connection_edge.c · 205–211</button>
+  </div>
+  <div role="tabpanel" id="ccs-panel-circuit" aria-labelledby="ccs-tab-circuit">
+    <figure class="ccs-figure">
     <div class="ccs-scroll">
       <div class="ccs-stage ccs-circuit-build" style="aspect-ratio: 1400 / 460">
         <svg class="ccs-art" viewBox="0 0 1400 460" role="img" aria-label="Tor circuit_build.c, lines 1040–1048, with three qualitative codes linked to the excerpt">
@@ -321,19 +375,165 @@
     </div>
     <figcaption class="figure-note">Click each qualitative code to toggle its selection. All three codes refer to the same excerpt.</figcaption>
   </figure>
-  <div class="columns ccs-descriptions">
-    <div><h3>Description from a critical code studies perspective</h3><p><!-- Add your description here. --></p></div>
-    <div><h3>Description from a systems level perspective</h3><p><!-- Add your description here. --></p></div>
+  </div>
+  <div role="tabpanel" id="ccs-panel-dns" aria-labelledby="ccs-tab-dns" hidden>
+    <figure class="ccs-figure">
+    <div class="ccs-scroll">
+      <div class="ccs-stage ccs-dns-ttl" style="aspect-ratio: 1400 / 460">
+        <svg class="ccs-art" viewBox="0 0 1400 460" role="img" aria-label="Tor connection_edge.c, lines 205–211, annotated with design motivated by bug response and design motivated by scholarship">
+          <image href="assets/ccs/ttl-code-window.jpeg" x="300" y="36" width="1100" height="388.76" preserveAspectRatio="xMidYMid meet"/>
+          <g class="ccs-marks">
+            <rect data-mark="bug-response" x="505.57" y="201.95" width="798.21" height="26.24"/>
+            <rect data-mark="scholarship" x="439.96" y="229.29" width="714.02" height="26.24"/>
+          </g>
+          <g class="ccs-connectors">
+            <path d="M290 155 H345 V215.07 H505.57"/>
+            <path d="M290 309 H317 V242.41 H439.96"/>
+          </g>
+          <g class="ccs-dots"><circle cx="505.57" cy="215.07" r="7"/><circle cx="439.96" cy="242.41" r="7"/></g>
+        </svg>
+        <button class="ccs-label ccs-ttl-label" style="left:1.1%;top:33.70%;width:19.6%" type="button" data-ccs-target="bug-response" aria-pressed="false"><span class="ccs-ttl-bar" aria-hidden="true"></span><span class="ccs-ttl-label-text">design motivated by<br>bug response</span></button>
+        <button class="ccs-label ccs-ttl-label" style="left:1.1%;top:67.17%;width:19.6%" type="button" data-ccs-target="scholarship" aria-pressed="false"><span class="ccs-ttl-bar" aria-hidden="true"></span><span class="ccs-ttl-label-text">design motivated by<br>scholarship</span></button>
+      </div>
+    </div>
+    <figcaption class="figure-note">Click a qualitative code to toggle its highlight.</figcaption>
+  </figure>
+  </div>
+
+  <div class="columns ccs-descriptions ccs-pair-discussion">
+    <h3>Anonymity</h3>
+    <div><p>Throughout the source files, Tor developers use the term “anonymous” and “anonymity” to either describe the function of the code in the comments, or are naming variables like “allow_non_anonymous_connection”. These points are frequently critical in circuit design, and rely on cryptography. To achieve anonymity, the developers have implemented multiple cryptographic handshakes. 
+</p>
+    <p>
+      This example features code from the “circuit_build.c” file – this is one of the main files which constructs the multi-hop circuit which carries encrypted client traffic from their computer to the website or Onion Service which the client is trying to access. The excerpted code is part of the circuit_send_first_onion_skin function which is responsible for initiating a cryptographic handshake with the first relay to establish keys. This section of code has identified that the tunnel is multi-hop, so the next message will be passed to a middle relay after the cryptographic keys have been determined. Lines 1045 and 1046 then identify what the base channel usage should be and then proceeds after line 1047 to determine which kind of cell to create based on if any encryption keys are currently possessed. 
+    </p>
+    <p>
+      Within the developers comment on lines 1040 to 1043, this demonstrates one design motivation: security; and two objectives: anonymity and resistance to traffic analysis. The multi-hop tunnel, which is generally afforded by the Tor architecture allows for using a multi-node system to obscure the origin of a web request. 
+    </p></div>
+    <div><p>Anonymity also occurs in the code to describe features of the architecture. In the code example above, the traffic is characterized to desire anonymity and protection from traffic analysis. These objectives affords the design intent of security by ensuring the cell is “padded” which is a technique to further obscure the user – this is indicated through the developer comment as a strategy to provide “anonymity and protection”.
+</p>
+      <p>
+        While the Tor developer’s hold anonymity as a value, design motivations are also shaped by external factors. In multiple instances throughout the code, the developers indicate a shift in design as a result of bugs, attacks, external publications about Tor, or other specifications. In the example below from the “connection_edge.c” file, the developers are leaving a comment in where they pose a rhetorical question to help a reader understand the features of the code. 
+      </p>
+      <p>
+        After the developer asked “How much should we...” they then proceed to explain a shift in historic design; the shift was motivated by a bug identified in the Tor source code, and an arXiv paper. The paper the developers cited explored how the bug created a point where correlation attacks can happen. The  authors of the paper contribute a new set of attacks, and  contribute a discussion of how to defend against such attacks. This requires relay operators, part of the physical Tor infrastructure, to shift their practice <a class="source-citation" href="#ref-greschbach-effect">[22]</a>. While anonymity is a value held by the developers, it is also influenced by the ecosystem of stakeholders and individuals who care about The Tor Project.  
+      </p>
+    
+    </div>
   </div>
 </article>
-
-  <aside><h3>Description from a systems level perspective</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p></aside>
+<script>
+(() => {
+  const group = document.getElementById('ccs-design-comparison');
+  if (!group) return;
+  const tabs = [...group.querySelectorAll('[role="tab"]')];
+  const activate = (target, focus = false) => {
+    tabs.forEach(tab => {
+      const active = tab === target;
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+      document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+    });
+    if (focus) target.focus();
+  };
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => activate(tab));
+    tab.addEventListener('keydown', event => {
+      const keys = { ArrowRight:(index + 1) % tabs.length, ArrowLeft:(index + tabs.length - 1) % tabs.length, Home:0, End:tabs.length - 1 };
+      if (!(event.key in keys)) return;
+      event.preventDefault();
+      activate(tabs[keys[event.key]], true);
+    });
+  });
+})();
+</script>
 </section>
-<section class="section"><h2>Discussion</h2><div class="columns"><div><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p><p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p><p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p></div><div><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p><p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p><p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p></div></div><div class="split discussion-art"><div><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p><p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p><p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p>
-    <p>
-  Your discussion of Tor goes here
-  <a class="source-citation" href="#ref-tor">[5]</a>.
-</p></div><figure class="figure diagram"><img src="assets/room.svg" alt="Black-and-white line illustration of a person using a desktop computer in a small room." style="width:100%;height:auto;display:block" loading="lazy"></figure></div></section>
+
+<section class="section" id="autoethnography">
+  <h2>Autoethnography</h2>
+  <div class="columns">
+    <div>
+      <h3>Motivation</h3>
+      <p>My motivation for enrolling in a Computer Science PhD program, was to understand how the systems which HCI commonly critiques are designed and implemented. I sought a concrete explanation of the architecture and innerworkings of such systems. The construction of computer systems, feels at some points agnostic. While some points in the system consider the user, I felt disenchanted with the approach many large technology companies were taking to increase consumption of media. Further, after attending a symposium about gender, power, and AI at MIT I felt discontent with how HCI researchers, critiqued algorithms and systems which were harmful. 
+</p>
+      <p>At an afternoon workshop, focused on ’games’ to understand harmful algorithmic driven labor practices; I found myself watching a group of scholars playing a game to embody poverty. Not only was this experience superficial, and trivializing of the lived experiences of Uber drivers and unhoused individuals (imagine explaining to a high school student whose parents are struggling with housing, that researchers at a world-renowned university were playing games to understand their lived experience); it lacked applicability to critique the methods which enable such harmful systems. 
+</p>
+      <p>This experience has motivated me to question the role of HCI and its literal applicability to system design itself. For my course project in distributed systems, I chose to research processes which enable HCI researchers to better contribute to system development.
+</p>
+    </div>
+    <div>
+      <h3>Case Study Preparation</h3>
+      <p>In preparation for the case study, I first reviewed the literature discussing harms of the Dark Web and how Tor may play a role in this; in hindsight, this may have not been the best place to start when trying to understand the system itself because of the complicated nature of how Tor literally works. For future research of this type, I would recommend starting with descriptions of the system itself. While reviewing the documentation, I highlighted much of the “jargon” (or terms which probably would have been familiar for those with increased proficiency in networked communication. 
+</p>
+      <p>For both myself, and to contribute as an artifact on the website, I began to construct a glossary. While using AI would have been an easier and less time consuming way, I prioritized engaging with multiple forms of source material, including the Wikipedia Glossary for Computer Science, the Wikipedia Glossary for Cryptographic Keys, NIST Computer Security Resource Center Glossary, the Tor Glossary, and the Beej Guide for Network Programming. This process was rather cumbersome, to identify information with enough context, especially because of the custom terms used by Tor. Also – the NIST Computer Security Resource Center Glossary was challenging to work with, as many terms are in the glossary, but do not have a respective definition. 
+</p>
+      <p>After developing the glossary, I drew a basic state diagram informed from the Tor documentation and publications from the project. This process helped me to understand the underlying flow of the algorithm. 
+</p>
+      <p>Next, I turned to identifying files for analysis. in accordance with the state diagram I previously prepared, I sought to identify respective files, and files which hosted hidden services. 15 source code files seemed like a reasonable amount, however, after turning the thousands of lines of code into separate PDFs I was met with a sizeable amount of analysis in-front of me – 1,052 PDF pages to be precise. 
+</p>
+    </div>
+  </div>
+  <h3 id="ai-approaches">Attempts at AI Approaches</h3>
+  <div class="columns">
+    <div><p>While I began writing memos, I was curious to see how AI may be helpful to analyze the remaining source documents. I mirrored an approach recently published by Kauffmann titled “Leveraging LLMs for Interpreting Historical Source Code: A Case Study of the Apple Lisa Through Critical Code Studies” <a class="source-citation" href="#ref-kauffmann"></a>.</p></div>
+    <div><p>I found this approach to be lacking depth to understand the themes within the code. For example, much of the insights which the model generated along the core analysis points for critical code studies – historical, performative, and cultural – where disjunct across the file, minimizing the insights applicability to translate into a thematic analysis. I feel that there is potential to consider this use of AI for large scale critical code studies, but would require extensive prompting and validation instead of a deep manual analysis of the code itself.</p></div>
+  </div>
+  <div class="columns ae-method">
+    <figure>
+      <a href="assets/maxqda-example.jpg" target="_blank" rel="noopener">
+        <img src="assets/maxqda-example.jpg" alt="MAXQDA showing coded Tor source code alongside a research memo and three linked qualitative codes." loading="lazy" style="display:block;width:100%;height:auto">
+        <span>View full-size MAXQDA example ↗</span>
+      </a>
+    </figure>
+    <div>
+      <h3 id="method-application">Method Application</h3>
+      <p>Within critical code studies, there are strategies used to interpret code. These include: “reading code against cultural paradigms”, “reading instructions against data”, or “examining the algorithmic integrity or accountability or values-sensitive design” <a class="source-citation" href="#ref-marino-ccs"></a>. These strategies are entry points into analysis of code, but do not provide a proscriptive approach to how to <em>analyze</em> code with qualitative rigor. This is a limitation of the method itself, and I argue that this lack of proscription limits the insights which are currently feasible within critical code studies. When using critical code studies, I paired my approach with an open-coding grounded theory. I selected this approach to identify strategic frames of understanding source codes.</p>
+      <p>After a period of open coding and memoing, I began to notice connections between my qualitative codes. Points where developers engaged in sensemaking around the code was particularly of interest to me as it represents a negotiation and rationale for <em>how</em> the program could function; often serving as a critical point to analyze the statements made by developers as value declarations.</p>
+    </div>
+  </div>
+  <div class="ae-close">
+    <h3>Autoethnography Conclusion</h3>
+    <p>Throughout this process, I found the application of critical code studies with a proscriptive qualitative method fruitful. Based on my research on both socio-and technical aspects of the system, I felt that I was able to analyze source code in ways which would later translate to specific design implications; matched to current program implementations.</p>
+  </div>
+</section>
+  
+<section class="section essay-ending" id="discussion">
+  <h2>Discussion</h2>
+  <div class="ending-row">
+    <div>
+      <h3>Summary of Case Study</h3>
+      <p>Tor as a case study has served as an interesting context to understand how systems are imbued with values. When analyzing the source code, it became overwhelmingly clear that Tor’s external commitments to anonymous browsing have been implemented through the functions and algorithmic design choices of the program. My evaluation of the circuit design showed that (1) values can be traced through a source code when systematically analyzing with  critical code studies,  (2) values are not singular, while Tor has made commitments to privacy, developers similarly have made commitments to mitigating attacks, providing user confidentiality, and ensuring identity authentication, (3) designing a system which is informed by academic scholarship and responses to Tor proposals allows for indications of what external features influence code development.</p>
+    </div>
+    <figure><img src="assets/dev-convo.jpg" alt="In a 1997 NRL onions mailing list exchange, a cypherpunk asks how to prevent abuse of anonymous routing. An onion routing developer responds that the team has focused on technical issues and fears that political disagreements could derail the project." loading="lazy"></figure>
+  </div>
+  <div class="ending-text">
+    <h3>Objectives &amp; Motivations</h3>
+    <p>Objectives and design motivations are indications of values developers hold within code. Implemented at differing levels of specificity, from specific affordances within the code to the rationale of an entire section – an objective and design motivation are indications of what values developers hold within their code. Developers comments are some of the most useful internal documentation; they are immediately available when a developer needs them, and shifting documentation within the code becomes an immediate task \cite{sac hs_some}. Additionally, by nature the audience which they are written for is technically-grounded and immediate to the code which it coincides to.</p>
+    <p>One on going question which I consider throughout the discussion, is based on features which are known to be present in code – what is the utility of value when generating design implications for socio-technical minded distributed systems? In short, I argue that a critical code studies analysis elucidates values which are already in code; by tracing such values and implementation strategies when evaluating systems this provides HCI researchers with entry into applicable design implications for already established systems.</p>
+  </div>
+</section>
+
+<section class="section essay-ending" id="conclusion">
+  <h2>Conclusion</h2>
+  <div class="ending-row">
+    <div><p>This research articulates a need for systematic study of computer software code to better understand value-laden systems. Applying these methods can allow for HCI researchers to develop a stronger understanding of value is imbued in systems, leading to more concrete and applicable design implications. To do so, I selected Tor as a case study to explore ways which value is present within system code, and how they are implemented. I present a framework, centered around objectives and design motivations, to analyze open-source code form a critical perspective. This study demonstrates the value of applying critical code studies from an inductive approach to grounded theory. I conclude this project by sharing potential points for future research, and limitations of the study at hand.</p></div>
+    <figure class="figure diagram"><img src="assets/room.svg" alt="Black-and-white line illustration of a person using a desktop computer in a small room." style="width:100%;height:auto;display:block" loading="lazy"></figure>
+  </div>
+  <div class="ending-row">
+    <div>
+      <h3>Future Research</h3>
+      <p>This research presented an initial foray into how critical code studies, as a method, can provide insight into how values are laden into systems. However, as evidenced by previous debate in the Tor community \cite{collier_book}, Niessenbaum’s value and privacy discussions, and other scholarly discussions on if value should be imbued in code to begin with \cite{brown_should}.</p>
+      <p>This brings up two points for future research: 1. If the code is AI generated how developers and researchers assess the value within the code, and 2. Whose role is it to build safe systems. In tandem, future research should consider the values which  autonomous agents responsible for design and development imbue in code. This also extends the question of if it is the role of system developers to consider values throughout development. I echo previous arguments: code is a mode of regulation, and without considering the implications of a technological system in an interconnected society, the control of the program is left at whim to responsive policy, instead of anticipatory program design \cite{lessig_code}.</p>
+      <p>To further supplement one’s critical code study, I also encourage future research to consider external documents which are cited in source code. Throughout my analysis, I identify the points in which developers cited external sources often shift the structure of the proceeding set of functions. These practices are important to study as it further elucidates rationale and motivation within code – and tentatively, by proxy the values imbued within it. In addition, an analysis of design iteration within source code can demonstrate longstanding values over time. Future research may consider comparative analyses as systems continue to form in response to new developments. For example, much of Tor is built on RSA, Diffie-Hellman Protocol, and the Edwards-Curve Digital Signature Alforithm \cite{dingledine_tor}. Many large technology companies have recently pushed to accelerate post-quantum cryptography; this inevitably may lead to to a system overhaul, by refactoring how the software ensures privacy. Studying an open-source programs transition can provide insight into how values are persistent throughout software development.</p>
+    </div>
+    <div>
+      <h3>Limitations</h3>
+      <p>The research at hand presented an exploratory study into methods for generating design implications to build socio-technical minded distributed systems. Tor is inherently a rich case study, due to its political nature, variety of government and private funding structures, and its continued commitment to providing users with anonymity. In addition, the system is well-documented and annotated throughout, allowing for clear understanding of the function of the code. While this is a strength of the study, it conversely is a limitation. A case study of systems which may have scrutinized applications (like AI for military use), or have historically failed in implementation (like Google’s 2015 image tagging system \cite{MIT_risk}). These systems are developed on predictive algorithms which are inherently benign, however their practical implications in society inherently cause harm.</p>
+      <p>A second limitation of this research is that I have only analyzed a portion of the Tor source code. I selected only 15 .c files, out of the over 2,000 which compose the program in its entirety. Deeper insights may be generated from a more thorough analysis of the entire program.</p>
+      <p>Another limitation I experienced when engaging with critical code studies literature was that it was difficult to get a “feel” of the system from the presented analysis. Much of the descriptions within published work focused on the minutia of the source code; however, as evidenced in other qualitative methods, like thematic analysis \cite{braun&clarke}, an iterative approach across all of the data is needed to generate themes from the data. When writing my findings, I attempted to consider not only the excerpts from the code itself, but how the excepts constructed a value-laden system with particular algorithmic affordances. <a class="source-citation" href="#ref-tor">[5]</a>.</p>
+    </div>
+  </div>
+</section>
 
 <section id="bibliography" class="section">
   <h2>Bibliography</h2>
@@ -410,6 +610,53 @@
     Situated Actions</em>. 2nd ed. Cambridge University Press.
   </a>
 </li>
+      <li id="ref-dourish-technomethodology">
+      <a href="https://doi.org/10.1207/s15327051hci1304_2" target="_blank" rel="noopener noreferrer">
+        Paul Dourish and Graham Button. 1998. <em>On “Technomethodology”: Foundational Relationships Between Ethnomethodology and System Design.</em> Human–Computer Interaction 13, 4, 395–432.
+      </a>
+    </li>
+    <li id="ref-ellis-autoethnography">
+      <a href="https://doi.org/10.17169/fqs-12.1.1589" target="_blank" rel="noopener noreferrer">
+        Carolyn Ellis, Tony E. Adams, and Arthur P. Bochner. 2011. <em>Autoethnography: An Overview.</em> Forum Qualitative Sozialforschung / Forum: Qualitative Social Research 12, 1, Article 10.
+      </a>
+    </li>
+    <li id="ref-bryant-grounded">
+      <a href="https://doi.org/10.4135/9781848607941.n1" target="_blank" rel="noopener noreferrer">
+        Antony Bryant and Kathy Charmaz. 2007. <em>Grounded Theory in Historical Perspective: An Epistemological Account.</em> In The SAGE Handbook of Grounded Theory, Antony Bryant and Kathy Charmaz (Eds.). SAGE, 31–57.
+      </a>
+    </li>
+    <li id="ref-corbin-strauss-2008">
+      <a href="https://doi.org/10.4135/9781452230153" target="_blank" rel="noopener noreferrer">
+        Juliet M. Corbin and Anselm L. Strauss. 2008. <em>Basics of Qualitative Research: Techniques and Procedures for Developing Grounded Theory</em> (3rd ed.). SAGE Publications, Los Angeles, CA.
+      </a>
+    </li>
+    <li id="ref-collier-privacy">
+      <a href="https://doi.org/10.1177/01622439211039019" target="_blank" rel="noopener noreferrer">
+        Ben Collier and James Stewart. 2022. <em>Privacy Worlds: Exploring Values and Design in the Development of the Tor Anonymity Network.</em> Science, Technology, &amp; Human Values 47, 5, 910–936.
+      </a>
+    </li>
+    <li id="ref-ververis-cross">
+      <a href="https://doi.org/10.1002/poi3.228" target="_blank" rel="noopener noreferrer">
+        Vasilis Ververis, Sophia Marguel, and Benjamin Fabian. 2020. <em>Cross-Country Comparison of Internet Censorship: A Literature Review.</em> Policy &amp; Internet 12, 4, 450–473.
+      </a>
+    </li>
+    <li id="ref-dingledine-tor-2004">
+      <a href="https://www.usenix.org/conference/13th-usenix-security-symposium/tor-second-generation-onion-router" target="_blank" rel="noopener noreferrer">
+        Roger Dingledine, Nick Mathewson, and Paul Syverson. 2004. <em>Tor: The Second-Generation Onion Router.</em> 13th USENIX Security Symposium, 303–320.
+      </a>
+    </li>
+    <li id="ref-collier-tor-2024">
+      <a href="https://mitpress.mit.edu/9780262548182/tor/" target="_blank" rel="noopener noreferrer">
+        Ben Collier. 2024. <em>Tor: From the Dark Web to the Future of Privacy.</em> The MIT Press.
+      </a>
+    </li>
+    <li id="ref-greschbach-effect">
+      <a href="https://www.ndss-symposium.org/ndss2017/ndss-2017-programme/e-effect-dns-tors-anonymity/" target="_blank" rel="noopener noreferrer">
+        Benjamin Greschbach, Tobia Pulls, Laura M. Roberts, Phillip Winter, and Nick Feamster. 2017. <em>The Effect of DNS on Tor’s Anonymity.</em> Network and Distributed System Security Symposium (NDSS).
+      </a>
+    </li>
+    <li id="ref-kauffmann"><a href="https://doi.org/10.1007/s00146-025-02786-w" target="_blank" rel="noopener noreferrer">Titaÿna Kauffmann. 2026. <em>Leveraging LLMs for interpreting historical source code: a case study of the Apple Lisa through critical code studies.</em> AI &amp; Society 41, 7879–7899.</a></li>
+    <li id="ref-marino-ccs"><a href="https://mitpress.mit.edu/9780262043656/critical-code-studies/" target="_blank" rel="noopener noreferrer">Mark C. Marino. 2020. <em>Critical Code Studies.</em> MIT Press.</a></li>
   </ol>
 </section>
 
@@ -418,10 +665,622 @@
   <div style="display:flex;flex-wrap:wrap;gap:12px">
     <a class="hotspot" style="display:inline-flex;align-items:center;text-decoration:none" href="appendix-a.html">Source Code Files Analyzed</a>
     <a class="hotspot" style="display:inline-flex;align-items:center;text-decoration:none" href="appendix-b.html">Term Glossary</a>
-    <a class="hotspot" style="display:inline-flex;align-items:center;text-decoration:none" href="appendix-c.html">Appendix C</a>
-    <a class="hotspot" style="display:inline-flex;align-items:center;text-decoration:none" href="appendix-d.html">Appendix D</a>
+    <a class="hotspot" style="display:inline-flex;align-items:center;text-decoration:none" href="appendix-c.html">Pictorial</a>
+    <a class="hotspot" style="display:inline-flex;align-items:center;text-decoration:none" href="appendix-d.html">Project Report</a>
   </div>
 </nav>
     
-<footer><span>Natalie Castro</span><time datetime="2026-11-04">11/04/2026</time></footer>
-</main><aside id="definition" class="definition" role="region" aria-labelledby="definition-title" aria-live="polite" hidden><button type="button" aria-label="Close definition">×</button><h3 id="definition-title"></h3><p></p></aside></body></html>
+<footer><span>Natalie Castro</span><time datetime="2026-12-16">12/16/2026</time></footer>
+</main><aside id="definition" class="definition" role="region" aria-labelledby="definition-title" aria-live="polite" hidden><button type="button" aria-label="Close definition">×</button><h3 id="definition-title"></h3><p></p></aside>
+
+
+<style>
+  /* Floating Notion-style table of contents */
+
+  .floating-toc {
+    position: fixed;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  .toc-bars {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 3px;
+    padding: 14px 8px;
+  }
+
+  .toc-bar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    width: 32px;
+    height: 13px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .toc-bar span {
+    display: block;
+    width: 18px;
+    height: 3px;
+    border-radius: 2px;
+    background: #444;
+    transition: width .25s ease,
+                background .25s ease;
+  }
+
+  .toc-bar[data-level="3"] span {
+    width: 11px;
+  }
+
+  .toc-bar[data-level="4"] span {
+    width: 7px;
+  }
+
+  .toc-bar.visited span {
+    background: #68769c;
+  }
+
+  .toc-bar.active span,
+  .toc-bar:hover span {
+    width: 30px;
+    background: var(--blue, #7f96ff);
+  }
+
+  /* Expanded table of contents */
+
+  .toc-panel {
+    position: absolute;
+    right: 100%;
+    top: 50%;
+    transform: translateY(-50%) translateX(6px);
+    width: 270px;
+    max-width: calc(100vw - 65px);
+    max-height: 75vh;
+    overflow-y: auto;
+    padding: 20px;
+    background: rgba(8, 8, 10, .97);
+    border: 1px solid var(--blue, #7f96ff);
+    border-radius: 6px;
+    box-shadow: 0 8px 32px #0008;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .18s,
+                transform .18s,
+                visibility .18s;
+  }
+
+  .floating-toc:hover .toc-panel,
+  .floating-toc:focus-within .toc-panel,
+  .floating-toc.open .toc-panel {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(-50%) translateX(0);
+  }
+
+  .toc-title {
+    font-family: Didot, 'Bodoni MT',
+                 'Times New Roman', serif;
+    font-variant: small-caps;
+    font-size: 18px;
+    color: var(--blue, #7f96ff);
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #333;
+  }
+
+  .toc-link {
+    display: block;
+    padding: 5px 0 5px 10px;
+    border-left: 2px solid transparent;
+    color: var(--body, #c7c7c5);
+    font-size: 12px;
+    line-height: 1.5;
+    text-decoration: none;
+    transition: color .2s,
+                border-color .2s;
+  }
+
+  .toc-link[data-level="3"] {
+    padding-left: 23px;
+    font-size: 11px;
+  }
+
+  .toc-link[data-level="4"] {
+    padding-left: 36px;
+    font-size: 11px;
+  }
+
+  .toc-link:hover,
+  .toc-link.active {
+    color: var(--blue, #7f96ff);
+    border-left-color: var(--blue, #7f96ff);
+  }
+
+  main h2,
+  main h3,
+  main h4 {
+    scroll-margin-top: 35px;
+  }
+
+  @media (max-width: 700px) {
+    .floating-toc {
+      right: 2px;
+    }
+
+    .toc-bars {
+      padding: 10px 3px;
+    }
+
+    .toc-bar {
+      width: 20px;
+      height: 10px;
+    }
+
+    .toc-bar.active span {
+      width: 20px;
+    }
+
+    .toc-panel {
+      width: 240px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .floating-toc * {
+      transition: none !important;
+    }
+  }
+</style>
+
+<nav class="floating-toc"
+     aria-label="Table of contents">
+
+  <div class="toc-panel">
+    <div class="toc-title">Contents</div>
+    <div id="toc-links"></div>
+  </div>
+
+  <div class="toc-bars"
+       id="toc-bars"></div>
+
+</nav>
+
+<script>
+(() => {
+
+  const toc = document.querySelector('.floating-toc');
+  const barContainer = document.getElementById('toc-bars');
+  const linkContainer = document.getElementById('toc-links');
+
+  const headings = Array.from(
+    document.querySelectorAll('main h2, main h3, main h4')
+  ).filter(heading => heading.textContent.trim());
+
+  if (!headings.length) {
+    toc.hidden = true;
+    return;
+  }
+
+  const bars = [];
+  const links = [];
+
+  // Generate unique IDs without replacing existing IDs.
+
+  headings.forEach((heading, index) => {
+
+    if (!heading.id) {
+
+      const baseId = heading.textContent.trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '') || 'section';
+
+      let id = baseId;
+      let suffix = 2;
+
+      while (document.getElementById(id)) {
+        id = baseId + '-' + suffix++;
+      }
+
+      heading.id = id;
+    }
+
+    const level = heading.tagName.slice(1);
+    const label = heading.textContent.trim();
+
+    // Create collapsed navigation bar.
+
+    const bar = document.createElement('button');
+
+    bar.type = 'button';
+    bar.className = 'toc-bar';
+    bar.dataset.level = level;
+    bar.setAttribute('aria-label', label);
+
+    bar.appendChild(document.createElement('span'));
+
+    barContainer.appendChild(bar);
+    bars.push(bar);
+
+    bar.addEventListener('click', () => {
+      navigateTo(heading);
+    });
+
+    // Create expanded navigation link.
+
+    const link = document.createElement('a');
+
+    link.className = 'toc-link';
+    link.dataset.level = level;
+    link.href = '#' + heading.id;
+    link.textContent = label;
+
+    linkContainer.appendChild(link);
+    links.push(link);
+
+    link.addEventListener('click', event => {
+      event.preventDefault();
+      navigateTo(heading);
+    });
+
+  });
+
+  function navigateTo(heading) {
+
+    const reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    heading.scrollIntoView({
+      behavior: reducedMotion ? 'instant' : 'smooth',
+      block: 'start'
+    });
+
+    history.replaceState(
+      null, '', '#' + heading.id
+    );
+
+    toc.classList.remove('open');
+  }
+
+  // Update active section as the reader scrolls.
+
+  function updateActiveSection() {
+
+    const readingLine = window.innerHeight * 0.25;
+
+    let activeIndex = -1;
+
+    headings.forEach((heading, index) => {
+
+      if (heading.getBoundingClientRect().top <= readingLine) {
+        activeIndex = index;
+      }
+
+    });
+
+    if (window.scrollY > 0 &&
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 5) {
+      activeIndex = headings.length - 1;
+    }
+
+    bars.forEach((bar, index) => {
+
+      bar.classList.toggle(
+        'active', index === activeIndex
+      );
+
+      bar.classList.toggle(
+        'visited', index < activeIndex
+      );
+
+      links[index].classList.toggle(
+        'active', index === activeIndex
+      );
+
+      if (index === activeIndex) {
+        links[index].setAttribute('aria-current', 'location');
+      } else {
+        links[index].removeAttribute('aria-current');
+      }
+
+    });
+  }
+
+  let ticking = false;
+
+  window.addEventListener('scroll', () => {
+
+    if (!ticking) {
+
+      requestAnimationFrame(() => {
+        updateActiveSection();
+        ticking = false;
+      });
+
+      ticking = true;
+    }
+
+  }, { passive: true });
+
+  window.addEventListener('resize', updateActiveSection);
+  window.addEventListener('load', updateActiveSection);
+
+  document.addEventListener('click', event => {
+
+    if (!toc.contains(event.target)) {
+      toc.classList.remove('open');
+    }
+
+  });
+
+  // Expand on touch devices.
+
+  barContainer.addEventListener('pointerdown', event => {
+
+    if (event.pointerType === 'touch') {
+      toc.classList.add('open');
+    }
+
+  });
+
+  document.addEventListener('keydown', event => {
+
+    if (event.key === 'Escape') {
+      toc.classList.remove('open');
+
+      if (toc.contains(document.activeElement)) {
+        document.activeElement.blur();
+      }
+    }
+
+  });
+
+  updateActiveSection();
+
+})();
+</script>
+
+<script id="glossary-tooltip-script">
+(() => {
+  'use strict';
+
+  // Entries are copied verbatim from Appendix B; aliases only affect matching.
+  const glossary = [{"term": "Circuit", "definition": "An established path trhoguh the network where cryptographic keys are negotiated throughout the path.", "aliases": ["circuits"]}, {"term": "Predecessor", "definition": "In a path, the node which comes before the current ‘self’ node.", "aliases": ["predecessors"]}, {"term": "Successor", "definition": "In a path, the node which comes after the current ‘self’ node.", "aliases": ["successors"]}, {"term": "Onion proxy", "definition": "a now deprecated term to refer to the client.", "aliases": ["onion proxies"]}, {"term": "One hop at a time", "definition": "Progressing one node forward in the circuit path.", "aliases": []}, {"term": "Exit relays", "definition": "The final hop in an exit circuit before traffic leaves the Tor network to connect to external servers.", "aliases": ["exit relay"]}, {"term": "Rendezvous point", "definition": "A relay connecting a client to a hidden service, this is the final point in the three-hop circuit for both parties.", "aliases": ["rendezvous points"]}, {"term": "Stream creation", "definition": "A new application level connection or request (stream), multiplexed over a Tor client", "aliases": []}, {"term": "Leaky-pipe topology", "definition": "The ability for the origin of a circuit to address relay cells to be addressed to any hop in the path of a circuit.", "aliases": []}, {"term": "Bridge", "definition": "A relay not listed in the public Tor consensus, to circumvent entities seeking to block clients using Tor. These are currently only used as entry relays.", "aliases": ["bridges"]}, {"term": "Hidden service", "definition": "A server that will only accept incoming connections via the hidden service protocol.", "aliases": ["hidden services"]}, {"term": "Public key / Private Key", "definition": "This is a pair of keys which are used to encrypt and decrypt messages. The public key is an encryption key, and the private key is a decryption. The private key cannot be revealed.", "aliases": ["public key", "private key", "public keys", "private keys", "public/private key", "public/private keys"]}, {"term": "1024-bit keys", "definition": "A key of length of 1024 bits.", "aliases": ["1024-bit key"]}, {"term": "Master identity key", "definition": "A key from which all other keys may be derived.", "aliases": ["master identity keys"]}, {"term": "Ciphers", "definition": "An algorithm for performing encryption or decryption\n• Asymmetric cipher\n• Symmetric cipher\n• Stream cipher\n• Public-key cipher", "aliases": ["cipher"]}, {"term": "128-bit AES", "definition": "Advanced Encryption Standard (AES) is the U.S. Government approvevd cryptographic algorithm which can encrypt and decrypt data.", "aliases": ["AES"]}, {"term": "OAEP-MGF1", "definition": "Optimal Asymmetric Encryption Padding (OAEP) Mask Generation Function (MGF)", "aliases": []}, {"term": "RSA", "definition": "A public ke algorithm used for key establishment and the generation and verification of digital signatures.", "aliases": []}, {"term": "Diffie-Hellman Protocol", "definition": "A method used to securely exchange or establish secret keys across an insecure network – the protocol is used to create temporary or single-use secret keys.", "aliases": ["Diffie-Hellman", "Diffie-Hellman handshake", "Diffie-Hellman cryptographic handshake", "Diffie-Hellman protocols", "Diffie-Hellman handshakes"]}, {"term": "Sign / Signature", "definition": "A signature is applied using a private key to collect electronic signatures – the public key then verifies the signature. Separate public/private key pairs must be used for signing and encryption.", "aliases": ["sign", "signs", "signature", "signatures"]}, {"term": "Medium-term TAP", "definition": "Tor Authentication Protocol", "aliases": ["TAP", "Tor Authentication Protocol"]}, {"term": "onion skins", "definition": "A payload that contains the first part of the Tor Authentication Protocol or key establishment handshake.", "aliases": ["onion skin", "onionskin", "onionskins"]}, {"term": "Medium-term “signing” key", "definition": "The cryptographic key used to create a signature.", "aliases": ["medium-term signing key", "medium-term signing keys", "signing key", "signing keys"]}, {"term": "Short-term “link authentication” key", "definition": "A private key used by an authenticator to generate the authenticator output.", "aliases": ["short-term link authentication key", "link authentication key", "link authentication keys"]}, {"term": "Encryption", "definition": "The process of encoding information into ciphertext (the result of encryption).", "aliases": []}, {"term": "Strong RNG or PRNG", "definition": "Random Number Generator or Pseudo-Random Number Generator", "aliases": ["RNG", "PRNG"]}, {"term": "Key derivation function", "definition": "used to derive a key from a secret value", "aliases": ["key derivation functions"]}, {"term": "Encrypted traffic", "definition": "Messages which have been encrypted being sent across a network.", "aliases": []}, {"term": "SHA-1", "definition": "Secure Hash Algorithm 1: This is an algorithm used for computing a condensed representation of electronic data, or the message. The message must be less than 264 bits. The output of the function is a digest.", "aliases": []}, {"term": "Hash Function", "definition": "A function which can map data of arbitrary size to data of a fixed size – the values returned is a digest or hash value.", "aliases": ["hash functions"]}, {"term": "Cryptographic hash", "definition": "The result of applying a cryptographic hash function to data", "aliases": ["cryptographic hashes"]}, {"term": "Strong entropy", "definition": "A measure of disorder or randomness in a closed system.", "aliases": []}, {"term": "Fingerprinting", "definition": "Assigning a hash value of a public key encoded intro a string.", "aliases": []}, {"term": "Digest", "definition": "A term used to represent the returned value of a hash function.", "aliases": ["digests"]}, {"term": "Running digest", "definition": "The current digest.", "aliases": ["running digests"]}, {"term": "Secure Shell", "definition": "(SSH) is a command interface and protocol for securely gaining access to a remote computer.", "aliases": ["SSH"]}, {"term": "TLS / SSLv3 link", "definition": "Secure Sockets Layer (SSL) is now legacy terminology, it refers to the now used Transport Layer Security (TLS) which provides a secure channel which encrypts the contents of each packet.", "aliases": ["TLS", "SSLv3", "TLS link", "TLS links", "SSLv3 link", "SSLv3 links"]}, {"term": "Mutual authentication", "definition": "The process of both entities involved in a connection verifying each other.", "aliases": []}, {"term": "X.509 certificate", "definition": "a public key certificate with the X.509 attribute standard.", "aliases": ["X.509 certificates"]}, {"term": "DER encoded X509", "definition": "Distinguished Encording Rules (DER[28])", "aliases": []}, {"term": "Identity key combination", "definition": "A private key that is used for authentication in the SSH protocol which grants access to the corresponding public key which has been recognized as an authorized key.", "aliases": []}, {"term": "TCP-based applications", "definition": "Transmission Control Protocol (TCP) is a type of internet protocol suite which allows for a system to connect to the Internet. A TCP-based application means that the application networks based on TCP.", "aliases": ["TCP-based application", "TCP"]}, {"term": "Client", "definition": "A software (user) which accesses a service made available by a server through a network.", "aliases": ["clients"]}, {"term": "Clocks are skewed", "definition": "For computers to know what time it is they must synchronize to International Atomic Time[32] - clock skew occurs when the current clock is running either faster or slower than the time which it is coordinating to.", "aliases": []}, {"term": "IP address", "definition": "Identity Protocol (IP) version 4 or 6 – An address is the series of numbers which can be looked up on the system to send messages.", "aliases": ["IP addresses"]}, {"term": "Network latency", "definition": "The amount of time it takes for data to travel from a source to a destination across a network.", "aliases": []}, {"term": "Forwarded data", "definition": "A received message which has been sent from one node to another.", "aliases": []}, {"term": "PORT", "definition": "A specific location from the IP address represented as a 16-bit number.", "aliases": ["ports"]}, {"term": "Target port", "definition": "The intended location for the message to be sent", "aliases": ["target ports"]}, {"term": "DNS server", "definition": "Domain Name System (DNS) is a decentralized naming system for things connected to the Internet or a private network. It maps IP addresses with their underlying network protocol.", "aliases": ["DNS servers", "DNS"]}, {"term": "Hostname", "definition": "The name of the computer which the program is running on.", "aliases": ["hostnames"]}, {"term": "Timeout values", "definition": "A set amount of time which the program tries to execute, but if it does not the program will terminate or move on.", "aliases": ["timeout value"]}, {"term": "UDP protocol", "definition": "User Datagram Protocol (UDP) is similar to TCP but is a connectionless network, it is similar to sending a letter with an address on it – for the message to be sent, it contains the IP address with destination header and is later received.", "aliases": ["UDP"]}, {"term": "Router", "definition": "A networking device which forwards data between computer networks on the Internet.", "aliases": ["routers"]}, {"term": "Byte", "definition": "A group of bits used to encode a character, like ‘a’.", "aliases": ["bytes"]}, {"term": "Padding", "definition": "A string consisting of a single “1” bit, followed by zero or more “0” bits", "aliases": []}, {"term": "Payload", "definition": "information passed down from the TCP /IP previous layer.\nCell is padded up to the cell length with padding bytes", "aliases": ["payloads"]}, {"term": "Big-endian two-byte integers", "definition": "The proprety of a byte string having its bytes positioned in order of decreasing significance.", "aliases": ["big-endian two-byte integer"]}, {"term": "ASCII string", "definition": "American Standard Code for Information Interchange (ASCII) represents text in computer and telecommunications – this is a character encoding standard.", "aliases": ["ASCII strings", "ASCII"]}, {"term": "Unix Epoch", "definition": "The start of when Unix (a networked compmuter system) began recording time at 00:00:00 January 1, 1970.", "aliases": []}, {"term": "Length", "definition": "The number of elements in a sequence.", "aliases": ["lengths"]}, {"term": "FLAGS value", "definition": "This is a set of ‘flags’ (represented as numbers) which control how the functions work.", "aliases": ["flags values"]}, {"term": "Queuing data", "definition": "A queue is a collection of data which are kept in order which have been received", "aliases": []}, {"term": "Stream data", "definition": "A sequence of data element made available over time (like a conveyor belt).", "aliases": []}, {"term": "Queued", "definition": "A piece of data is in the queue or ‘line’ to be processed in the order which it was received.", "aliases": []}, {"term": "State", "definition": "A system designed to remember preceding events, which undergoes a transition (change in the current happenings of a program) – in tandem, these construct a state.", "aliases": ["states"]}, {"term": "Reads", "definition": "Accessing and viewing the data", "aliases": ["read"]}, {"term": "Writes", "definition": "Accessing and editing the data", "aliases": ["write"]}, {"term": "Oldest data queued", "definition": "A queue is processed in first in first out (FIFO) ordering, meaning that the item which is next in the queue is the oldest.protocol", "aliases": []}, {"term": "Scanning", "definition": "Sending packets or requests to another system to gain information to be used in a subsequent attack.", "aliases": []}];
+  const normalize = value => value.toLocaleLowerCase().replace(/[‐‑‒–—−]/g, '-').replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim();
+  const dictionary = new Map();
+  glossary.forEach(entry => {
+    [entry.term, ...entry.aliases].forEach(alias => dictionary.set(normalize(alias), entry));
+  });
+  const escapeRegex = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const pattern = alias => alias.split(/( |-|")/).map(part => part === ' ' ? '\\s+' : part === '-' ? '[-‐‑‒–—−]' : part === '"' ? '["“”]' : escapeRegex(part)).join('');
+  const alternatives = [...dictionary.keys()].sort((a,b) => b.length-a.length).map(pattern);
+  const matcher = new RegExp('(?<![\\p{L}\\p{N}_])(?:' + alternatives.join('|') + ')(?![\\p{L}\\p{N}_])', 'giu');
+  const skip = 'a,button,input,textarea,select,option,svg,script,style,pre,code,math,iframe,[contenteditable],.glossary-term,.source-preview,.intro-notes,#bibliography,#references,#appendices,nav,[aria-hidden="true"],.sr-only';
+  const reading = 'p,h1,h2,h3,h4,h5,h6,li,blockquote,figcaption,dd,dt,.person,.description,.contents,.route,.cell-title';
+  const termCss = '.glossary-term {color:var(--site-blue,var(--blue,#7f96ff));cursor:help;} .glossary-term:hover,.glossary-term:focus-visible {text-decoration:underline;text-underline-offset:.12em;} .glossary-term:focus-visible {outline:1px solid currentColor;outline-offset:2px;border-radius:2px;}';
+  const bubble = document.createElement('div');
+  bubble.id = 'glossary-preview';
+  bubble.className = 'source-preview glossary-preview';
+  bubble.setAttribute('role', 'tooltip');
+  bubble.hidden = true;
+  document.body.append(bubble);
+
+  let active = null, activeFrame = null, timer = 0;
+  const close = () => {
+    clearTimeout(timer);
+    if (active) active.removeAttribute('aria-describedby');
+    active = null;
+    activeFrame = null;
+    bubble.hidden = true;
+  };
+  const scheduleClose = () => { clearTimeout(timer); timer = setTimeout(close,150); };
+  const positionBubble = () => {
+    if (!active || !active.isConnected || active.getClientRects().length === 0) { close(); return; }
+    const rect = active.getBoundingClientRect();
+    const frameRect = activeFrame?.getBoundingClientRect();
+    const offsetX = frameRect ? frameRect.left + activeFrame.clientLeft : 0;
+    const offsetY = frameRect ? frameRect.top + activeFrame.clientTop : 0;
+    const left = rect.left + offsetX, top = rect.top + offsetY, bottom = rect.bottom + offsetY;
+    if (bottom < 0 || top > window.innerHeight) { close(); return; }
+    const box = bubble.getBoundingClientRect();
+    const x = Math.max(12,Math.min(left + rect.width/2 - box.width/2, window.innerWidth-box.width-12));
+    const y = bottom + 10 + box.height <= window.innerHeight-12 ? bottom+10 : Math.max(12, top-box.height-10);
+    bubble.style.left = x+'px';
+    bubble.style.top = y+'px';
+  };
+  const show = (span, entry, frame) => {
+    clearTimeout(timer);
+    if (active) active.removeAttribute('aria-describedby');
+    active = span;
+    activeFrame = frame;
+    const label = document.createElement('strong');
+    label.className = 'glossary-preview-title';
+    label.textContent = entry.term;
+    const definition = document.createElement('div');
+    definition.className = 'glossary-preview-definition';
+    definition.textContent = entry.definition;
+    bubble.replaceChildren(label,definition);
+    bubble.hidden = false;
+    if (!frame) span.setAttribute('aria-describedby',bubble.id);
+    positionBubble();
+  };
+  bubble.addEventListener('mouseenter',() => clearTimeout(timer));
+  bubble.addEventListener('mouseleave',scheduleClose);
+  window.addEventListener('resize',positionBubble);
+  window.addEventListener('scroll',positionBubble,{capture:true,passive:true});
+
+  const installed = new WeakSet();
+  const annotateDocument = (doc, frame = null) => {
+    const main = doc.querySelector('main');
+    if (!main || installed.has(doc)) return;
+    installed.add(doc);
+    if (frame) {
+      const style = doc.createElement('style');
+      style.textContent = termCss;
+      doc.head.append(style);
+      doc.defaultView.addEventListener('scroll',positionBubble,{capture:true,passive:true});
+    }
+    const outside = event => {
+      if (!event.target.closest?.('.glossary-term,.glossary-preview')) close();
+    };
+    doc.addEventListener('pointerdown',outside);
+    doc.addEventListener('keydown',event => {if(event.key === 'Escape') close();});
+
+    const annotateText = node => {
+      const text = node.nodeValue;
+      matcher.lastIndex = 0;
+      const matches = [...text.matchAll(matcher)];
+      if (!matches.length) return;
+      // Leave literal citation/URL markup and web addresses byte-for-byte untouched.
+      const protectedRanges = [...text.matchAll(/\\[a-zA-Z]+\{[^}]*\}|https?:\/\/[^\s<]+/g)].map(match => [match.index,match.index+match[0].length]);
+      const fragment = doc.createDocumentFragment();
+      let cursor = 0;
+      for (const match of matches) {
+        const start = match.index, end = start + match[0].length;
+        if (protectedRanges.some(([a,b]) => start < b && end > a)) continue;
+        const entry = dictionary.get(normalize(match[0]));
+        if (!entry) continue;
+        fragment.append(doc.createTextNode(text.slice(cursor,start)));
+        const span = doc.createElement('span');
+        span.className = 'glossary-term';
+        span.tabIndex = 0;
+        span.setAttribute('role','button');
+        span.textContent = match[0];
+        if (frame) span.setAttribute('aria-label',match[0]+': '+entry.definition);
+        const open = () => show(span,entry,frame);
+        span.addEventListener('mouseenter',open);
+        span.addEventListener('focus',open);
+        span.addEventListener('mouseleave',scheduleClose);
+        span.addEventListener('blur',scheduleClose);
+        span.addEventListener('click',open);
+        span.addEventListener('keydown',event => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            if(active === span && !bubble.hidden) close(); else open();
+          }
+        });
+        fragment.append(span);
+        cursor = end;
+      }
+      if (!cursor) return;
+      fragment.append(doc.createTextNode(text.slice(cursor)));
+      node.replaceWith(fragment);
+    };
+    const scan = () => {
+      const walker = doc.createTreeWalker(main, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          const parent = node.parentElement;
+          return parent && parent.closest(reading) && !parent.closest(skip) && node.nodeValue.trim()
+            ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+        }
+      });
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(annotateText);
+      if(active && !active.isConnected) close();
+    };
+    const observer = new MutationObserver(() => {
+      observer.disconnect();
+      scan();
+      observer.observe(main,{childList:true,subtree:true,characterData:true});
+    });
+    scan();
+    observer.observe(main,{childList:true,subtree:true,characterData:true});
+  };
+  const start = () => {
+    annotateDocument(document);
+    // The circuit walkthrough is a same-origin iframe, created by the existing site script.
+    const frame = document.getElementById('tor-handshake-embed');
+    if(frame) {
+      const scanFrame = () => {
+        try { if(frame.contentDocument) annotateDocument(frame.contentDocument,frame); }
+        catch (_) { /* Do not interfere with the existing embedded graphic. */ }
+      };
+      frame.addEventListener('load',scanFrame);
+      scanFrame();
+    }
+  };
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded',start,{once:true});
+  else start();
+})();
+</script>
+<script id="iframe-citation-bridge">
+(() => {
+  // Resolve the existing original-paper citation in the walkthrough; leave the empty cite untouched.
+  const attach = frame => {
+    const doc = frame.contentDocument;
+    if (!doc?.querySelector('main') || doc.getElementById('embedded-source-citation-style')) return;
+    const id = 'ref-dingledine-tor-2004';
+    const entry = document.getElementById(id);
+    const number = Array.from(document.querySelectorAll('#references > li')).indexOf(entry) + 1;
+    if (!entry || !number) return;
+    const style = doc.createElement('style');
+    style.id = 'embedded-source-citation-style';
+    style.textContent = '.source-citation{color:var(--site-blue,#7f96ff);text-decoration:none;white-space:nowrap}.source-citation:hover,.source-citation:focus{background:#a1c0e333}';
+    doc.head.append(style);
+    const walker = doc.createTreeWalker(doc.querySelector('main'), NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) if (walker.currentNode.nodeValue.includes('\\cite{original tor}')) nodes.push(walker.currentNode);
+    for (const node of nodes) {
+      const text = node.nodeValue;
+      const marker = '\\cite{original tor}';
+      const parts = text.split(marker);
+      const fragment = doc.createDocumentFragment();
+      parts.forEach((part,index) => {
+        if (index) {
+          const link = doc.createElement('a');
+          link.className = 'source-citation';
+          link.href = new URL('#'+id,location.href).href;
+          link.target = '_parent';
+          link.textContent = '['+number+']';
+          const show = () => {
+            if (typeof showSourcePreview !== 'function') return;
+            const rect = link.getBoundingClientRect(), fr = frame.getBoundingClientRect();
+            const left = rect.left + fr.left + frame.clientLeft, top = rect.top + fr.top + frame.clientTop;
+            showSourcePreview({getBoundingClientRect:()=>({left,top,bottom:top+rect.height,width:rect.width})},{entry,number});
+          };
+          link.addEventListener('mouseenter',show);
+          link.addEventListener('focus',show);
+          link.addEventListener('mouseleave',()=>{if(typeof schedulePreviewClose==='function')schedulePreviewClose();});
+          link.addEventListener('blur',()=>{if(typeof schedulePreviewClose==='function')schedulePreviewClose();});
+          link.addEventListener('click',event=>{
+            if(typeof hideSourcePreview==='function')hideSourcePreview();
+            if(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            location.hash=id;
+          });
+          fragment.append(link);
+        }
+        fragment.append(doc.createTextNode(part));
+      });
+      node.replaceWith(fragment);
+    }
+  };
+  const start = () => {
+    const frame = document.getElementById('tor-handshake-embed');
+    if (!frame) return;
+    const scan = () => { try { attach(frame); } catch (_) {} };
+    frame.addEventListener('load',scan);
+    scan();
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});
+  else start();
+})();
+</script>
+</body></html>
+
+
