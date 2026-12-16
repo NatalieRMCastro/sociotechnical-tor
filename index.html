@@ -115,14 +115,14 @@
   <h2>Introduction</h2>
   <div class="columns">
     <div>
-      <p>HCI research frequently presents ‘implications for design’ in discussion sections of their papers, however, much of the implications provide abstract values which the system must adhere to – not literal recommendations for changes in the source code. In Dourish’s canonical “Implications for Design” article, he presents a methodological critique of how ethnographic research requires one to report on design implications, \cite{dourish_implications}. He further purports that design is intended to mitigate the socio-technical gap, which may be defined as ”the great divide between what we know we must support socially and what we can support technically” \cite{ackerman_implications}. Design has been argued to have potential to shape the ways systems interact with the world around them, yet many design implications presented by HCI researchers are deficient to adequately inform the design of the system. The siloed nature of HCI, which is inherently evaluative, and research on the construction of distributed systems, which is inherently technical, allows for systems to be developed without consideration for potential harm. For example, The Tor Project provides a distributed system, reliant on volunteer operators, with the goal of providing its users freedom from internet monitoring and internet censorship. Conversely, for some users, Tor is a gateway to accessing and hosting ”The Dark Web”, a section of the internet which is known for illicit marketplaces and hubs for sexual abuse material. Despite the developers’ intention, they are not deployed in a vacuum.</p>
+      <p>HCI research frequently presents ‘implications for design’ in discussion sections of their papers, however, much of the implications provide abstract values which the system must adhere to – not literal recommendations for changes in the source code. In Dourish’s canonical “Implications for Design” article, he presents a methodological critique of how ethnographic research requires one to report on design implications, <a class="source-citation" href="#ref-dourish">[1]</a>. He further purports that design is intended to mitigate the socio-technical gap, which may be defined as ”the great divide between what we know we must support socially and what we can support technically” <a class="source-citation" href="#ref-ackerman">[2]</a>. Design has been argued to have potential to shape the ways systems interact with the world around them, yet many design implications presented by HCI researchers are deficient to adequately inform the design of the system. The siloed nature of HCI, which is inherently evaluative, and research on the construction of distributed systems, which is inherently technical, allows for systems to be developed without consideration for potential harm. For example, The Tor Project provides a distributed system, reliant on volunteer operators, with the goal of providing its users freedom from internet monitoring and internet censorship. Conversely, for some users, Tor is a gateway to accessing and hosting ”The Dark Web”, a section of the internet which is known for illicit marketplaces and hubs for sexual abuse material. Despite the developers’ intention, they are not deployed in a vacuum.</p>
 
       <p>Builders of these systems wield power over the social shaping of our world, as technology mediates much of our interactions. Presented by Ackerman, the socio-technical  gap is a point for understanding where systems cannot achieve the desired practice of users. The socio of the socio-technical systems imbue value and potential use cases in practice. The technical of socio-technical systems is intrinsically complex, even for those who have training in the concept; for example, the statement by Diego Ongaro <a class="source-citation" href="#ref-ongaro">[11]</a>, creator of RAFT (a system WHICH...), stated: 
 </p>
       <blockquote cite="https://files.usenix.org/s3fs-public/cdn/atc14-paper-ongaro.pdf">
         <p>"In an informal survey of attendees at NSDI 2012, we found few people who were comfortable with Paxos, even among seasoned researchers. We struggled with Paxos ourselves; we were not able to understand the complete protocol until after reading several simplified explanations and designing our own alternative protocol, a process that took almost a year."</p>
       </blockquote>
-<p>For HCI researchers, this task is incredible complex to understand, and requires a different set of skills which many researchers are not trained with. Conversely, in the United States accredited universities are required to teach tech-ethics but it is not systematically implemented, many scholars of Computer Science Education characterize this as an uncommon practice \cite{garrett_more}}. In a recent review of distributed systems course syllabi, there are no mention of ethics, law, or policy in the courses \cite{abad_have_2021}. The skill required to build distributed systems requires intensive instruction, often which is not included in traditional information science courses; similarly the frameworks to analyze systems impacts are often not instructed in technical oriented courses. This contributes to the socio-technical gap, future evaluators and system designers are instructed with only half of the required competencies to critique and implement systems; further perpetuating potential harms constructed by seemingly benign systems. </p>
+<p>For HCI researchers, this task is incredible complex to understand, and requires a different set of skills which many researchers are not trained with. Conversely, in the United States accredited universities are required to teach tech-ethics but it is not systematically implemented, many scholars of Computer Science Education characterize this as an uncommon practice <a class="source-citation" href="#ref-garrett">[8]</a>. In a recent review of distributed systems course syllabi, there are no mention of ethics, law, or policy in the courses <a class="source-citation" href="#ref-abad">[10]</a>. The skill required to build distributed systems requires intensive instruction, often which is not included in traditional information science courses; similarly the frameworks to analyze systems impacts are often not instructed in technical oriented courses. This contributes to the socio-technical gap, future evaluators and system designers are instructed with only half of the required competencies to critique and implement systems; further perpetuating potential harms constructed by seemingly benign systems. </p>
 
     </div>
     <div>
@@ -150,7 +150,7 @@
   <h2 id="method-heading">Method</h2>
 
   <div class="columns">
-    <p class="method-overview">Software code serves as a grounding artifact of the literal implementation of a system. Within the source code, lives varying levels of abstraction – be it developers comments, variable names, or functions – these serve as representations for how the system behaves \cite{dourish_technomethodology}.  An analysis of abstractions, was presented in Dourish and Button’s technomethodology, however, is focused primarily on abstractions of user interfaces and authored when open source code was not yet a common practice (two years later Eric Raymond published The Cathedral and the Bazaar popularizing the use of open-source code; Dourish and Button further reccomend for ‘open implmentation’ and ‘translucent interfaces’.). This study attempted to draw from technomethodologies (and later critiques) of design implications through the use of critical code studies. A reflexive discussion of this process is presented in an auto-ethnography to explore its viability as a method in present-day HCI discourses. 
+    <p class="method-overview">Software code serves as a grounding artifact of the literal implementation of a system. Within the source code, lives varying levels of abstraction – be it developers comments, variable names, or functions – these serve as representations for how the system behaves <a class="source-citation" href="#ref-dourish-technomethodology">[14]</a>.  An analysis of abstractions, was presented in Dourish and Button’s technomethodology, however, is focused primarily on abstractions of user interfaces and authored when open source code was not yet a common practice (two years later Eric Raymond published The Cathedral and the Bazaar popularizing the use of open-source code; Dourish and Button further reccomend for ‘open implmentation’ and ‘translucent interfaces’.). This study attempted to draw from technomethodologies (and later critiques) of design implications through the use of critical code studies. A reflexive discussion of this process is presented in an auto-ethnography to explore its viability as a method in present-day HCI discourses. 
 </p>
     <div>
       <h3>Critical Code Studies</h3>
@@ -161,10 +161,10 @@
     </div>
   <div>
     <h3>Data Analysis</h3>
-    <p> In addition to the analysis, I preform a reflexive autoethnography to contribute a stronger understanding for how to document and instruct overlaps between distributed systems and HCI research. An autoethnography  uses a reflexive method with focus on the experience of a process and how the researcher's perspective changes throughout this \cite{ellis_autoethnography_2011}. I focus my autoethnography for the main research questions seeking to understand research processes to develop practical design implications based on affordances already present in the system construction. The goal of an authoethnography is not intended to be generalizable, instead to present a documentation of an experience which enables the reader to compare and contrast points of their lived experience to the writing \cite{ellis_autoethnography_2011}. 
+    <p> In addition to the analysis, I preform a reflexive autoethnography to contribute a stronger understanding for how to document and instruct overlaps between distributed systems and HCI research. An autoethnography  uses a reflexive method with focus on the experience of a process and how the researcher's perspective changes throughout this <a class="source-citation" href="#ref-ellis-autoethnography">[15]</a>. I focus my autoethnography for the main research questions seeking to understand research processes to develop practical design implications based on affordances already present in the system construction. The goal of an authoethnography is not intended to be generalizable, instead to present a documentation of an experience which enables the reader to compare and contrast points of their lived experience to the writing <a class="source-citation" href="#ref-ellis-autoethnography">[15]</a>. 
       
 </p>
-<p>Once source files were selected for analysis, I utilized an inductive iterative approach to developing the codes \cite{bryant_grounded_2007, corbin_grounded_2000}. With respect to better understanding how to derive HCI-oriented design implications from program source code, I continued to iterate on the developed codes and memos while making additional coding passes on the source code documents. This process ensures that if a code is created later in the process, all other documents are then reviewed for instances of the code. After coding the selected files, I then turned to constructing concepts based on original inklings and reflections during the memoing process. This generated XX concepts: HERE, ARE, MY, CONCEPT, PLACEHOLDERES. XX TEASE FOR SOMETHING SURPRISING BASED ON THE CONCEPTS. 
+<p>Once source files were selected for analysis, I utilized an inductive iterative approach to developing the codes <a class="source-citation" href="#ref-bryant-grounded">[16]</a> <a class="source-citation" href="#ref-corbin-strauss-2008">[17]</a>. With respect to better understanding how to derive HCI-oriented design implications from program source code, I continued to iterate on the developed codes and memos while making additional coding passes on the source code documents. This process ensures that if a code is created later in the process, all other documents are then reviewed for instances of the code. After coding the selected files, I then turned to constructing concepts based on original inklings and reflections during the memoing process. This generated XX concepts: HERE, ARE, MY, CONCEPT, PLACEHOLDERES. XX TEASE FOR SOMETHING SURPRISING BASED ON THE CONCEPTS. 
 
 </p>
   </div>
@@ -172,7 +172,7 @@
     <div class="method-autoethnography">
       <h3>Auto-Ethnography</h3>
 
-      <p>Autoethnography seeks to analyze personal experience to understand a process of cultural experience \cite{ellis_autoethnography}. The origins of autoethnographers represented a turn for social sciences to reflect on ”what research is and how research should be done” by engaging in a reflexive practice around the research method itself – similarly, autoethnography allows for one’s positionality to play a role in interpreting research findings \cite{ellis_autoethnography}. For this research, I have employed autoethnography to reflect on the process of understanding a value-laden system’s source code from a critical HCI oriented perspecitve. Throughout the research, I maintained memos and reflections on my thought process and order when selecting and preparing the case study. For synthesis, I select and reflect on moments in which are evocative in representing the application of critical code studies, and how I believe it interacts with the concept “design implications”. In synthesis, I provide a layered account, of the research process and are contextualized through the invocations of additional scholarship from HCI, distributed systems, and records and analyses of the Tor project.
+      <p>Autoethnography seeks to analyze personal experience to understand a process of cultural experience <a class="source-citation" href="#ref-ellis-autoethnography">[15]</a>. The origins of autoethnographers represented a turn for social sciences to reflect on ”what research is and how research should be done” by engaging in a reflexive practice around the research method itself – similarly, autoethnography allows for one’s positionality to play a role in interpreting research findings <a class="source-citation" href="#ref-ellis-autoethnography">[15]</a>. For this research, I have employed autoethnography to reflect on the process of understanding a value-laden system’s source code from a critical HCI oriented perspecitve. Throughout the research, I maintained memos and reflections on my thought process and order when selecting and preparing the case study. For synthesis, I select and reflect on moments in which are evocative in representing the application of critical code studies, and how I believe it interacts with the concept “design implications”. In synthesis, I provide a layered account, of the research process and are contextualized through the invocations of additional scholarship from HCI, distributed systems, and records and analyses of the Tor project.
 </p>
     </div>
     <figure class="figure web-art method-globe"><img src="assets/web.svg" alt="A blue binary globe with a retro web window asking who can see, connect, and remain anonymous." style="width:100%;height:auto;display:block" loading="lazy"></figure>
@@ -203,9 +203,9 @@
   </div>
 </figure><div><h2>The Internet</h2>
   
-  <p>The development of the Internet has afforded vast reconfigurations of our communication; giving rise to a shifting power across the globe as individuals in distinct regions. The vast ubiquity of the internet and its distributed control structures has proven difficult to regulate placing question on whose responsibility to develop polices \cite{lessig_code, collier_privacy}. Furthermore, the Internet has shifted concepts of public and private in our most intimate spaces; what previously had to be monitored may now be easily searched due to the records produced by internet service providers (ISPs), website cookies, et cetera \cite{lessig_code}.</p>
+  <p>The development of the Internet has afforded vast reconfigurations of our communication; giving rise to a shifting power across the globe as individuals in distinct regions. The vast ubiquity of the internet and its distributed control structures has proven difficult to regulate placing question on whose responsibility to develop polices <a class="source-citation" href="#ref-lessig">[7]</a> <a class="source-citation" href="#ref-collier-privacy">[18]</a>. Furthermore, the Internet has shifted concepts of public and private in our most intimate spaces; what previously had to be monitored may now be easily searched due to the records produced by internet service providers (ISPs), website cookies, et cetera <a class="source-citation" href="#ref-lessig">[7]</a>.</p>
 
-<p>Much of the Internet has been crawled \href{common crawl}, indexed, and sorted. This process has allowed search enginges to easily provide their users with webpages most relevant to their query anywhere on the world wide web. However, in an attempt for cultural control, many governments have enforced internet censorship upon their residents \cite{ververies_cross}. Frequent topics for censorship include matters of religious and political expression, international news, or some types of educational and environmental issues \cite{ververies_cross}. To enforce these controls, some countries like Turkey have enforced localized or nationwide Internet Communication Technologies shutdown, others have launched technical attacks against particular websites, and others have blocked some types of social media or communication apps \cite{ververies_cross}. </p></div></section>
+<p>Much of the Internet has been crawled \href{common crawl}, indexed, and sorted. This process has allowed search enginges to easily provide their users with webpages most relevant to their query anywhere on the world wide web. However, in an attempt for cultural control, many governments have enforced internet censorship upon their residents <a class="source-citation" href="#ref-ververis-cross">[19]</a>. Frequent topics for censorship include matters of religious and political expression, international news, or some types of educational and environmental issues <a class="source-citation" href="#ref-ververis-cross">[19]</a>. To enforce these controls, some countries like Turkey have enforced localized or nationwide Internet Communication Technologies shutdown, others have launched technical attacks against particular websites, and others have blocked some types of social media or communication apps <a class="source-citation" href="#ref-ververis-cross">[19]</a>. </p></div></section>
 <script>
 (() => {
   const figure = document.querySelector('.library-figure');
@@ -233,10 +233,10 @@
   <h2>The Onion Router (Tor)</h2>
   <div class="columns">
     <div>
-      <p><strong>Origins: </strong>After over a decade of research from U.S. Naval Researcher Paul Syveson , Roger Dingledine, Mich Mathewson, and published ”Tor: The Second Generation Onion Router” through the Defense Technical Information Center \cite{dingledine_tor_2004, collier_tor_2024}. Initially introduced as onion routing, in previous papers, Tor was able to provide users with “perfect forward secrecy” informed by the encryption strategies now utilized in Tor; additionally, Tor now was able to handle congestion control, directory servers to distribute information, and for users to host their own services through Tor \cite{dingledine_tor_2004}.  Providing its users anonymity was a central goal to the development team as outlined in the 2004 paper “goals” section - as noticed by Ben Collier in his later book, the project rarely refers to this mission as ”privacy” \cite{collier_tor_2024}. Currently, Tor is a free software which is available to download on their website or accessible through a mobile application (https://torproject.org). Now, Tor has outlined their goals to support users who are living in places of internet censorship or seek freedom from digital monitoring. </p>
+      <p><strong>Origins: </strong>After over a decade of research from U.S. Naval Researcher Paul Syveson , Roger Dingledine, Mich Mathewson, and published ”Tor: The Second Generation Onion Router” through the Defense Technical Information Center <a class="source-citation" href="#ref-dingledine-tor-2004">[20]</a> <a class="source-citation" href="#ref-collier-tor-2024">[21]</a>. Initially introduced as onion routing, in previous papers, Tor was able to provide users with “perfect forward secrecy” informed by the encryption strategies now utilized in Tor; additionally, Tor now was able to handle congestion control, directory servers to distribute information, and for users to host their own services through Tor <a class="source-citation" href="#ref-dingledine-tor-2004">[20]</a>.  Providing its users anonymity was a central goal to the development team as outlined in the 2004 paper “goals” section - as noticed by Ben Collier in his later book, the project rarely refers to this mission as ”privacy” <a class="source-citation" href="#ref-collier-tor-2024">[21]</a>. Currently, Tor is a free software which is available to download on their website or accessible through a mobile application (https://torproject.org). Now, Tor has outlined their goals to support users who are living in places of internet censorship or seek freedom from digital monitoring. </p>
     </div>
     <div>
-      <p><strong>Contested Affordaces: </strong>Tor relies on a set of volunteer run relay services  which support the disjointing of the identity of the user from the destination of their request \cite{collier_privacy}. In doing so, this effectively masks user traffic allowing them to access websites which may otherwise be available – or if hosted as an Onion Service, be further masked from traditional data collection efforts \cite{collier_privacy}. Put shortly, this structure affords users anonymity from those who monitor the Internet. However, this creates a complex legal network. Volunteers who host relay networks may carry traffic on their relays which contain abuse material or illicit transactions. This requires relay operators to navigate legal challenges and apply censorship to their relay \cite{collier_tor_2024}.
+      <p><strong>Contested Affordaces: </strong>Tor relies on a set of volunteer run relay services  which support the disjointing of the identity of the user from the destination of their request <a class="source-citation" href="#ref-collier-privacy">[18]</a>. In doing so, this effectively masks user traffic allowing them to access websites which may otherwise be available – or if hosted as an Onion Service, be further masked from traditional data collection efforts <a class="source-citation" href="#ref-collier-privacy">[18]</a>. Put shortly, this structure affords users anonymity from those who monitor the Internet. However, this creates a complex legal network. Volunteers who host relay networks may carry traffic on their relays which contain abuse material or illicit transactions. This requires relay operators to navigate legal challenges and apply censorship to their relay <a class="source-citation" href="#ref-collier-tor-2024">[21]</a>.
       </p>
     </div>
   </div>
@@ -389,7 +389,7 @@
         While the Tor developer’s hold anonymity as a value, design motivations are also shaped by external factors. In multiple instances throughout the code, the developers indicate a shift in design as a result of bugs, attacks, external publications about Tor, or other specifications. In the example below from the “connection_edge.c” file, the developers are leaving a comment in where they pose a rhetorical question to help a reader understand the features of the code. 
       </p>
       <p>
-        After the developer asked “How much should we...” they then proceed to explain a shift in historic design; the shift was motivated by a bug identified in the Tor source code, and an arXiv paper. The paper the developers cited explored how the bug created a point where correlation attacks can happen. The  authors of the paper contribute a new set of attacks, and  contribute a discussion of how to defend against such attacks. This requires relay operators, part of the physical Tor infrastructure, to shift their practice \cite{greschbach_effect}. While anonymity is a value held by the developers, it is also influenced by the ecosystem of stakeholders and individuals who care about The Tor Project.  
+        After the developer asked “How much should we...” they then proceed to explain a shift in historic design; the shift was motivated by a bug identified in the Tor source code, and an arXiv paper. The paper the developers cited explored how the bug created a point where correlation attacks can happen. The  authors of the paper contribute a new set of attacks, and  contribute a discussion of how to defend against such attacks. This requires relay operators, part of the physical Tor infrastructure, to shift their practice <a class="source-citation" href="#ref-greschbach-effect">[22]</a>. While anonymity is a value held by the developers, it is also influenced by the ecosystem of stakeholders and individuals who care about The Tor Project.  
       </p>
     
     </div>
@@ -502,6 +502,51 @@
     Situated Actions</em>. 2nd ed. Cambridge University Press.
   </a>
 </li>
+      <li id="ref-dourish-technomethodology">
+      <a href="https://doi.org/10.1207/s15327051hci1304_2" target="_blank" rel="noopener noreferrer">
+        Paul Dourish and Graham Button. 1998. <em>On “Technomethodology”: Foundational Relationships Between Ethnomethodology and System Design.</em> Human–Computer Interaction 13, 4, 395–432.
+      </a>
+    </li>
+    <li id="ref-ellis-autoethnography">
+      <a href="https://doi.org/10.17169/fqs-12.1.1589" target="_blank" rel="noopener noreferrer">
+        Carolyn Ellis, Tony E. Adams, and Arthur P. Bochner. 2011. <em>Autoethnography: An Overview.</em> Forum Qualitative Sozialforschung / Forum: Qualitative Social Research 12, 1, Article 10.
+      </a>
+    </li>
+    <li id="ref-bryant-grounded">
+      <a href="https://doi.org/10.4135/9781848607941.n1" target="_blank" rel="noopener noreferrer">
+        Antony Bryant and Kathy Charmaz. 2007. <em>Grounded Theory in Historical Perspective: An Epistemological Account.</em> In The SAGE Handbook of Grounded Theory, Antony Bryant and Kathy Charmaz (Eds.). SAGE, 31–57.
+      </a>
+    </li>
+    <li id="ref-corbin-strauss-2008">
+      <a href="https://doi.org/10.4135/9781452230153" target="_blank" rel="noopener noreferrer">
+        Juliet M. Corbin and Anselm L. Strauss. 2008. <em>Basics of Qualitative Research: Techniques and Procedures for Developing Grounded Theory</em> (3rd ed.). SAGE Publications, Los Angeles, CA.
+      </a>
+    </li>
+    <li id="ref-collier-privacy">
+      <a href="https://doi.org/10.1177/01622439211039019" target="_blank" rel="noopener noreferrer">
+        Ben Collier and James Stewart. 2022. <em>Privacy Worlds: Exploring Values and Design in the Development of the Tor Anonymity Network.</em> Science, Technology, &amp; Human Values 47, 5, 910–936.
+      </a>
+    </li>
+    <li id="ref-ververis-cross">
+      <a href="https://doi.org/10.1002/poi3.228" target="_blank" rel="noopener noreferrer">
+        Vasilis Ververis, Sophia Marguel, and Benjamin Fabian. 2020. <em>Cross-Country Comparison of Internet Censorship: A Literature Review.</em> Policy &amp; Internet 12, 4, 450–473.
+      </a>
+    </li>
+    <li id="ref-dingledine-tor-2004">
+      <a href="https://www.usenix.org/conference/13th-usenix-security-symposium/tor-second-generation-onion-router" target="_blank" rel="noopener noreferrer">
+        Roger Dingledine, Nick Mathewson, and Paul Syverson. 2004. <em>Tor: The Second-Generation Onion Router.</em> 13th USENIX Security Symposium, 303–320.
+      </a>
+    </li>
+    <li id="ref-collier-tor-2024">
+      <a href="https://mitpress.mit.edu/9780262548182/tor/" target="_blank" rel="noopener noreferrer">
+        Ben Collier. 2024. <em>Tor: From the Dark Web to the Future of Privacy.</em> The MIT Press.
+      </a>
+    </li>
+    <li id="ref-greschbach-effect">
+      <a href="https://www.ndss-symposium.org/ndss2017/ndss-2017-programme/e-effect-dns-tors-anonymity/" target="_blank" rel="noopener noreferrer">
+        Benjamin Greschbach, Tobia Pulls, Laura M. Roberts, Phillip Winter, and Nick Feamster. 2017. <em>The Effect of DNS on Tor’s Anonymity.</em> Network and Distributed System Security Symposium (NDSS).
+      </a>
+    </li>
   </ol>
 </section>
 
@@ -1060,6 +1105,69 @@
     }
   };
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded',start,{once:true});
+  else start();
+})();
+</script>
+<script id="iframe-citation-bridge">
+(() => {
+  // Resolve the existing original-paper citation in the walkthrough; leave the empty cite untouched.
+  const attach = frame => {
+    const doc = frame.contentDocument;
+    if (!doc?.querySelector('main') || doc.getElementById('embedded-source-citation-style')) return;
+    const id = 'ref-dingledine-tor-2004';
+    const entry = document.getElementById(id);
+    const number = Array.from(document.querySelectorAll('#references > li')).indexOf(entry) + 1;
+    if (!entry || !number) return;
+    const style = doc.createElement('style');
+    style.id = 'embedded-source-citation-style';
+    style.textContent = '.source-citation{color:var(--site-blue,#7f96ff);text-decoration:none;white-space:nowrap}.source-citation:hover,.source-citation:focus{background:#a1c0e333}';
+    doc.head.append(style);
+    const walker = doc.createTreeWalker(doc.querySelector('main'), NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) if (walker.currentNode.nodeValue.includes('\\cite{original tor}')) nodes.push(walker.currentNode);
+    for (const node of nodes) {
+      const text = node.nodeValue;
+      const marker = '\\cite{original tor}';
+      const parts = text.split(marker);
+      const fragment = doc.createDocumentFragment();
+      parts.forEach((part,index) => {
+        if (index) {
+          const link = doc.createElement('a');
+          link.className = 'source-citation';
+          link.href = new URL('#'+id,location.href).href;
+          link.target = '_parent';
+          link.textContent = '['+number+']';
+          const show = () => {
+            if (typeof showSourcePreview !== 'function') return;
+            const rect = link.getBoundingClientRect(), fr = frame.getBoundingClientRect();
+            const left = rect.left + fr.left + frame.clientLeft, top = rect.top + fr.top + frame.clientTop;
+            showSourcePreview({getBoundingClientRect:()=>({left,top,bottom:top+rect.height,width:rect.width})},{entry,number});
+          };
+          link.addEventListener('mouseenter',show);
+          link.addEventListener('focus',show);
+          link.addEventListener('mouseleave',()=>{if(typeof schedulePreviewClose==='function')schedulePreviewClose();});
+          link.addEventListener('blur',()=>{if(typeof schedulePreviewClose==='function')schedulePreviewClose();});
+          link.addEventListener('click',event=>{
+            if(typeof hideSourcePreview==='function')hideSourcePreview();
+            if(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            location.hash=id;
+          });
+          fragment.append(link);
+        }
+        fragment.append(doc.createTextNode(part));
+      });
+      node.replaceWith(fragment);
+    }
+  };
+  const start = () => {
+    const frame = document.getElementById('tor-handshake-embed');
+    if (!frame) return;
+    const scan = () => { try { attach(frame); } catch (_) {} };
+    frame.addEventListener('load',scan);
+    scan();
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});
   else start();
 })();
 </script>
