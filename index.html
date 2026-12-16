@@ -123,16 +123,29 @@
 }
 </style>
 <style>
-#autoethnography .columns > * {min-width:0}
-#autoethnography h3 {margin-top:0}
-#autoethnography > h3, #autoethnography .ae-method, #autoethnography .ae-close {margin-top:clamp(2rem,4vw,4rem)}
-#autoethnography .ae-method figure {margin:0;align-self:start;width:100%}
-#autoethnography figure a {display:block;font-size:.85em}
-#autoethnography figure span {display:inline-block;margin-top:.65rem}
-#autoethnography .ae-close {max-width:74ch;margin-inline:auto}
-@media(max-width:800px){
- #autoethnography .columns {grid-template-columns:1fr;gap:1rem}
- #autoethnography .ae-method figure {order:2}
+#autoethnography .ae-opening {
+  columns:2;
+  column-gap:clamp(36px,5vw,84px);
+  margin-bottom:clamp(28px,3vw,48px);
+}
+#autoethnography .ae-opening p {orphans:3;widows:3}
+#autoethnography .ae-opening h3 {break-after:avoid}
+#autoethnography .ae-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(30px,3vw,48px) clamp(36px,5vw,84px);
+}
+#autoethnography h3 {font-size:clamp(21px,1.6vw,24px);margin:0 0 16px}
+#autoethnography p {margin:0 0 1em}
+#autoethnography p:last-child {margin-bottom:0}
+#autoethnography p + h3 {margin-top:1.5em}
+#autoethnography figure {margin:0;position:sticky;top:3rem;align-self:start}
+#autoethnography figure a {display:block;text-align:center;font-size:14px}
+#autoethnography figure span {display:inline-block;margin-top:10px}
+@media(max-width:820px){
+  #autoethnography .ae-opening {columns:1}
+  #autoethnography .ae-grid {grid-template-columns:minmax(0,1fr);gap:30px}
+  #autoethnography figure {position:static;max-width:540px;margin-inline:auto}
 }
 </style>
 </head><body>
@@ -451,8 +464,7 @@
 
 <section class="section" id="autoethnography">
   <h2>Autoethnography</h2>
-  <div class="columns">
-    <div>
+  <div class="ae-opening">
       <h3>Motivation</h3>
       <p>My motivation for enrolling in a Computer Science PhD program, was to understand how the systems which HCI commonly critiques are designed and implemented. I sought a concrete explanation of the architecture and innerworkings of such systems. The construction of computer systems, feels at some points agnostic. While some points in the system consider the user, I felt disenchanted with the approach many large technology companies were taking to increase consumption of media. Further, after attending a symposium about gender, power, and AI at MIT I felt discontent with how HCI researchers, critiqued algorithms and systems which were harmful. 
 </p>
@@ -460,8 +472,6 @@
 </p>
       <p>This experience has motivated me to question the role of HCI and its literal applicability to system design itself. For my course project in distributed systems, I chose to research processes which enable HCI researchers to better contribute to system development.
 </p>
-    </div>
-    <div>
       <h3>Case Study Preparation</h3>
       <p>In preparation for the case study, I first reviewed the literature discussing harms of the Dark Web and how Tor may play a role in this; in hindsight, this may have not been the best place to start when trying to understand the system itself because of the complicated nature of how Tor literally works. For future research of this type, I would recommend starting with descriptions of the system itself. While reviewing the documentation, I highlighted much of the “jargon” (or terms which probably would have been familiar for those with increased proficiency in networked communication. 
 </p>
@@ -471,29 +481,24 @@
 </p>
       <p>Next, I turned to identifying files for analysis. in accordance with the state diagram I previously prepared, I sought to identify respective files, and files which hosted hidden services. 15 source code files seemed like a reasonable amount, however, after turning the thousands of lines of code into separate PDFs I was met with a sizeable amount of analysis in-front of me – 1,052 PDF pages to be precise. 
 </p>
-    </div>
+      <h3 id="ai-approaches">Attempts at AI Approaches</h3>
+      <p>While I began writing memos, I was curious to see how AI may be helpful to analyze the remaining source documents. I mirrored an approach recently published by Kauffmann titled “Leveraging LLMs for Interpreting Historical Source Code: A Case Study of the Apple Lisa Through Critical Code Studies” <a class="source-citation" href="#ref-kauffmann"></a>.</p>
+      <p>I found this approach to be lacking depth to understand the themes within the code. For example, much of the insights which the model generated along the core analysis points for critical code studies – historical, performative, and cultural – where disjunct across the file, minimizing the insights applicability to translate into a thematic analysis. I feel that there is potential to consider this use of AI for large scale critical code studies, but would require extensive prompting and validation instead of a deep manual analysis of the code itself.</p>
   </div>
-  <h3 id="ai-approaches">Attempts at AI Approaches</h3>
-  <div class="columns">
-    <div><p>While I began writing memos, I was curious to see how AI may be helpful to analyze the remaining source documents. I mirrored an approach recently published by Kauffmann titled “Leveraging LLMs for Interpreting Historical Source Code: A Case Study of the Apple Lisa Through Critical Code Studies” <a class="source-citation" href="#ref-kauffmann"></a>.</p></div>
-    <div><p>I found this approach to be lacking depth to understand the themes within the code. For example, much of the insights which the model generated along the core analysis points for critical code studies – historical, performative, and cultural – where disjunct across the file, minimizing the insights applicability to translate into a thematic analysis. I feel that there is potential to consider this use of AI for large scale critical code studies, but would require extensive prompting and validation instead of a deep manual analysis of the code itself.</p></div>
-  </div>
-  <div class="columns ae-method">
+  <div class="ae-grid">
     <figure>
       <a href="assets/maxqda-example.jpg" target="_blank" rel="noopener">
         <img src="assets/maxqda-example.jpg" alt="MAXQDA showing coded Tor source code alongside a research memo and three linked qualitative codes." loading="lazy" style="display:block;width:100%;height:auto">
         <span>View full-size MAXQDA example ↗</span>
       </a>
     </figure>
-    <div>
+    <div class="ae-method">
       <h3 id="method-application">Method Application</h3>
       <p>Within critical code studies, there are strategies used to interpret code. These include: “reading code against cultural paradigms”, “reading instructions against data”, or “examining the algorithmic integrity or accountability or values-sensitive design” <a class="source-citation" href="#ref-marino-ccs"></a>. These strategies are entry points into analysis of code, but do not provide a proscriptive approach to how to <em>analyze</em> code with qualitative rigor. This is a limitation of the method itself, and I argue that this lack of proscription limits the insights which are currently feasible within critical code studies. When using critical code studies, I paired my approach with an open-coding grounded theory. I selected this approach to identify strategic frames of understanding source codes.</p>
       <p>After a period of open coding and memoing, I began to notice connections between my qualitative codes. Points where developers engaged in sensemaking around the code was particularly of interest to me as it represents a negotiation and rationale for <em>how</em> the program could function; often serving as a critical point to analyze the statements made by developers as value declarations.</p>
+      <h3>Autoethnography Conclusion</h3>
+      <p>Throughout this process, I found the application of critical code studies with a proscriptive qualitative method fruitful. Based on my research on both socio-and technical aspects of the system, I felt that I was able to analyze source code in ways which would later translate to specific design implications; matched to current program implementations.</p>
     </div>
-  </div>
-  <div class="ae-close">
-    <h3>Autoethnography Conclusion</h3>
-    <p>Throughout this process, I found the application of critical code studies with a proscriptive qualitative method fruitful. Based on my research on both socio-and technical aspects of the system, I felt that I was able to analyze source code in ways which would later translate to specific design implications; matched to current program implementations.</p>
   </div>
 </section>
   
