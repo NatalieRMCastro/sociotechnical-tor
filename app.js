@@ -3,14 +3,14 @@ const definitions = {
  surface: ['The Surface Web', 'Public webpages which are indexed through search engines. Much of web-browsing occurs on the surface web.'],
  deep: ['The Deep Web', 'Websites which require credentials to access, for example the account settings on a social media page - this requires the user to be logged in.'],
  dark: ['The Dark Web', 'Websites that are not indexed by search engines and are often hosted on specialized services like through Tor. Frequently, these websites are encrypted making user activity untraceable.'],
- outer: ['Outer layer · Guard relay', 'In this simplified onion metaphor, the first relay removes the outer encryption layer. It knows the client and the next relay, but not the final destination. Add your own explanation here.'],
- middle: ['Middle layer · Middle relay', 'The middle relay removes another layer and forwards traffic. It knows its neighboring relays, rather than both endpoints. Add your own explanation here.'],
+ outer: ['Outer layer · Guard relay', 'In this simplified onion metaphor, the first relay removes the outer encryption layer. It knows the client and the next relay, but not the final destination.'],
+ middle: ['Middle layer · Middle relay', 'The middle relay removes another layer and forwards traffic. It knows its neighboring relays, rather than both endpoints.'],
  inner: ['Inner layer · Exit relay', 'For a connection to an ordinary website, the exit relay removes the final Tor layer and connects to the destination. HTTPS provides separate protection between browser and website. Onion-service connections use a different path.'],
- client: ['Client', 'The client selects a circuit and prepares layered encryption. Replace this starter definition with an explanation of the implementation and its social implications.'],
- guard: ['Guard relay', 'The entry point into this simplified circuit. It can see the client address and the next relay, but not the destination. Replace this text with your own discussion.'],
- relay: ['Middle relay', 'This relay connects the guard and exit. Click another component to compare what each participant can observe. Replace this text with your own discussion.'],
+ client: ['Client', 'The client selects a circuit and prepares layered encryption.'],
+ guard: ['Guard relay', 'The entry point into this simplified circuit. It can see the client address and the next relay, but not the destination.'],
+ relay: ['Middle relay', 'This relay connects the guard and exit. Click another component to compare what each participant can observe.'],
  exit: ['Exit relay', 'The last relay in this ordinary-web example. It connects to the destination, which sees the exit address. This is an illustrative overview, not an onion-service diagram.'],
- destination: ['Destination', 'The ordinary website reached through the exit. HTTPS encrypts application traffic between the browser and the website. Replace this text with your own discussion.']
+ destination: ['Destination', 'The ordinary website reached through the exit. HTTPS encrypts application traffic between the browser and the website.']
 };
 const panel = document.getElementById('definition');
 let active = null;
