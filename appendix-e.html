@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Appendix E | Building Socio-Technical Minded Distributed Systems</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .codebook-scroll {
+      margin-top: 36px;
+      overflow-x: auto;
+    }
+
+    .codebook-scroll:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 4px;
+    }
+
+    .codebook-table {
+      width: 100%;
+      min-width: 30rem;
+      table-layout: fixed;
+      border-collapse: collapse;
+      border-block: 2px solid var(--blue);
+      text-align: left;
+    }
+
+    .codebook-table caption {
+      padding-bottom: 16px;
+      color: var(--blue);
+      font: 400 27px/1.12 Didot, 'Bodoni MT', 'Times New Roman', serif;
+      font-variant: small-caps;
+      text-align: left;
+    }
+
+    .codebook-table th,
+    .codebook-table td {
+      padding: 12px 16px;
+      vertical-align: top;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+    }
+
+    .codebook-table thead {
+      background: #121a35;
+      border-bottom: 1px solid var(--blue);
+    }
+
+    .codebook-table tbody tr + tr {
+      border-top: 1px solid #364773;
+    }
+
+    .codebook-table tbody th {
+      color: var(--powder);
+      font-weight: 400;
+    }
+
+    .code-number {
+      color: var(--blue);
+      font-size: 0.85em;
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body>
+<main>
+  <p><a href="index.html#appendices">← Back to the main page</a></p>
+  <section class="section">
+    <h1>Appendix E</h1>
+    <div class="codebook-scroll" role="region" aria-labelledby="codebook-caption" tabindex="0">
+      <table id="codebook" class="codebook-table">
+        <caption id="codebook-caption">Code Book</caption>
+        <colgroup>
+          <col style="width: 32%">
+          <col style="width: 68%">
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">Code Name</th>
+            <th scope="col">Code Summary</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-code="1">
+            <th scope="row"><span class="code-number">1</span> recognizing the user</th>
+            <td>Applied when the developers add a comment directly referring to the end user of the system.</td>
+          </tr>
+          <tr data-code="1.1">
+            <th scope="row"><span class="code-number">1.1</span> function specifically created to notify user</th>
+            <td>Intended to capture the comment and declaration of functions specifically to tell the end user something; this is different than the traditional 'logging' which Tor does.</td>
+          </tr>
+          <tr data-code="1.2">
+            <th scope="row"><span class="code-number">1.2</span> in-vivo: &quot;Doing It Wrong&quot;</th>
+            <td>An in-vivo code, inspired by a developer comment stating: &quot;If there are a lot of nodes in here, assume they did not load balance and do it for them, but also warn them that they may be Doing It Wrong.&quot;</td>
+          </tr>
+          <tr data-code="1.3">
+            <th scope="row"><span class="code-number">1.3</span> in-vivo: attack</th>
+            <td>An in-vivo code automatically applied to all instances of the term 'attack'. This is characterized under 'recognizing the user' as a portion of the term &quot;attacker&quot;, who is a type of user of the Tor system.</td>
+          </tr>
+          <tr data-code="1.4">
+            <th scope="row"><span class="code-number">1.4</span> in-vivo: attacker</th>
+            <td>An in-vivo code automatically applied to all instances of the term 'attacker&quot;. Characterized under &quot;recognizing the user&quot; because the attacker is a form of user.</td>
+          </tr>
+          <tr data-code="2">
+            <th scope="row"><span class="code-number">2</span> performative: destruction</th>
+            <td>This code is intended to capture any points of &quot;tear down&quot; or destructive phrasing: 
+- victim
+- kill
+- dirty
+- complaining
+- dying
+- screwed
+- survivor</td>
+          </tr>
+          <tr data-code="3">
+            <th scope="row"><span class="code-number">3</span> performative: 'keeping' tasks</th>
+            <td>This code captures instances of &quot;bookkeeping&quot; or &quot;housekeeping&quot; as tasks which are inherently administrative.</td>
+          </tr>
+          <tr data-code="4">
+            <th scope="row"><span class="code-number">4</span> performative: negotiating essential</th>
+            <td>This code captures points when the developers emphasize that something absolutely must / cannot happen within the code.</td>
+          </tr>
+          <tr data-code="5">
+            <th scope="row"><span class="code-number">5</span> objective: identity authentication</th>
+            <td>Using cryptographic methods to ensure the sender and the recipient of the message is correct.</td>
+          </tr>
+          <tr data-code="6">
+            <th scope="row"><span class="code-number">6</span> objective: resistance to traffic analysis</th>
+            <td>Implementation of strategies to mitigate tactics to monitor incoming and outgoing traffic from relays.</td>
+          </tr>
+          <tr data-code="7">
+            <th scope="row"><span class="code-number">7</span> objective: anonymity</th>
+            <td>The implementation of strategies which afford the user with a disconnect between their original IP address.</td>
+          </tr>
+          <tr data-code="7.1">
+            <th scope="row"><span class="code-number">7.1</span> Autocode - ALL: anonymity</th>
+            <td>An in-vivo code used to highlight all instances of the term &quot;anonymity&quot;, this is a subcode of the code: &quot;objective: anonymity.&quot;</td>
+          </tr>
+          <tr data-code="7.2">
+            <th scope="row"><span class="code-number">7.2</span> in-vivo: anonymous</th>
+            <td>An in-vivo code used to highlight all instances of the term &quot;anonymous&quot;, this is a subcode of the code: &quot;objective: anonymity.&quot;</td>
+          </tr>
+          <tr data-code="8">
+            <th scope="row"><span class="code-number">8</span> objective: confidentiality</th>
+            <td>Ensuring the connection is private and not being monitored.</td>
+          </tr>
+          <tr data-code="9">
+            <th scope="row"><span class="code-number">9</span> objective: (stopping) unexpected behavior</th>
+            <td>Observing a behavior which should not be happening in the code, and potentially stopping it</td>
+          </tr>
+          <tr data-code="10">
+            <th scope="row"><span class="code-number">10</span> objective: safety</th>
+            <td>A classic CS definition of safety, the program can compile.</td>
+          </tr>
+          <tr data-code="11">
+            <th scope="row"><span class="code-number">11</span> objective: adding to core Tor functionalities</th>
+            <td>The function is essential to maintain the Tor Project itself, like a hidden service directory.</td>
+          </tr>
+          <tr data-code="12">
+            <th scope="row"><span class="code-number">12</span> objective: good performance</th>
+            <td>Strategies to ensure the user is receiving a reliable and efficient experience</td>
+          </tr>
+          <tr data-code="13">
+            <th scope="row"><span class="code-number">13</span> hidden service specifications</th>
+            <td>Specific instances where the connection a hidden service, or its specifications are explicilty different than that of connecting to a non-hidden service end point.</td>
+          </tr>
+          <tr data-code="14">
+            <th scope="row"><span class="code-number">14</span> artifact of design iteration</th>
+            <td>Points where either a comment or a line of code demonstrate that there has been previous shifts in design of this code structure. This is typically paired with a developer comment which is explaining the motivation for a shift in design.</td>
+          </tr>
+          <tr data-code="15">
+            <th scope="row"><span class="code-number">15</span> design motivated by bug response</th>
+            <td>Noting a specific, documented, bug in the program and shifting historical deisgn to mitigate future occurances.</td>
+          </tr>
+          <tr data-code="16">
+            <th scope="row"><span class="code-number">16</span> design motivated by Tor proposal</th>
+            <td>Citing a specific Tor Design Proposal which is indexed and approved from the developers.</td>
+          </tr>
+          <tr data-code="17">
+            <th scope="row"><span class="code-number">17</span> design motivated by scholarship</th>
+            <td>Citing either academic or white-pages research in the context of the code which it studied.</td>
+          </tr>
+          <tr data-code="18">
+            <th scope="row"><span class="code-number">18</span> design motivated by attack prevention</th>
+            <td>Referencing a specific attack strategy, like Man-in-the-Middle, and attempting to mitigate its exploitation.</td>
+          </tr>
+          <tr data-code="19">
+            <th scope="row"><span class="code-number">19</span> design motivated by security</th>
+            <td>Describing a portion of the code to ensure it is more 'secure' or holds security properties.</td>
+          </tr>
+          <tr data-code="20">
+            <th scope="row"><span class="code-number">20</span> shift in historical design</th>
+            <td>this is used when a comment indicates a shift in how the code has functioned in comparison to the current instantiation.</td>
+          </tr>
+          <tr data-code="21">
+            <th scope="row"><span class="code-number">21</span> outlining future plans</th>
+            <td>Any point in the code where developers are engaging in sensemaking and making future &quot;TODO&quot; comments for future implementations.</td>
+          </tr>
+          <tr data-code="22">
+            <th scope="row"><span class="code-number">22</span> reflection on physical infrastructure</th>
+            <td>Points where the literal routers or other parts of physical infrastructure are referenced.</td>
+          </tr>
+          <tr data-code="22.1">
+            <th scope="row"><span class="code-number">22.1</span> reflection on code structure - specific</th>
+            <td>Instances where developers have left extensive notes describing the code functions or the logical flow of the program. This is used sparingly, with focus applied to points where there is more description than that of a typical logging statement.</td>
+          </tr>
+          <tr data-code="22.1.1">
+            <th scope="row"><span class="code-number">22.1.1</span> bug pointer</th>
+            <td>Points where developers leave a comment talking about a known bug in the system.</td>
+          </tr>
+          <tr data-code="22.1.2">
+            <th scope="row"><span class="code-number">22.1.2</span> sensemaking about current code implementation</th>
+            <td>Discussion amongst the developers thinking throguh the insantitation of the code, this is frequently indicated by XXX to preface, and in some instances are signed with the initials of the developer.</td>
+          </tr>
+          <tr data-code="22.1.2.1">
+            <th scope="row"><span class="code-number">22.1.2.1</span> not supported in code</th>
+            <td></td>
+          </tr>
+          <tr data-code="22.1.3">
+            <th scope="row"><span class="code-number">22.1.3</span> citing Tor specifications</th>
+            <td>Points where a Tor specification (different than a design proposal) is included in a comment. These are frequently referred to as &quot;spec&quot;.</td>
+          </tr>
+          <tr data-code="22.1.4">
+            <th scope="row"><span class="code-number">22.1.4</span> broke it</th>
+            <td>Instances where the developers have commented that they have &quot;broke it&quot; - partially an in-vivo code.</td>
+          </tr>
+          <tr data-code="22.1.5">
+            <th scope="row"><span class="code-number">22.1.5</span> code diagram</th>
+            <td>Used to capture comments where developers have included either a diagram or the logic flow of a program represented through keyboard symbols.</td>
+          </tr>
+          <tr data-code="23">
+            <th scope="row"><span class="code-number">23</span> copyright claim</th>
+            <td>Something to capture at the start of the programs where the developers have indicated copyright ownership.</td>
+          </tr>
+          <tr data-code="24">
+            <th scope="row"><span class="code-number">24</span> missing / short code brief</th>
+            <td>At the start of most Tor programs, there is a short &quot;brief&quot; where the developers discuss the entire function of the program in short. This code is intended to caputre points where there is either a missing code brief or it is unusually short.</td>
+          </tr>
+          <tr data-code="25">
+            <th scope="row"><span class="code-number">25</span> relying on cryptography</th>
+            <td>Points where cryptography is mentioned as something special - this code has been applied inconsistently as most of Tor is built on cryptography.</td>
+          </tr>
+          <tr data-code="26">
+            <th scope="row"><span class="code-number">26</span> internal jargon</th>
+            <td>A type of in-vivo code where Tor developers use terminology which is not computer science specific, but is to the project, for example &quot;onion skin&quot;.</td>
+          </tr>
+          <tr data-code="26.1">
+            <th scope="row"><span class="code-number">26.1</span> jargon operationalization</th>
+            <td>Developers are defining the internal jargon which they are using.</td>
+          </tr>
+          <tr data-code="26.2">
+            <th scope="row"><span class="code-number">26.2</span> _BUG_ONCE</th>
+            <td>In-vivo autocode of the term &quot;_BUG_ONCE&quot;.</td>
+          </tr>
+          <tr data-code="26.3">
+            <th scope="row"><span class="code-number">26.3</span> MAGIC</th>
+            <td>In-vivo autocode of the term &quot;MAGIC&quot;.</td>
+          </tr>
+          <tr data-code="26.4">
+            <th scope="row"><span class="code-number">26.4</span> MOCK_IMPL</th>
+            <td>In-vivo autocode of the term &quot;MOCK_IMPL&quot;.</td>
+          </tr>
+          <tr data-code="27">
+            <th scope="row"><span class="code-number">27</span> hacker pointer (?)</th>
+            <td>Points where attacks are mentioned, and the direct shift in code to mitigate this is described in detail.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <nav id="appendices" class="section" aria-labelledby="appendices-title">
+  <h2 id="appendices-title">Appendices</h2>
+  <div style="display:flex;flex-wrap:wrap;gap:12px">
+    <a class="hotspot" style="display:inline-flex;align-items:center;text-decoration:none" href="appendix-a.html">Source Code Files Analyzed</a>
+    <a class="hotspot" style="display:inline-flex;align-items:center;text-decoration:none" href="appendix-b.html">Term Glossary</a>
+    <a class="hotspot" style="display:inline-flex;align-items:center;text-decoration:none" href="appendix-c.html">Pictorial</a>
+    <a class="hotspot" style="display:inline-flex;align-items:center;text-decoration:none" href="appendix-d.html">Project Report</a>
+    <span class="hotspot" aria-current="page" style="display:inline-flex;align-items:center;text-decoration:none;background:#e9edff;cursor:default">Code Book</span>
+  </div>
+</nav>
+
+  <footer><span>Natalie Castro</span><time datetime="2026-12-16">12/16/2026</time></footer>
+</main>
+</body>
+</html>
