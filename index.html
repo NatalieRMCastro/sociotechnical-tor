@@ -315,8 +315,49 @@
 </section>
 
   
-<section class="section code-section"><h2>Building Tor</h2><!-- CODE STUDY 1: Copy this entire article to add another code window. -->
-<article class="ccs-study" aria-label="Critical code study: connection_edge.c">
+<section class="section code-section"><h2>Findings From a Critical Code Study of Tor</h2><!-- CODE STUDY 1: Copy this entire article to add another code window. -->
+<div class="columns" style="margin-bottom: 48px;">
+  <div>
+    <p>From its instantiation, Tor has been a software committed to providing individuals with anonymity when web browsing – from the software’s circuit implementation, it is clear that developers have matched features in the code to strategies to execute objectives and deign motivations. For the remainder of the findings section, I first operationalize objectives and design motivations. Then, I present three critical code study examples; the first highlights confidentiality, and the second highlights anonymity, and the third highlight design motivations. These examples are intended to highlight points in the source code where developers are making sense of the program and its subsequent functions. 
+</p>
+    <h4>Objectives & Motivations</h4>
+    <p> <strong>Objectives: </strong>Objectives characterize the smaller function which code can afford; sets of objectives are indicative of the values which developers hold within the code.  For example, the objective “good performance” can describe lowering latency, or deprecating circuits which are no longer reliable. I present the concept of ‘objectives’ as an entry into smaller, function or variable levels of code.  Throughout the analysis, I derived eight objectives from the Tor circuit source code: 1. identity authentication, 2. resistance to traffic analysis, 3. anonymity, 4. confidentiality, 5. (stopping) unexpected behavior, 6. safety, 7. good performance, and 8. adding to core Tor functionalities.</p>
+    <p> Objectives can either be explicit or implicit– some points a developers may directly state the goal of the following code:</p>
+  
+    <blockquote style="
+  border-left: 2px solid var(--blue);
+  padding-left: 20px;
+  margin: 24px 0;
+  font-size: 0.95em;
+  font-style: italic;
+">
+  "In general, we use entry guards to prevent traffic-sampling attacks: if we chose every circuit independently, an adversary controlling some fraction of paths on the network would observe a sample of every user’s traffic. Using guards gives users a change of not being profiled” (entry_nodes.c, line 14)
+
+</blockquote>
+  <p>Implicit manifestations of objectives are implied through affordance which a line of code provides. For example, in the “hidden_service.c” file (line 1810), the developer comment: “Make sure the directory exists and is private enough” followed by a conditional statement to ensure that the check_private_dir function is “private enough” and if not, the system returns an error. This description is an indication of the objective “confidentiality” but in the excerpt developers ensure the connection is private. </p>
+  <p>By identifying objectives in a critical code studies analysis, I was able to identify values imbued within the code and compare to the stated Tor Project values \cite{collier_tor_2024}.
+</p>
+    
+  </div>
+
+  <div>
+    <p><strong>Design Motivations</strong> A design motivation is an implied external response from the developers of why the following segment of code functions in a particular way. Design motivations can shape the way code runs, but alone does not afford a particular feature. I identified five core design motivations within the source code: 1. Bug Response, 2. Tor Proposal, 3. Scholarship, 4. Attack Prevention, and 5. Security. Throughout the code, developers frequently would indicate shifts in historical design as a result of a bug, for example, after a conditional statement, checking for a bug in the rendezvous cookies length, the developers state:</p>
+    <blockquote style="
+  border-left: 2px solid var(--blue);
+  padding-left: 20px;
+  margin: 24px 0;
+  font-size: 0.95em;
+  font-style: italic;
+">
+  make sure we aren’t somehow sending an intro cell without initializing the rendezvous cookie. this is defense-in-depth for bugs like #41297” (hs_circuit.c, line 1,485)
+</blockquote>
+    <p>Indicating shifts in design as a result of external stakeholders indicate to points where external values have impacted the system. Design motivations which are cited from scholarship most frequently focus on understanding and identifying potential points of exploit in the system. Without Tor’s open source nature, both scholarship and proposals would not be easily accessible points to inform Tor’s design. 
+</p>
+  </div>
+</div>
+  
+  
+  <article class="ccs-study" aria-label="Critical code study: connection_edge.c">
   <figure class="ccs-figure">
     <div class="ccs-scroll">
       <div class="ccs-stage">
