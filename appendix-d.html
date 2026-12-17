@@ -6,21 +6,32 @@
   <title>Appendix D | Building Socio-Technical Minded Distributed Systems</title>
   <link rel="stylesheet" href="styles.css">
   <style>
-    .report-viewer { max-width: 960px; margin: 32px auto 0; }
-    .report-toolbar { display:flex; align-items:center; justify-content:center; gap:clamp(12px,3vw,32px); flex-wrap:wrap; margin:0 0 18px; position:sticky; top:0; z-index:5; background:#000; padding:8px 0; border-bottom:1px solid #50677e; }
-    .report-toolbar button { cursor:pointer; }
-    .report-toolbar button:disabled { opacity:.4; cursor:default; }
+    .report-viewer { max-width: 1060px; margin: 32px auto 0; }
+    .report-layout { display:grid; grid-template-columns:clamp(78px,8vw,104px) minmax(0,1fr) clamp(78px,8vw,104px); gap:16px; align-items:stretch; grid-template-areas:"previous page next"; }
+    .report-rail { min-width:0; display:flex; justify-content:center; align-items:center; }
+    .report-rail--previous { grid-area:previous; }
+    .report-rail--next { grid-area:next; }
+    .report-rail button { position:sticky; top:calc(50vh - 48px); bottom:12px; cursor:pointer; max-width:100%; }
+    .report-rail button:disabled { opacity:.4; cursor:default; }
+    .report-page { grid-area:page; }
     .report-back { font:12px/1.4 'Courier New',monospace; border:1px solid #50677e; border-radius:4px; background:#101821; color:#b9d6e9; padding:10px 14px; }
     .report-back:not(:disabled):hover { background:#202c3a; }
     .report-next { display:flex; flex-direction:column; align-items:center; gap:4px; border:0; background:transparent; padding:6px 10px; border-radius:12px; color:var(--powder); font:12px/1.4 'Courier New',monospace; }
     .report-next svg { display:block; width:72px; height:65px; overflow:hidden; }
     .report-next:not(:disabled):hover { box-shadow:0 0 14px #63b9ef99,inset 0 0 10px #63b9ef55; }
-    .report-counter { font:13px/1.4 'Courier New',monospace; color:var(--powder); min-width:90px; text-align:center; }
+    .report-counter { font:13px/1.4 'Courier New',monospace; color:var(--powder); display:block; min-width:90px; text-align:center; margin:0 0 16px; }
     .report-page { min-width:0; width:100%; display:grid; place-items:center; min-height:120px; }
     .report-page canvas { max-width:100%; height:auto; display:block; box-shadow:0 0 0 1px #50677e; }
     .report-status { color:var(--powder); text-align:center; margin:8px 0; font:13px/1.5 'Courier New',monospace; }
     .report-download { text-align:center; margin:20px 0 0; font-size:13px; }
     .report-viewer [hidden] { display:none; }
+    @media(max-width:700px){
+      .report-layout { grid-template-columns:1fr 1fr; grid-template-areas:"page page" "previous next"; gap:12px; }
+      .report-rail--previous { justify-content:flex-start; }
+      .report-rail--next { justify-content:flex-end; }
+      .report-rail button { position:static; }
+      .report-next svg { width:54px; height:49px; }
+    }
   </style>
 </head>
 <body>
@@ -29,19 +40,23 @@
   <section class="section">
     <h1>Appendix D</h1>
     <figure class="report-viewer" id="report-viewer" aria-label="Project report PDF viewer" tabindex="0">
-      <div class="report-toolbar" aria-label="PDF page controls">
-        <button class="report-back" id="report-back" type="button" aria-label="Previous PDF page" disabled>← Previous</button>
-        <output class="report-counter" id="report-counter" aria-live="polite" aria-atomic="true">Page —</output>
-        <button class="report-next" id="report-next" type="button" aria-label="Click the computer mouse to advance to the next PDF page" title="Next page" disabled>
-          <svg viewBox="730 642 132 119" aria-hidden="true" focusable="false">
-            <image href="assets/tor-circuit/computer.png" width="874" height="784"/>
-          </svg>
-          <span>Next page →</span>
-        </button>
-      </div>
-      <div class="report-page" id="report-page" aria-busy="true">
-        <canvas id="report-canvas" role="img" aria-label="Report PDF page" hidden></canvas>
-        <p class="report-status" id="report-status" role="status">Loading project report…</p>
+      <output class="report-counter" id="report-counter" aria-live="polite" aria-atomic="true">Page —</output>
+      <div class="report-layout" aria-label="PDF page and navigation">
+        <div class="report-rail report-rail--previous">
+          <button class="report-back" id="report-back" type="button" aria-label="Previous PDF page" disabled>← Previous</button>
+        </div>
+        <div class="report-page" id="report-page" aria-busy="true">
+          <canvas id="report-canvas" role="img" aria-label="Report PDF page" hidden></canvas>
+          <p class="report-status" id="report-status" role="status">Loading project report…</p>
+        </div>
+        <div class="report-rail report-rail--next">
+          <button class="report-next" id="report-next" type="button" aria-label="Click the computer mouse to advance to the next PDF page" title="Next page" disabled>
+            <svg viewBox="730 642 132 119" aria-hidden="true" focusable="false">
+              <image href="assets/tor-circuit/computer.png" width="874" height="784"/>
+            </svg>
+            <span>Next page →</span>
+          </button>
+        </div>
       </div>
       <figcaption class="report-download"><a href="assets/Report.pdf" target="_blank" rel="noopener">Open complete PDF</a></figcaption>
       <noscript><p class="report-status">Enable JavaScript to use the page controls, or open the complete PDF above.</p></noscript>
@@ -181,4 +196,5 @@
 </script>
 </body>
 </html>
+
 
