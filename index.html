@@ -341,6 +341,213 @@
   </div>
 
   <div>
+    <style>
+  #obs-and-dms {
+    position: relative;
+    margin: 0 0 18px;
+    container-type: inline-size;
+  }
+
+  #obs-and-dms > img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  #obs-and-dms .flip-box {
+    position: absolute;
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: #fff;
+    cursor: pointer;
+    perspective: 800px;
+  }
+
+  #obs-and-dms .flip-inner {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.45s ease;
+    transform-style: preserve-3d;
+  }
+
+  #obs-and-dms .flip-box.flipped .flip-inner {
+    transform: rotateY(180deg);
+  }
+
+  #obs-and-dms .flip-front,
+  #obs-and-dms .flip-back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border-radius: 4px;
+  }
+
+  #obs-and-dms .flip-front {
+    background-image: url('assets/obs-and-dms.jpg');
+    background-repeat: no-repeat;
+  }
+
+  #obs-and-dms .flip-back {
+    transform: rotateY(180deg);
+    background: #fff;
+    border: 1px solid #a52222;
+    color: #222;
+    font-family: Arial, sans-serif;
+    font-size: clamp(9px, 1.7cqw, 15px);
+    line-height: 1.15;
+    display: flex;
+    padding: 3px;
+    overflow: auto;
+  }
+
+  #obs-and-dms .flip-back span {
+    margin: auto;
+  }
+
+  #obs-and-dms .flip-box:hover,
+  #obs-and-dms .flip-box:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 1px;
+    z-index: 2;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #obs-and-dms .flip-inner {
+      transition: none;
+    }
+  }
+</style>
+
+<figure id="obs-and-dms">
+  <img
+    src="assets/obs-and-dms.jpg"
+    alt="Identified Objectives and Design Motivations"
+  >
+</figure>
+
+<p class="figure-note" style="text-align: center;">
+  Click any box to reveal its definition.
+</p>
+
+<script>
+(() => {
+  const figure = document.getElementById('obs-and-dms');
+
+  const boxes = [
+
+    // OBJECTIVES
+
+    [67, 165, 293, 57,
+      "Identity Authentication",
+      "Using cryptographic methods to ensure the sender and the recipient of the message is correct."],
+
+    [67, 227, 293, 57,
+      "Resistance to Traffic Analysis",
+      "Implementation of strategies to mitigate tactics to monitor incoming and outgoing traffic from relays."],
+
+    [67, 288, 293, 57,
+      "Anonymity",
+      "The implementation of strategies which afford the user with a disconnect between their original IP address."],
+
+    [67, 349, 293, 57,
+      "Confidentiality",
+      "Ensuring the connection is private and not being monitored."],
+
+    [67, 410, 293, 50,
+      "(Stopping) Unexpected Behavior",
+      "Observing a behavior which should not be happening in the code, and potentially stopping it"],
+
+    [67, 464, 293, 50,
+      "Safety",
+      "A classic CS definition of safety, the program can compile."],
+
+    [67, 517, 293, 50,
+      "Good Performance",
+      "Strategies to ensure the user is receiving a reliable and efficient experience"],
+
+    [67, 571, 293, 48,
+      "Adding to Core Tor Functionalities",
+      "The function is essential to maintain the Tor Project itself, like a hidden service directory."],
+
+    // DESIGN MOTIVATIONS
+
+    [426, 165, 307, 89,
+      "Bug Response",
+      "Noting a specific, documented, bug in the program and shifting historical deisgn to mitigate future occurances."],
+
+    [426, 261, 307, 89,
+      "Tor Proposal",
+      "Citing a specific Tor Design Proposal which is indexed and approved from the developers."],
+
+    [426, 357, 307, 84,
+      "Scholarship",
+      "Citing either academic or white-pages research in the context of the code which it studied."],
+
+    [426, 447, 307, 78,
+      "Attack Prevention",
+      "Referencing a specific attack strategy, like Man-in-the-Middle, and attempting to mitigate its exploitation."],
+
+    [426, 529, 307, 90,
+      "Security",
+      "Describing a portion of the code to ensure it is more 'secure' or holds security properties."]
+  ];
+
+  const W = 802;
+  const H = 684;
+
+  boxes.forEach(([x, y, w, h, label, definition]) => {
+    const button = document.createElement('button');
+
+    button.type = 'button';
+    button.className = 'flip-box';
+    button.setAttribute('aria-label', label);
+    button.setAttribute('aria-pressed', 'false');
+
+    Object.assign(button.style, {
+      left: `${x / W * 100}%`,
+      top: `${y / H * 100}%`,
+      width: `${w / W * 100}%`,
+      height: `${h / H * 100}%`
+    });
+
+    const inner = document.createElement('span');
+    inner.className = 'flip-inner';
+
+    const front = document.createElement('span');
+    front.className = 'flip-front';
+
+    front.style.backgroundSize =
+      `${W / w * 100}% ${H / h * 100}%`;
+
+    front.style.backgroundPosition =
+      `${x / (W - w) * 100}% ${y / (H - h) * 100}%`;
+
+    const back = document.createElement('span');
+    back.className = 'flip-back';
+
+    const text = document.createElement('span');
+    text.textContent = definition;
+
+    back.appendChild(text);
+    inner.append(front, back);
+    button.appendChild(inner);
+
+    button.addEventListener('click', () => {
+      const flipped = button.classList.toggle('flipped');
+      button.setAttribute('aria-pressed', String(flipped));
+      button.setAttribute(
+        'aria-label',
+        flipped ? `${label}: ${definition}` : label
+      );
+    });
+
+    figure.appendChild(button);
+  });
+})();
+</script>
     <p><strong>Design Motivations</strong> A design motivation is an implied external response from the developers of why the following segment of code functions in a particular way. Design motivations can shape the way code runs, but alone does not afford a particular feature. I identified five core design motivations within the source code: 1. Bug Response, 2. Tor Proposal, 3. Scholarship, 4. Attack Prevention, and 5. Security. Throughout the code, developers frequently would indicate shifts in historical design as a result of a bug, for example, after a conditional statement, checking for a bug in the rendezvous cookies length, the developers state:</p>
     <blockquote style="
   border-left: 2px solid var(--blue);
