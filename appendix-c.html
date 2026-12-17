@@ -5,13 +5,48 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Appendix C | Building Socio-Technical Minded Distributed Systems</title>
   <link rel="stylesheet" href="styles.css">
+
+  <style>
+    .pictorial-viewer { max-width: 1150px; margin: 32px auto 0; }
+    .pictorial-toolbar { display:flex; align-items:center; justify-content:center; gap:clamp(12px,3vw,32px); flex-wrap:wrap; margin:0 0 18px; }
+    .pictorial-toolbar button { cursor:pointer; }
+    .pictorial-toolbar button:disabled { opacity:.4; cursor:default; }
+    .pictorial-back { font:12px/1.4 'Courier New',monospace; border:1px solid #50677e; border-radius:4px; background:#101821; color:#b9d6e9; padding:10px 14px; }
+    .pictorial-back:not(:disabled):hover { background:#202c3a; }
+    .pictorial-next { display:flex; flex-direction:column; align-items:center; gap:4px; border:0; background:transparent; padding:6px 10px; border-radius:12px; color:var(--powder); font:12px/1.4 'Courier New',monospace; }
+    .pictorial-next svg { display:block; width:72px; height:65px; overflow:hidden; }
+    .pictorial-next:not(:disabled):hover { box-shadow:0 0 14px #63b9ef99,inset 0 0 10px #63b9ef55; }
+    .pictorial-counter { font:13px/1.4 'Courier New',monospace; color:var(--powder); min-width:90px; text-align:center; }
+    .pictorial-page { min-width:0; width:100%; display:grid; place-items:center; min-height:120px; }
+    .pictorial-page canvas { max-width:100%; height:auto; display:block; box-shadow:0 0 0 1px #50677e; }
+    .pictorial-status { color:var(--powder); text-align:center; margin:8px 0; font:13px/1.5 'Courier New',monospace; }
+    .pictorial-download { text-align:center; margin:20px 0 0; font-size:13px; }
+    .pictorial-viewer [hidden] { display:none; }
+  </style>
 </head>
 <body>
 <main>
   <p><a href="index.html#appendices">← Back to the main page</a></p>
   <section class="section">
     <h1>Appendix C</h1>
-    <!-- Add the appendix content here. -->
+    <figure class="pictorial-viewer" id="pictorial-viewer" aria-label="Pictorial PDF viewer" tabindex="0">
+      <div class="pictorial-toolbar" aria-label="PDF page controls">
+        <button class="pictorial-back" id="pictorial-back" type="button" aria-label="Previous PDF page" disabled>← Previous</button>
+        <output class="pictorial-counter" id="pictorial-counter" aria-live="polite" aria-atomic="true">Page —</output>
+        <button class="pictorial-next" id="pictorial-next" type="button" aria-label="Click the computer mouse to advance to the next PDF page" title="Next page" disabled>
+          <svg viewBox="730 642 132 119" aria-hidden="true" focusable="false">
+            <image href="assets/tor-circuit/computer.png" width="874" height="784"/>
+          </svg>
+          <span>Next page →</span>
+        </button>
+      </div>
+      <div class="pictorial-page" id="pictorial-page" aria-busy="true">
+        <canvas id="pictorial-canvas" role="img" aria-label="Pictorial PDF page" hidden></canvas>
+        <p class="pictorial-status" id="pictorial-status" role="status">Loading pictorial…</p>
+      </div>
+      <figcaption class="pictorial-download"><a href="Pictorial.pdf" target="_blank" rel="noopener">Open complete PDF</a></figcaption>
+      <noscript><p class="pictorial-status">Enable JavaScript to use the page controls, or open the complete PDF above.</p></noscript>
+    </figure>
   </section>
 
   <nav id="appendices" class="section" aria-labelledby="appendices-title">
@@ -27,5 +62,122 @@
 
   <footer><span>Natalie Castro</span><time datetime="2026-12-16">12/16/2026</time></footer>
 </main>
+
+<script type="module">
+  (async () => {
+    const viewer = document.getElementById('pictorial-viewer');
+    const stage = document.getElementById('pictorial-page');
+    const canvas = document.getElementById('pictorial-canvas');
+    const status = document.getElementById('pictorial-status');
+    const counter = document.getElementById('pictorial-counter');
+    const back = document.getElementById('pictorial-back');
+    const next = document.getElementById('pictorial-next');
+
+    let pdf = null;
+    let requestedPage = 1;
+    let rendering = false;
+    let queued = false;
+    let lastWidth = 0;
+
+    function updateControls() {
+      back.disabled = !pdf || requestedPage <= 1;
+      next.disabled = !pdf || requestedPage >= pdf.numPages;
+    }
+
+    function showError() {
+      status.textContent = 'The PDF viewer could not load. Please use the complete PDF link below.';
+      status.hidden = false;
+      stage.setAttribute('aria-busy', 'false');
+      pdf = null;
+      updateControls();
+    }
+
+    async function renderPage() {
+      if (!pdf) return;
+      if (rendering) { queued = true; return; }
+      rendering = true;
+      queued = false;
+      const pageNumber = requestedPage;
+      const width = Math.max(1, stage.clientWidth);
+      lastWidth = width;
+      stage.setAttribute('aria-busy', 'true');
+      try {
+        const page = await pdf.getPage(pageNumber);
+        const natural = page.getViewport({ scale: 1 });
+        const display = page.getViewport({ scale: width / natural.width });
+        const density = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(12000000 / (display.width * display.height)));
+        const buffer = document.createElement('canvas');
+        buffer.width = Math.max(1, Math.floor(display.width * density));
+        buffer.height = Math.max(1, Math.floor(display.height * density));
+        await page.render({
+          canvasContext: buffer.getContext('2d', { alpha: false }),
+          viewport: display,
+          transform: [buffer.width / display.width, 0, 0, buffer.height / display.height, 0, 0]
+        }).promise;
+        if (pageNumber === requestedPage && width === stage.clientWidth) {
+          canvas.width = buffer.width;
+          canvas.height = buffer.height;
+          canvas.style.width = display.width + 'px';
+          canvas.getContext('2d', { alpha: false }).drawImage(buffer, 0, 0);
+          canvas.setAttribute('aria-label', 'Pictorial page ' + pageNumber + ' of ' + pdf.numPages);
+          canvas.hidden = false;
+          status.hidden = true;
+          counter.textContent = 'Page ' + pageNumber + ' / ' + pdf.numPages;
+          stage.setAttribute('aria-busy', 'false');
+        } else {
+          queued = true;
+        }
+      } catch (error) {
+        console.error('Pictorial render failed:', error);
+        showError();
+      } finally {
+        rendering = false;
+        if (queued && pdf) renderPage();
+      }
+    }
+
+    function turnPage(direction) {
+      if (!pdf) return;
+      const target = Math.min(pdf.numPages, Math.max(1, requestedPage + direction));
+      if (target === requestedPage) return;
+      requestedPage = target;
+      updateControls();
+      renderPage();
+    }
+
+    back.addEventListener('click', () => turnPage(-1));
+    next.addEventListener('click', () => turnPage(1));
+    viewer.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      if (!pdf) return;
+      event.preventDefault();
+      turnPage(event.key === 'ArrowLeft' ? -1 : 1);
+    });
+
+    try {
+      const pdfjs = await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs');
+      pdfjs.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
+      pdf = await pdfjs.getDocument({
+        url: 'Pictorial.pdf',
+        isEvalSupported: false
+      }).promise;
+      updateControls();
+      await renderPage();
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(() => {
+          if (pdf && stage.clientWidth !== lastWidth) renderPage();
+        }).observe(stage);
+      } else {
+        window.addEventListener('resize', () => {
+          if (pdf && stage.clientWidth !== lastWidth) renderPage();
+        });
+      }
+    } catch (error) {
+      console.error('Pictorial could not be loaded:', error);
+      showError();
+    }
+  })();
+</script>
 </body>
 </html>
+
