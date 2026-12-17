@@ -1,8 +1,8 @@
 /* Edit these definitions to replace the starter content. */
 const definitions = {
- surface: ['The Surface Web', 'Public webpages which are indexed through search enginges. Much of web-browsing occurs on the surface web.'],
+ surface: ['The Surface Web', 'Public webpages which are indexed through search engines. Much of web-browsing occurs on the surface web.'],
  deep: ['The Deep Web', 'Websites which require credentials to access, for example the account settings on a social media page - this requires the user to be logged in.'],
- dark: ['The Dark Web', 'Websites that are not indedexed by search engines and are often hosted on specialized services like through Tor. Frequently, these websites are encrypted making user activity untraceable.'],
+ dark: ['The Dark Web', 'Websites that are not indexed by search engines and are often hosted on specialized services like through Tor. Frequently, these websites are encrypted making user activity untraceable.'],
  outer: ['Outer layer · Guard relay', 'In this simplified onion metaphor, the first relay removes the outer encryption layer. It knows the client and the next relay, but not the final destination. Add your own explanation here.'],
  middle: ['Middle layer · Middle relay', 'The middle relay removes another layer and forwards traffic. It knows its neighboring relays, rather than both endpoints. Add your own explanation here.'],
  inner: ['Inner layer · Exit relay', 'For a connection to an ordinary website, the exit relay removes the final Tor layer and connects to the destination. HTTPS provides separate protection between browser and website. Onion-service connections use a different path.'],
